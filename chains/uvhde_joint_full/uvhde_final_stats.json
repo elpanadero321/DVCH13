@@ -1,0 +1,71 @@
+{
+  "chains": [
+    "uvhde.1.txt",
+    "uvhde.2.txt",
+    "uvhde.3.txt",
+    "uvhde.4.txt"
+  ],
+  "accepted_per_chain": [
+    35552,
+    35289,
+    35045,
+    35400
+  ],
+  "accepted_total": 141286,
+  "burn_in_fraction": 0.3,
+  "rminus1_cosmological": [
+    {
+      "parameter": "H0",
+      "Rminus1": 0.0018826381759813327,
+      "Rhat": 1.0018826381759813
+    },
+    {
+      "parameter": "Om",
+      "Rminus1": 0.0017425381342133228,
+      "Rhat": 1.0017425381342133
+    },
+    {
+      "parameter": "sigma8",
+      "Rminus1": 0.001240507098795085,
+      "Rhat": 1.001240507098795
+    },
+    {
+      "parameter": "S8",
+      "Rminus1": 0.0018052677427651265,
+      "Rhat": 1.0018052677427651
+    },
+    {
+      "parameter": "rd",
+      "Rminus1": 0.0009013489130786922,
+      "Rhat": 1.0009013489130787
+    },
+    {
+      "parameter": "ombh2",
+      "Rminus1": 0.0014568224605457925,
+      "Rhat": 1.0014568224605458
+    },
+    {
+      "parameter": "omch2",
+      "Rminus1": 0.0014720097949481037,
+      "Rhat": 1.001472009794948
+    },
+    {
+      "parameter": "tau",
+      "Rminus1": 0.0014066482133445746,
+      "Rhat": 1.0014066482133446
+    },
+    {
+      "parameter": "ns",
+      "Rminus1": 0.0008500366045822716,
+      "Rhat": 1.0008500366045823
+    }
+  ],
+  "best_sample": {
+    "chi2_total": 4182.1618,
+    "chi2_planck": 2764.7366,
+    "chi2_late": 1417.4252,
+    "chain": "uvhde.2.txt",
+    "row_index": 32660
+  },
+  "covmat": "/mnt/d/DVCH13-1/chains/uvhde_joint_full/uvhde_final.covmat"
+}

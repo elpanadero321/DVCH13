@@ -1,0 +1,13 @@
+model,parameter,bestfit
+uvhde,H0,68.080688
+uvhde,Om,0.30680624
+uvhde,sigma8,0.81913852
+uvhde,S8,0.8283785
+uvhde,rd,147.29274
+uvhde,Msn,-19.403222
+lcdm,H0,67.744064
+lcdm,Om,0.30969382
+lcdm,sigma8,0.81116991
+lcdm,S8,0.82417127
+lcdm,rd,147.30399
+lcdm,Msn,-19.429967

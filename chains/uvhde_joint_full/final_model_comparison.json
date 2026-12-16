@@ -1,0 +1,31 @@
+{
+  "chi2": {
+    "uvhde": {
+      "chi2_planck": 2758.2288,
+      "chi2_cc": 15.280329,
+      "chi2_bao": 12.507074,
+      "chi2_sne": 1386.3864,
+      "chi2_late": 1414.1738,
+      "chi2_total": 4172.4026
+    },
+    "lcdm": {
+      "chi2_planck": 2760.3701,
+      "chi2_cc": 14.837326,
+      "chi2_bao": 17.425807,
+      "chi2_sne": 1388.0164,
+      "chi2_late": 1420.2795,
+      "chi2_total": 4180.6496
+    }
+  },
+  "delta": {
+    "delta_chi2": -8.246999999999389,
+    "delta_k": 0,
+    "delta_AIC": -8.246999999999389,
+    "delta_BIC": -8.246999999999389
+  },
+  "convergence": {
+    "uvhde_Rminus1": 0.045197589730795316,
+    "lcdm_Rminus1": 0.09432990225301105,
+    "burn_in_fraction": 0.3
+  }
+}

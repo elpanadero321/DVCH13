@@ -1,0 +1,65 @@
+likelihood:
+  uvhde_joint:
+    external: uvhde_joint_likelihood.joint_loglike
+    output_params: [Om, sigma8, S8, rd, chi2_planck, chi2_cc, chi2_bao, chi2_sne, chi2_late, chi2_total]
+params:
+  H0:
+    prior: {min: 60, max: 75}
+    ref: {dist: norm, loc: 67.5, scale: 0.5}
+    latex: H_0
+  ombh2:
+    prior: {min: 0.019, max: 0.026}
+    ref: {dist: norm, loc: 0.0224, scale: 0.0002}
+    latex: \omega_b
+  omch2:
+    prior: {min: 0.09, max: 0.15}
+    ref: {dist: norm, loc: 0.12, scale: 0.002}
+    latex: \omega_c
+  tau:
+    prior: {min: 0.03, max: 0.09}
+    ref: {dist: norm, loc: 0.054, scale: 0.003}
+    latex: \tau
+  ln10As:
+    prior: {min: 2.8, max: 3.3}
+    ref: {dist: norm, loc: 3.044, scale: 0.01}
+    latex: \ln(10^{10}A_s)
+  ns:
+    prior: {min: 0.90, max: 1.05}
+    ref: {dist: norm, loc: 0.965, scale: 0.005}
+    latex: n_s
+  Msn:
+    prior: {min: -20.5, max: -18.5}
+    ref: {dist: norm, loc: -19.42, scale: 0.03}
+    latex: M
+  Om:
+    latex: \Omega_m
+  sigma8:
+    latex: \sigma_8
+  S8:
+    latex: S_8
+  rd:
+    latex: r_d\,[{\rm Mpc}]
+  chi2_planck:
+    latex: \chi^2_{\rm Planck}
+  chi2_cc:
+    latex: \chi^2_{\rm CC}
+  chi2_bao:
+    latex: \chi^2_{\rm BAO}
+  chi2_sne:
+    latex: \chi^2_{\rm SNe}
+  chi2_late:
+    latex: \chi^2_{\rm late}
+  chi2_total:
+    latex: \chi^2_{\rm total}
+sampler:
+  mcmc:
+    max_samples: 1000000
+    burn_in: 0
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 30.0
+    learn_every: 40d
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.1
+    output_every: 60s
+    measure_speeds: false
+output: chains/uvhde_joint_full/uvhde
