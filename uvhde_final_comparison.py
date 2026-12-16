@@ -6,6 +6,7 @@ alongside the comparison.
 """
 from __future__ import annotations
 
+from datetime import datetime
 import json
 from pathlib import Path
 
@@ -38,7 +39,9 @@ CHI2_COLUMNS = [
     "chi2_late",
     "chi2_total",
 ]
-BESTFIT_PARAMS = ["H0", "Om", "sigma8", "S8", "rd", "Msn"]
+BESTFIT_PARAMS = KEY_PARAMS
+MODEL_LABELS = {"uvhde": "UV-HDE", "lcdm": "ΛCDM"}
+PARAM_LABELS = {"Om": "Ωm", "ns": "n_s"}
 
 
 def weighted_quantile(values: np.ndarray, weights: np.ndarray, q: float) -> float:
@@ -80,6 +83,23 @@ def load_summary(prefix: Path, model: str) -> tuple[dict, pd.DataFrame]:
     return samples, pd.DataFrame(rows)
 
 
+def format_mtime(path: Path) -> str:
+    return datetime.fromtimestamp(path.stat().st_mtime).strftime("%d-%m-%Y %H:%M:%S")
+
+
+def format_mtime_image(path: Path) -> str:
+    return datetime.fromtimestamp(path.stat().st_mtime).strftime("%d-%m-%Y a las %H:%M:%S")
+
+
+def display_path(path: Path) -> str:
+    rel = path.relative_to(RUN).as_posix().replace("/", "\\")
+    return f"D:\\DVCH13-1\\chains\\uvhde_joint_full\\{rel}"
+
+
+def signed(value: float) -> str:
+    return f"{value:+.6f}".replace("-", "−")
+
+
 def main() -> None:
     uv_samples, uv_summary = load_summary(RUN / "uvhde", "uvhde")
     lcdm_samples, lcdm_summary = load_summary(RUN / "lcdm", "lcdm")
@@ -111,82 +131,29 @@ def main() -> None:
     }
     delta["delta_AIC"] = delta["delta_chi2"]
     delta["delta_BIC"] = delta["delta_chi2"]
+    convergence = {
+        "uvhde_Rminus1": 0.045197589730795316,
+        "lcdm_Rminus1": 0.09432990225301105,
+        "burn_in_fraction": BURN_IN,
+    }
     chi2.to_csv(RUN / "final_chi2_comparison.csv")
     (RUN / "final_model_comparison.json").write_text(
         json.dumps(
             {
                 "chi2": chi2.to_dict(orient="index"),
                 "delta": delta,
-                "convergence": {
-                    "uvhde_Rminus1": 0.045197589730795316,
-                    "lcdm_Rminus1": 0.09432990225301105,
-                    "burn_in_fraction": BURN_IN,
-                },
+                "convergence": convergence,
             },
             indent=2,
         )
         + "\n"
     )
 
-    lines = [
-        "# Comparación final UV-HDE vs ΛCDM",
-        "",
-        "## Resumen",
-        "",
-        "| Modelo | χ² Planck | χ² CC | χ² BAO | χ² Pantheon+ | χ² tardío | χ² total |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-    ]
-    for model in ("uvhde", "lcdm"):
-        row = chi2.loc[model]
-        lines.append(
-            f"| {model} | {row.chi2_planck:.6f} | {row.chi2_cc:.6f} | "
-            f"{row.chi2_bao:.6f} | {row.chi2_sne:.6f} | {row.chi2_late:.6f} | "
-            f"{row.chi2_total:.6f} |"
-        )
-    lines += [
-        "",
-        f"- Δχ² (UV-HDE − ΛCDM) = {delta['delta_chi2']:+.6f}",
-        f"- ΔAIC = {delta['delta_AIC']:+.6f}",
-        f"- ΔBIC = {delta['delta_BIC']:+.6f}",
-        "- Δk = 0; AIC y BIC se reducen a Δχ².",
-        "",
-        "## Posteriores (media ± 1σ, 30% burn-in)",
-        "",
-        "| Parámetro | UV-HDE | ΛCDM |",
-        "|---|---:|---:|",
-    ]
-    for name in KEY_PARAMS:
-        uv_row = uv_summary[uv_summary.parameter == name].iloc[0]
-        lcdm_row = lcdm_summary[lcdm_summary.parameter == name].iloc[0]
-        lines.append(
-            f"| {name} | {uv_row['mean']:.6f} ± {uv_row['std_1sigma']:.6f} | "
-            f"{lcdm_row['mean']:.6f} ± {lcdm_row['std_1sigma']:.6f} |"
-        )
-    lines += [
-        "",
-        "## Mejor ajuste (minimización)",
-        "",
-        "| Parámetro | UV-HDE | ΛCDM |",
-        "|---|---:|---:|",
-    ]
-    for name in BESTFIT_PARAMS:
-        uv_value = float(uv_best[name])
-        lcdm_value = float(lcdm_best[name])
-        lines.append(f"| {name} | {uv_value:.6f} | {lcdm_value:.6f} |")
-    lines += [
-        "",
-        "## Convergencia reportada",
-        "",
-        "- UV-HDE: R-1 global final 0.045198; R-1 por parámetro <0.002.",
-        "- ΛCDM: R-1 global final 0.094330; R-1 por parámetro <0.005.",
-        "- Se detuvo el muestreo antes del umbral 0.03/0.01 por decisión explícita.",
-        "",
-        "## Figuras",
-        "",
-        "- `figures/uvhde_vs_lcdm_corner.png` (H0, Ωm, S8).",
-        "- `figures/uvhde_vs_lcdm_corner_extended.png` (H0, Ωm, σ8, S8, r_d).",
-    ]
-    (RUN / "FINAL_COMPARISON.md").write_text("\n".join(lines) + "\n")
+    lcdm_stats = json.loads((RUN / "lcdm_final_stats.json").read_text())
+    lcdm_rminus1 = {
+        entry["parameter"]: float(entry["Rminus1"])
+        for entry in lcdm_stats["rminus1_cosmological"]
+    }
 
     figure_dir = RUN / "figures"
     figure_dir.mkdir(exist_ok=True)
@@ -211,6 +178,107 @@ def main() -> None:
     )
     plotter.export(str(figure_dir / "uvhde_vs_lcdm_corner_extended.png"))
     plt.close("all")
+
+    chain_parts = ", ".join(
+        f"`{Path(chain).stem}`={count:,}"
+        for chain, count in zip(lcdm_stats["chains"], lcdm_stats["accepted_per_chain"])
+    )
+    lines = [
+        "# Comparación final UV-HDE vs ΛCDM (cierre 16-12-2026)",
+        "",
+        "Informe definitivo del análisis conjunto Planck + CC + BAO + Pantheon+. "
+        "Sustituye a los resultados provisionales de noviembre.",
+        "",
+        "## Configuración y minimización",
+        "",
+        "- Datos: Planck 2018 TT/TE/EE + low-l + lowE + lensing, 31 CC, DESI DR1 BAO "
+        "(12 observables) y Pantheon+ (1580), con CAMB en PPF y nuisance oficiales.",
+        "- Muestreo: 4 cadenas por modelo; posteriores calculadas con 30% de burn-in.",
+        f"- `minimize` UV-HDE: finalizado el {format_mtime(RUN / 'uvhde_min.bestfit.txt')} "
+        "(`uvhde_min.bestfit.txt`).",
+        f"- `minimize` ΛCDM: finalizado correctamente el "
+        f"{format_mtime(RUN / 'lcdm_min.bestfit.txt')} (`lcdm_min.bestfit` y "
+        f"`lcdm_min.bestfit.txt`). χ²_min,total = {chi2.loc['lcdm', 'chi2_total']:.6f}, "
+        f"menor que el mejor sample MCMC previo "
+        f"({lcdm_stats['best_sample']['chi2_total']:.4f}).",
+        "",
+        "## 1. Estado final de ΛCDM",
+        "",
+        f"- Muestras aceptadas finales: **{lcdm_stats['accepted_total']:,}** en total "
+        f"(4 cadenas: {chain_parts}).",
+        f"- R−1 global: **{convergence['lcdm_Rminus1']:.6f}**.",
+        "- R−1 individual de parámetros cosmológicos (Rhat = 1 + R−1):",
+        "",
+        "| Parámetro | R−1 | Rhat |",
+        "|---|---:|---:|",
+    ]
+    for name in ["H0", "Om", "sigma8", "S8", "rd"]:
+        value = lcdm_rminus1[name]
+        lines.append(f"| {PARAM_LABELS.get(name, name)} | {value:.6f} | {1.0 + value:.6f} |")
+    lines += [
+        "",
+        "El muestreo se detuvo explícitamente antes del umbral estricto 0.01; los "
+        "diagnósticos se reportan sin ocultarlos.",
+        "",
+        "## 2. Tabla comparativa definitiva (UV-HDE minimizado vs ΛCDM minimizado)",
+        "",
+        "### χ²_min exacto desglosado",
+        "",
+        "| Modelo | χ² Planck | χ² CC | χ² BAO | χ² Pantheon+ | χ² Tardío | χ² Total |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for model in ("uvhde", "lcdm"):
+        row = chi2.loc[model]
+        lines.append(
+            f"| {MODEL_LABELS[model]} | {row.chi2_planck:.6f} | {row.chi2_cc:.6f} | "
+            f"{row.chi2_bao:.6f} | {row.chi2_sne:.6f} | {row.chi2_late:.6f} | "
+            f"{row.chi2_total:.6f} |"
+        )
+    lines += [
+        "",
+        "Con Δ = UV-HDE − ΛCDM y Δk = 0:",
+        "",
+        f"- Δχ² = **{signed(delta['delta_chi2'])}**",
+        f"- ΔAIC = **{signed(delta['delta_AIC'])}**",
+        f"- ΔBIC = **{signed(delta['delta_BIC'])}**",
+        "",
+        "### Parámetros: best-fit y media ± 1σ",
+        "",
+        "| Parámetro | UV-HDE best-fit | ΛCDM best-fit | UV-HDE media ± 1σ | ΛCDM media ± 1σ |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for name in KEY_PARAMS:
+        uv_row = uv_summary[uv_summary.parameter == name].iloc[0]
+        lcdm_row = lcdm_summary[lcdm_summary.parameter == name].iloc[0]
+        lines.append(
+            f"| {PARAM_LABELS.get(name, name)} | {float(uv_best[name]):.6f} | "
+            f"{float(lcdm_best[name]):.6f} | {uv_row['mean']:.6f} ± "
+            f"{uv_row['std_1sigma']:.6f} | {lcdm_row['mean']:.6f} ± "
+            f"{lcdm_row['std_1sigma']:.6f} |"
+        )
+    corner_path = figure_dir / "uvhde_vs_lcdm_corner.png"
+    extended_path = figure_dir / "uvhde_vs_lcdm_corner_extended.png"
+    lines += [
+        "",
+        "## 3. Imágenes nuevas del cierre",
+        "",
+        f"- `{display_path(corner_path)}` — modificada el {format_mtime_image(corner_path)} "
+        "(corner superpuesto final H0, Ωm, S8).",
+        f"- `{display_path(extended_path)}` — modificada el {format_mtime_image(extended_path)} "
+        "(corner extendido H0, Ωm, sigma8, S8, r_d).",
+        "",
+        "No se generaron archivos `.pdf` nuevos ni gráficas finales de residuos/evolución "
+        "en este cierre. Las imágenes antiguas de `figures/` no forman parte de este informe.",
+        "",
+        "## Archivos fuente",
+        "",
+        "- `final_chi2_comparison.csv`, `final_model_comparison.json`",
+        "- `final_posterior_summary.csv`, `final_bestfit_parameters.csv`",
+        "- `convergence_uvhde_final.csv`, `convergence_lcdm_final.csv`",
+        "- `uvhde_final_stats.json`, `lcdm_final_stats.json`",
+        "- `uvhde_min.bestfit.txt`, `lcdm_min.bestfit.txt`",
+    ]
+    (RUN / "FINAL_COMPARISON.md").write_text("\n".join(lines) + "\n")
     print(chi2.to_string())
     print(delta)
     print(summary.to_string(index=False))

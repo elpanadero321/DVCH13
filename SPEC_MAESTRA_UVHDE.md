@@ -2,7 +2,7 @@
 
 Esta es la referencia reproducible del modelo cosmológico UV-HDE con saturación de Planck. Reúne las reglas de implementación, las ecuaciones cerradas, el código fuente, los criterios de validación y los resultados locales obtenidos al ejecutar el repositorio.
 
-> **Alcance de los resultados:** las pruebas numéricas locales verifican la implementación y sus predicciones fiduciales. El ajuste tardío ya guardado ofrece evidencia estadística positiva pero modesta. No se declara convergencia ni validación del MCMC completo CMB + BAO + SNe sin analizar cadenas reales terminadas.
+> **Alcance de los resultados:** las pruebas numéricas locales verifican la implementación y sus predicciones fiduciales. El ajuste tardío guardado ofrece evidencia estadística positiva pero modesta. Las cadenas conjuntas Planck + CC + BAO + Pantheon+ y las minimizaciones de UV-HDE y ΛCDM están terminadas y analizadas; el muestreo se detuvo explícitamente antes del umbral estricto `R-1 < 0.01`. El informe definitivo y los diagnósticos de convergencia están en `chains/uvhde_joint_full/FINAL_COMPARISON.md`.
 
 ---
 
@@ -670,7 +670,7 @@ Delta BIC  = 1442.94 - 1446.08 = -3.14
 Delta k    = 0
 ```
 
-**Interpretación:** los datos tardíos guardados favorecen a UV-HDE de manera positiva pero modesta. Esto ayuda a la viabilidad del modelo, pero no demuestra por sí solo que sea correcto. La prueba decisiva pendiente es el ajuste completo CMB + BAO + SNe con convergencia y estabilidad posterior verificadas.
+**Interpretación:** los datos tardíos guardados favorecen a UV-HDE de manera positiva pero modesta. El ajuste conjunto completo CMB + CC + BAO + Pantheon+ ya fue ejecutado y minimizado para ambos modelos; el resultado definitivo (`Delta chi2 = -8.247000`, `Delta AIC = Delta BIC = -8.247000` con `Delta k = 0`) y el estado de convergencia se documentan en `chains/uvhde_joint_full/FINAL_COMPARISON.md`.
 
 ---
 
@@ -708,6 +708,7 @@ Delta k    = 0
 - Las pruebas automatizadas existentes validaron los valores fiduciales, distancias, crecimiento y cierre de perturbaciones.
 - No se modificaron checkpoints, el ajuste tardío ni su CSV de resultados.
 - El MCMC completo y sus criterios de convergencia quedan explícitamente separados de las verificaciones locales ya superadas.
+- Cierre conjunto del 16-12-2026: 4 cadenas por modelo, minimizaciones terminadas de UV-HDE y ΛCDM, comparación final e imágenes en `chains/uvhde_joint_full/`; ver `FINAL_COMPARISON.md`.
 
 ---
 
@@ -740,11 +741,13 @@ CAMB utiliza PPF para las perturbaciones del fluido oscuro y permite el cruce `w
 - Smoke MPI de Cobaya completado; las columnas derivadas están presentes. Sus dos muestras no son posteriores ni se usan científicamente.
 - Tres pruebas unitarias nuevas pasaron, incluida una prueba sintética de `R-hat` y ESS.
 
-El `chi2` de un único punto fiducial no se interpreta como selección de modelos. La comparación final usa mínimos obtenidos separadamente y posteriores convergidas.
+El `chi2` de un único punto fiducial no se interpreta como selección de modelos. La comparación final usa mínimos obtenidos separadamente y posteriores finales con 30% de burn-in, tras detener el muestreo explícitamente antes del umbral estricto 0.01.
 
 ### 8.4 Checkpoints y convergencia
 
 La configuración fija `output_every: 60s`, cuatro cadenas MPI, aprendizaje de propuesta y `Rminus1_stop: 0.01`. El análisis descarta de forma independiente el 30% inicial, exige Cobaya convergido, `R-hat - 1 < 0.02` en la comprobación adicional y `ESS > 100` para cada parámetro variable.
+
+En el cierre del 16-12-2026 el muestreo se detuvo explícitamente antes del umbral estricto 0.01. Las cadenas finales y los diagnósticos R-1 se reportan sin ocultarlos en `FINAL_COMPARISON.md` (R-1 global UV-HDE = 0.045198, ΛCDM = 0.094330; R-1 individuales < 0.005 en ambos modelos).
 
 Desde WSL, en la raíz del proyecto:
 
@@ -770,13 +773,14 @@ Monitor manual:
 python3 uvhde_joint_monitor.py --run-dir chains/uvhde_joint_full --finalize-if-ready
 ```
 
-Las salidas nuevas están en `chains/uvhde_joint_full/`; los checkpoints históricos permanecen separados. Los marcadores `.done` aparecen únicamente después de MCMC y minimización. No se generan figuras finales si falla algún criterio.
+Las salidas nuevas están en `chains/uvhde_joint_full/`; los checkpoints históricos permanecen separados. El cierre final se generó tras la minimización de ΛCDM y la comparación está en `FINAL_COMPARISON.md`.
 
-### 8.5 Productos finales condicionados a convergencia
+### 8.5 Productos finales del cierre
 
-- `posterior_summary.csv`: `H0`, `Omega_m`, `sigma8`, `S8`, `r_d` y `Msn`, con media, desviación `1sigma`, mediana y percentiles.
-- `global_model_comparison.csv`: `chi2` por componentes y `Delta chi2`, `Delta AIC`, `Delta BIC` globales. Como `Delta k=0`, las tres diferencias tienen el mismo valor.
-- `convergence_uvhde.csv` y `convergence_lcdm.csv`: `R-hat` y ESS por parámetro.
-- `figures/uvhde_vs_lcdm_corner.png`: contornos superpuestos en `(H0, Omega_m, S8)`.
-- `figures/uvhde_theory_vs_data.png`: `w_eff(z)` con el cruce fiducial `z=0.4014`, `Om(z)`, residuos BAO `D_V/r_d` y residuos Pantheon+ `Delta mu` binned solo para visualización.
-- `SCIENTIFIC_REPORT.md`: interpretación generada desde los números reales, incluyendo el signo y la fuerza de la evidencia sin prometer un resultado anticipado.
+- `FINAL_COMPARISON.md`: informe definitivo con estado de ΛCDM, χ²_min desglosado por componente, Δχ²/ΔAIC/ΔBIC, parámetros best-fit y posteriores, y listado de imágenes.
+- `final_posterior_summary.csv`: `H0`, `Omega_m`, `sigma8`, `S8`, `r_d`, `ombh2`, `omch2`, `tau` y `ns`, con media, desviación `1sigma`, mediana y percentiles.
+- `final_bestfit_parameters.csv`: mejores ajustes de ambos modelos para los nueve parámetros cosmológicos.
+- `final_chi2_comparison.csv` y `final_model_comparison.json`: `chi2` por componentes, `Delta chi2`, `Delta AIC`, `Delta BIC` y convergencia global.
+- `convergence_uvhde_final.csv`, `convergence_lcdm_final.csv`, `uvhde_final_stats.json` y `lcdm_final_stats.json`: `R-1` individual y muestras aceptadas.
+- `uvhde_min.bestfit.txt` y `lcdm_min.bestfit.txt`: salidas de las minimizaciones finales.
+- `figures/uvhde_vs_lcdm_corner.png` y `figures/uvhde_vs_lcdm_corner_extended.png`: corner plots superpuestos finales en `(H0, Omega_m, S8)` y `(H0, Omega_m, sigma8, S8, r_d)`. No se regeneraron PDFs ni gráficas de residuos/evolución en el cierre final.
