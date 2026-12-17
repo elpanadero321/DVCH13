@@ -79,7 +79,7 @@ OMEGA_M = 0.3151
 OMEGA_L = 1.0 - OMEGA_M
 N_CMB = 0.063            # DVCH_n, CMB-preliminary median
 N_LATE = 0.5175            # DVCH_n, late-time median (datos corregidos)
-BETA_CMB = 5.0e-4        # DVCH_beta, CMB-preliminary median
+BETA_CMB = 0.101         # v2 CMB best-fit beta (n=0.097, beta=0.101)
 
 H0 = H0_KMS * 1.0e3 / MPC                # s^-1
 RHO_CRIT0 = 3.0 * H0**2 / (8.0 * np.pi * G)   # kg/m^3
@@ -553,10 +553,10 @@ def main():
             "rho_SiN_over_rho_m0": ratio_sin,
             "F_rho_SiN_n0.062": closure_enhancement(RHO_SIN, N_CMB),
             "F_rho_SiN_n0.22": closure_enhancement(RHO_SIN, N_LATE),
-            "curvature_factor_expansion": sup_exp,
-            "curvature_factor_kretschmann": sup_k,
+            "curvature_factor_expansion_beta0p101": sup_exp,
+            "curvature_factor_kretschmann_beta0p101": sup_k,
             "note": ("F_rho >> 1 means the closure places the effective vacuum "
-                     "energy INSIDE solids, enhanced by 1-6 orders of magnitude"),
+                     "energy INSIDE solids, enhanced by 2-15 orders of magnitude"),
         },
         "symmetric_blindness": {
             "F_rho_arm1": f_arm1,
@@ -633,35 +633,37 @@ def main():
     
     ax = axes[0]
     ax.errorbar(u_centers, counts_A, yerr=err_A, fmt="o", ms=2.5, color="tab:red",
-                alpha=0.7, label="Config A (máscara junto a rendija 2)")
+                alpha=0.7, label="Synthetic Config A (Poisson; mask near slit 2)")
     ax.errorbar(u_centers, counts_B, yerr=err_B, fmt="s", ms=2.5, color="tab:orange",
-                alpha=0.7, label="Config B (máscara junto a rendija 1)")
-    ax.plot(u_centers, expected, "k-", lw=1.2, label="QM (nula)")
+                alpha=0.7, label="Synthetic Config B (Poisson; mask near slit 1)")
+    ax.plot(u_centers, expected, "k-", lw=1.2, label="QM null")
     ax.plot(u_centers, model_counts(u_centers, best2.x[0], 0.0, delta_max95),
-            "b--", lw=1.0, label=f"DVCH máx. $|\\delta|={delta_max95:.3f}$ rad")
-    ax.set_title("Doble rendija (Bach et al. 2013): observable diferencial "
-                 f"$\\lambda_{{dB}}$={LAMBDA_DB*1e12:.0f} pm, d={D_SLIT*1e9:.0f} nm")
-    ax.set_xlabel("Posición x / espaciado de franja")
-    ax.set_ylabel("Cuentas")
+            "b--", lw=1.0, label=f"DVCH max. $|\\delta|={delta_max95:.3f}$ rad")
+    ax.set_title("Double slit (Bach et al. geometry): synthetic signal", pad=14)
+    ax.set_xlabel("Position x / fringe spacing")
+    ax.set_ylabel("Counts")
     ax.legend(fontsize=8)
     
     ax = axes[1]
     ax.plot(delta_grid, delta_chi2, "g-", lw=1.5)
+    ax.set_yscale("log")
+    ax.set_ylim(0.7, 250.0)
     for level, lab in ((1.00, "68%"), (3.84, "95%"), (9.00, "99.7%")):
         ax.axhline(level, color="gray", ls=":", lw=0.8)
-        ax.text(1.22, level, lab, fontsize=8, va="bottom", ha="right")
+        ax.text(0.98, level * 1.25, lab, fontsize=8, va="bottom", ha="right",
+                transform=ax.get_yaxis_transform())
     ax.axvline(0.0, color="black", lw=0.6)
     ax.axvline(delta_hat, color="tab:blue", ls="--", lw=1.0,
                label=f"$\\hat\\delta={delta_hat:+.4f}$ rad")
     ax.axvspan(band95[0], band95[1], color="tab:blue", alpha=0.10,
                label=f"95%: [{band95[0]:+.3f}, {band95[1]:+.3f}]")
-    ax.set_xlabel("Fase diferencial DVCH $\\delta$ (rad)")
-    ax.set_ylabel("$\\Delta\\chi^2$ del perfil")
-    ax.set_title("Verosimilitud perfil: la cerradura DVCH no se distingue de QM")
+    ax.set_xlabel("DVCH differential phase $\\delta$ (rad)")
+    ax.set_ylabel("Profile $\\Delta\\chi^2$")
+    ax.set_title("Profile likelihood: DVCH closure indistinguishable from QM")
     ax.legend(fontsize=8)
     
     ax = axes[2]
-    n_grid = np.linspace(0.0, 0.5, 400)
+    n_grid = np.linspace(0.0, 0.65, 500)
     ax.plot(n_grid, closure_enhancement(RHO_SIN, n_grid), "tab:purple", lw=1.8,
             label="SiN (3.1 g/cm$^3$)")
     ax.plot(n_grid, closure_enhancement(RHO_AU, n_grid), "tab:brown", lw=1.8,
@@ -669,19 +671,18 @@ def main():
     ax.axvline(N_CMB, color="tab:red", ls="--", lw=1.0, label=f"n={N_CMB} (CMB)")
     ax.axvline(N_LATE, color="tab:blue", ls="--", lw=1.0, label=f"n={N_LATE} (late-time)")
     ax.set_yscale("log")
-    ax.set_xlabel("Parámetro DVCH $n$")
+    ax.set_xlabel("DVCH parameter $n$")
     ax.set_ylabel("$F_\\rho = (\\rho_{\\rm mat}/\\rho_{m0})^n$")
-    ax.set_title("Predicción de la cerradura: el vacío eficaz se realza dentro "
-                 "de los sólidos")
+    ax.set_title("Closure prediction: enhanced effective vacuum in solids")
     ax.legend(fontsize=8)
     ax.text(0.03, 0.92,
-            f"$n < {n_table[1.0]:.1e}$ si $\\zeta=\\mathcal{{O}}(1)$  ·  "
-            f"$|\\zeta| < {zb_cmb:.1e}$ para $n={N_CMB}$",
+            f"$n < {n_table[1.0]:.1e}$ if $\\zeta=\\mathcal{{O}}(1)$;  "
+            f"$|\\zeta| < {zb_cmb:.1e}$ for $n={N_CMB}$",
             transform=ax.transAxes, fontsize=9, va="top",
             bbox=dict(facecolor="white", alpha=0.85))
     
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, "dvch_double_slit.png"), dpi=220)
+    fig.savefig(os.path.join(FIGDIR, "dvch_double_slit.png"), dpi=220, bbox_inches="tight", pad_inches=0.45)
     plt.close(fig)
     
     print()

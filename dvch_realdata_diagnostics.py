@@ -196,7 +196,7 @@ def make_figure(z, q_dvch, q_lcdm, Qtilde, z_t_dvch, z_t_lcdm,
     ax3.legend(fontsize=8)
     ax3.grid(True, alpha=0.3)
 
-    fig.suptitle('DVCH Real-Data Diagnostics (best-fit): Kinematics, '
+    fig.suptitle('DVCH Real-Data Diagnostics (posterior median): Kinematics, '
                  'Interaction Sign, and Statefinder',
                  fontsize=13, fontweight='bold')
     plt.tight_layout()

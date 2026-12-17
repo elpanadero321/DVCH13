@@ -1,0 +1,8 @@
+name,status,available
+Late-time real-data MCMC + evidence (executed),executed,True
+Planck TTTEEE + low-l + lowE + lensing v2 (executed),executed,True
+CAMB background-patched v2 + PPF (executed),executed,True
+UV-HDE joint chains + minimizations (executed),executed,True
+Planck-only interacting global re-minimization,pending,False
+deltaQ != 0 photon-baryon hierarchy,pending,False
+Joint chains converged to R-1 < 0.01,pending,False

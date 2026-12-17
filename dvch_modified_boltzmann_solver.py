@@ -43,8 +43,12 @@ def compute_growth_full(df_bg, sigma8_norm=0.811):
     Om_func = interp1d(z_arr, Om_arr, kind='cubic', fill_value='extrapolate')
     OL_func = interp1d(z_arr, OL_arr, kind='cubic', fill_value='extrapolate')
     Qt_func = interp1d(z_arr, Qtilde_arr, kind='cubic', fill_value='extrapolate')
+    Gamma_arr = 3.0 * Qtilde_arr / (E_arr * Om_arr)
+    Gamma_func = interp1d(z_arr, Gamma_arr, kind='linear', fill_value='extrapolate')
+    dGam_dz_arr = np.gradient(Gamma_arr, z_arr)
+    dGam_dz_func = interp1d(z_arr, dGam_dz_arr, kind='linear', fill_value='extrapolate')
 
-    z_start = 100.0
+    z_start = float(z_arr[-1])
     z_end = 0.0
     N_start = -np.log(1.0 + z_start)
     N_end = 0.0
@@ -67,10 +71,16 @@ def compute_growth_full(df_bg, sigma8_norm=0.811):
         dEdN = -dEdz * (1.0 + z)
         Hprime_over_H = dEdN / E
 
-        Gamma = 3.0 * Qt / (E * Om)
+        Gamma = float(Gamma_func(z))
+        Gamma_N = -float(dGam_dz_func(z)) * (1.0 + z)
         Om_H = Om / E**2
 
-        delta_pp = -(2.0 + Hprime_over_H + Gamma) * delta_p + 1.5 * Om_H * delta
+        # Corrected coupled growth equation:
+        # delta'' + (2 + H'/H - Gamma) delta'
+        # - [1.5 Omega_m + Gamma_N + (2 + H'/H) Gamma] delta = 0.
+        delta_pp = (-(2.0 + Hprime_over_H - Gamma) * delta_p
+                    + (1.5 * Om_H + Gamma_N
+                       + (2.0 + Hprime_over_H) * Gamma) * delta)
         return [delta_p, delta_pp]
 
     delta0 = 1.0 / (1.0 + z_start)
@@ -104,7 +114,8 @@ def compute_growth_full(df_bg, sigma8_norm=0.811):
         "fsigma8": fsigma8,
         "sigma8": sigma8,
         "S8": S8,
-        "f0": f[-1],
+        "f_today": f[-1],
+        "f_init": f[0],
     }
 
 
@@ -147,7 +158,8 @@ def main():
 
     print(f"sigma_8 = {res['sigma8']:.4f}")
     print(f"S_8 = {res['S8']:.4f}")
-    print(f"f(z=0) = {res['f0']:.4f}")
+    print(f"f(z=0) = {res['f_today']:.4f}")
+    print(f"f(z=100) = {res['f_init']:.4f}")
     print(f"f*sigma_8(z=0) = {res['fsigma8'][-1]:.4f}")
 
     # Write outputs
@@ -176,8 +188,10 @@ def main():
     print("Wrote dvch_boltzmann_modified_matter_power.csv")
 
     summary = pd.DataFrame({
-        "quantity": ["sigma8", "S8", "f0", "fsigma8_z0", "no_full_photon_baryon_hierarchy"],
-        "value": [f"{res['sigma8']:.4f}", f"{res['S8']:.4f}", f"{res['f0']:.4f}",
+        "quantity": ["sigma8", "S8", "f_today", "f_init", "fsigma8_z0",
+                     "no_full_photon_baryon_hierarchy"],
+        "value": [f"{res['sigma8']:.4f}", f"{res['S8']:.4f}",
+                  f"{res['f_today']:.4f}", f"{res['f_init']:.4f}",
                   f"{res['fsigma8'][-1]:.4f}", "True"],
     })
     summary.to_csv("dvch_boltzmann_modified_summary.csv", index=False)
@@ -219,7 +233,7 @@ def make_figure(res, k, P_k):
     # Add summary text
     text = (f"$\\sigma_8$ = {res['sigma8']:.4f}  |  "
             f"$S_8$ = {res['S8']:.4f}  |  "
-            f"$f_0$ = {res['f0']:.4f}  |  "
+            f"$f(z=0)$ = {res['f_today']:.4f}  |  "
             f"$f\\sigma_8(z=0)$ = {res['fsigma8'][-1]:.4f}")
     fig.text(0.5, 0.01, text, ha='center', va='bottom', fontsize=10,
              bbox=dict(boxstyle='round,pad=0.3', facecolor='lightyellow', alpha=0.8))
