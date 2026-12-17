@@ -783,4 +783,5 @@ Las salidas nuevas están en `chains/uvhde_joint_full/`; los checkpoints histór
 - `final_chi2_comparison.csv` y `final_model_comparison.json`: `chi2` por componentes, `Delta chi2`, `Delta AIC`, `Delta BIC` y convergencia global.
 - `convergence_uvhde_final.csv`, `convergence_lcdm_final.csv`, `uvhde_final_stats.json` y `lcdm_final_stats.json`: `R-1` individual y muestras aceptadas.
 - `uvhde_min.bestfit.txt` y `lcdm_min.bestfit.txt`: salidas de las minimizaciones finales.
-- `figures/uvhde_vs_lcdm_corner.png` y `figures/uvhde_vs_lcdm_corner_extended.png`: corner plots superpuestos finales en `(H0, Omega_m, S8)` y `(H0, Omega_m, sigma8, S8, r_d)`. No se regeneraron PDFs ni gráficas de residuos/evolución en el cierre final.
+- `figures/uvhde_vs_lcdm_corner.png` y `figures/uvhde_vs_lcdm_corner_extended.png`: corner plots superpuestos finales en `(H0, Omega_m, S8)` y `(H0, Omega_m, sigma8, S8, r_d)`.
+- `FINAL_COMPARISON.pdf` (y su fuente `FINAL_COMPARISON.tex`): versión PDF consolidada del informe final. No se regeneraron gráficas de residuos/evolución en el cierre final.

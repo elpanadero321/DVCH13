@@ -58,8 +58,9 @@ Con Δ = UV-HDE − ΛCDM y Δk = 0:
 
 - `D:\DVCH13-1\chains\uvhde_joint_full\figures\uvhde_vs_lcdm_corner.png` — modificada el 16-12-2026 a las 06:47:28 (corner superpuesto final H0, Ωm, S8).
 - `D:\DVCH13-1\chains\uvhde_joint_full\figures\uvhde_vs_lcdm_corner_extended.png` — modificada el 16-12-2026 a las 06:47:40 (corner extendido H0, Ωm, sigma8, S8, r_d).
+- `D:\DVCH13-1\chains\uvhde_joint_full\FINAL_COMPARISON.pdf` — informe consolidado en PDF, compilado desde `FINAL_COMPARISON.tex` el 16-12-2026 a las 21:01:22.
 
-No se generaron archivos `.pdf` nuevos ni gráficas finales de residuos/evolución en este cierre. Las imágenes antiguas de `figures/` no forman parte de este informe.
+No se regeneraron gráficas finales de residuos/evolución en este cierre. Las imágenes antiguas de `figures/` no forman parte de este informe.
 
 ## Archivos fuente
 

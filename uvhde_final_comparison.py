@@ -266,8 +266,11 @@ def main() -> None:
         "(corner superpuesto final H0, Ωm, S8).",
         f"- `{display_path(extended_path)}` — modificada el {format_mtime_image(extended_path)} "
         "(corner extendido H0, Ωm, sigma8, S8, r_d).",
+        f"- `{display_path(RUN / 'FINAL_COMPARISON.pdf')}` — informe consolidado en PDF "
+        f"compilado desde `FINAL_COMPARISON.tex` el "
+        f"{format_mtime_image(RUN / 'FINAL_COMPARISON.pdf')}.",
         "",
-        "No se generaron archivos `.pdf` nuevos ni gráficas finales de residuos/evolución "
+        "No se regeneraron gráficas finales de residuos/evolución "
         "en este cierre. Las imágenes antiguas de `figures/` no forman parte de este informe.",
         "",
         "## Archivos fuente",

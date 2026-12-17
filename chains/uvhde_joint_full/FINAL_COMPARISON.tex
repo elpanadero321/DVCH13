@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\textwidth}{17cm}
+\setlength{\oddsidemargin}{-0.6cm}
+\setlength{\evensidemargin}{-0.6cm}
+\setlength{\textheight}{24cm}
+\setlength{\topmargin}{-1.5cm}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Cierre final UV-HDE vs $\Lambda$CDM}\\[0.3em]
+\large Comparación definitiva del análisis conjunto\\ Planck + CC + BAO + Pantheon+}
+\author{Documento de cierre --- 16 de diciembre de 2026}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{Configuración y minimización}
+
+\begin{itemize}
+  \item \textbf{Datos:} Planck 2018 TT/TE/EE + low-$\ell$ + lowE + lensing, 31 cronómetros cósmicos (CC), DESI DR1 BAO (12 observables) y Pantheon+ (1580), con CAMB en PPF y nuisance oficiales.
+  \item \textbf{Muestreo:} 4 cadenas por modelo; posteriores calculadas con 30\% de burn-in.
+  \item \textbf{Minimización UV-HDE:} finalizada el 12-12-2026 a las 19:15:11 (\texttt{uvhde\_min.bestfit.txt}).
+  \item \textbf{Minimización $\Lambda$CDM:} finalizada correctamente el 16-12-2026 a las 06:39:04 (\texttt{lcdm\_min.bestfit} y \texttt{lcdm\_min.bestfit.txt}). $\chi^2_{\min,\mathrm{total}} = 4180.649610$, menor que el mejor sample MCMC previo (4188.9038).
+\end{itemize}
+
+\section{Estado final de $\Lambda$CDM}
+
+\begin{itemize}
+  \item \textbf{Muestras aceptadas finales:} 62{,}456 en total, repartidas en 4 cadenas: \texttt{lcdm.1}=15{,}739, \texttt{lcdm.2}=15{,}552, \texttt{lcdm.3}=15{,}707, \texttt{lcdm.4}=15{,}458.
+  \item \textbf{R$-1$ global:} 0.094330.
+  \item El muestreo se detuvo explícitamente antes del umbral estricto 0.01; los diagnósticos se reportan sin ocultarlos.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{R$-1$ individual de los parámetros cosmológicos de $\Lambda$CDM ($\mathrm{Rhat}=1+\mathrm{R-1}$).}
+\begin{tabular}{lrr}
+\toprule
+Parámetro & R$-1$ & Rhat \\
+\midrule
+$H_0$ & 0.002925 & 1.002925 \\
+$\Omega_m$ & 0.002933 & 1.002933 \\
+$\sigma_8$ & 0.001927 & 1.001927 \\
+$S_8$ & 0.003927 & 1.003927 \\
+$r_d$ & 0.000634 & 1.000634 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tabla comparativa definitiva (UV-HDE minimizado vs $\Lambda$CDM minimizado)}
+
+\subsection*{$\chi^2_{\min}$ exacto desglosado}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Desglose de $\chi^2_{\min}$ por componente para ambos modelos minimizados.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Modelo & $\chi^2$ Planck & $\chi^2$ CC & $\chi^2$ BAO & $\chi^2$ Pantheon+ & $\chi^2$ Tardío & $\chi^2$ Total \\
+\midrule
+UV-HDE & 2758.228800 & 15.280329 & 12.507074 & 1386.386400 & 1414.173800 & 4172.402600 \\
+$\Lambda$CDM & 2760.370100 & 14.837326 & 17.425807 & 1388.016400 & 1420.279500 & 4180.649600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con $\Delta = \text{UV-HDE} - \Lambda\text{CDM}$ y $\Delta k = 0$:
+\begin{itemize}
+  \item $\Delta\chi^2 = \mathbf{-8.247000}$
+  \item $\Delta\mathrm{AIC} = \mathbf{-8.247000}$
+  \item $\Delta\mathrm{BIC} = \mathbf{-8.247000}$
+\end{itemize}
+
+\subsection*{Parámetros: best-fit y media $\pm\ 1\sigma$}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mejor ajuste (best-fit) y posteriores (media $\pm\ 1\sigma$, burn-in del 30\%) para ambos modelos.}
+\begin{tabular}{lrrrr}
+\toprule
+Parámetro & UV-HDE best-fit & $\Lambda$CDM best-fit & UV-HDE media $\pm\ 1\sigma$ & $\Lambda$CDM media $\pm\ 1\sigma$ \\
+\midrule
+$H_0$ & 68.080688 & 67.744064 & $67.978489 \pm 0.334224$ & $68.036705 \pm 0.385984$ \\
+$\Omega_m$ & 0.306806 & 0.309694 & $0.308544 \pm 0.004590$ & $0.305914 \pm 0.005022$ \\
+$\sigma_8$ & 0.819139 & 0.811170 & $0.817073 \pm 0.006046$ & $0.809015 \pm 0.005869$ \\
+$S_8$ & 0.828379 & 0.824171 & $0.828616 \pm 0.009841$ & $0.816932 \pm 0.009730$ \\
+$r_d$ & 147.292740 & 147.303990 & $147.190808 \pm 0.215475$ & $147.384970 \pm 0.216078$ \\
+$\omega_b$ & 0.022399 & 0.022410 & $0.022408 \pm 0.000134$ & $0.022484 \pm 0.000136$ \\
+$\omega_c$ & 0.119160 & 0.119072 & $0.119511 \pm 0.000846$ & $0.118457 \pm 0.000841$ \\
+$\tau$ & 0.054695 & 0.054804 & $0.053044 \pm 0.006917$ & $0.058321 \pm 0.007134$ \\
+$n_s$ & 0.967056 & 0.967624 & $0.966594 \pm 0.003710$ & $0.969073 \pm 0.003586$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Imágenes nuevas del cierre}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/uvhde_vs_lcdm_corner.png}
+\caption{Corner plot superpuesto final UV-HDE vs $\Lambda$CDM en $(H_0,\Omega_m,S_8)$. Archivo modificado el 16-12-2026 a las 06:47:28.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/uvhde_vs_lcdm_corner_extended.png}
+\caption{Corner plot extendido final UV-HDE vs $\Lambda$CDM en $(H_0,\Omega_m,\sigma_8,S_8,r_d)$. Archivo modificado el 16-12-2026 a las 06:47:40.}
+\end{figure}
+
+No se regeneraron gráficas finales de residuos/evolución en este cierre. Las imágenes antiguas de \texttt{figures/} no forman parte de este informe. Este PDF se genera desde el informe final consolidado y los datos fuente listados a continuación.
+
+\section*{Archivos fuente}
+
+\begin{itemize}
+  \item \texttt{final\_chi2\_comparison.csv}, \texttt{final\_model\_comparison.json}
+  \item \texttt{final\_posterior\_summary.csv}, \texttt{final\_bestfit\_parameters.csv}
+  \item \texttt{convergence\_uvhde\_final.csv}, \texttt{convergence\_lcdm\_final.csv}
+  \item \texttt{uvhde\_final\_stats.json}, \texttt{lcdm\_final\_stats.json}
+  \item \texttt{uvhde\_min.bestfit.txt}, \texttt{lcdm\_min.bestfit.txt}
+\end{itemize}
+
+\end{document}
