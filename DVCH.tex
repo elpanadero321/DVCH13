@@ -1,4 +1,4 @@
-\IfFileExists{sn-jnl.cls}{%
+﻿\IfFileExists{sn-jnl.cls}{%
 \documentclass[pdflatex,sn-mathphys-num]{sn-jnl}%
 }{%
 \documentclass[aps,prd,twocolumn,10pt,superscriptaddress,nofootinbib,nobibnotes,raggedbottom,nobalancelastpage,floatfix]{revtex4-2}%
@@ -50,7 +50,7 @@
 %  Custom commands
 % ==============================================================
 \newcommand{\mpl}{M_{\mathrm{Pl}}}
-\newcommand{\lpl}{\ell_{\mathrm{P}}}
+\newcommand{\lpl}{\ell_{\mathrm{Pl}}}
 \newcommand{\Omm}{\Omega_{m0}}
 \newcommand{\Omr}{\Omega_{r0}}
 \newcommand{\OmL}{\Omega_{\Lambda0}}
@@ -74,57 +74,48 @@
 \ifsnclass
 \author*[1]{Daniel Castro Pasten Benjamin}
 \email{daniel.castropasten9@gmail.com}
-\affil[1]{Theoretical Cosmology / High Energy Physics Unit}
+\affil[1]{Independent Researcher}
 \jyear{2026}
 \date{}
 \else
 \author{Daniel Castro Pasten Benjamin}
 \email{daniel.castropasten9@gmail.com}
-\affiliation{Theoretical Cosmology / High Energy Physics Unit}
+\affiliation{Independent Researcher}
 \date{\today}
 \fi
 
 \begin{abstract}
-We present a formulation of the \emph{Dynamic Vacuum Coupling
-Hypothesis} (DVCH), a nonlinear interacting-vacuum scenario treated as an
-effective macroscopic closure within a covariant interacting dark-sector
-framework. The model combines power-law tracking between vacuum and matter
-densities with an ultraviolet (UV) curvature suppression inspired by
-higher-curvature effective field theory (EFT). We
-(i)~provide a consistent covariant action-based motivation for dark-sector
-interaction via conformal matter coupling to a scalar EFT,
-(ii)~derive the exact implicit background system in terms of
-$E(z)=H(z)/H_0$ and obtain the exact energy-transfer function $Q$ implied by
-the DVCH closure,
-(iii)~show that the effective vacuum equation of state satisfies
-$w_{\Lambda,\mathrm{eff}}>-1$ whenever $Q<0$, while any numerical
-phantom-divide crossing must correspond to a sign change of $Q$ or to an
-inconsistent plotting convention,
-(iv)~derive the conditions under which the autonomous background system
-approaches a Minkowski end state, and
-(v)~confront the model with real cosmological data at background level:
-a Markov Chain Monte Carlo analysis of the Pantheon$+$ supernova sample
-(1701 SNe), DESI DR1 BAO, and cosmic-chronometer data, and a separate Cobaya
-pipeline with a DVCH-patched CAMB against the Planck 2018
-TT/TE/EE high-$\ell$ likelihood. Late-time data prefer DVCH over $\Lambda$CDM
-with $\Delta\ln Z\simeq+10.5$ (Jeffreys: very strong); against the
-$w_0w_a$CDM control model the raw difference is $\Delta\ln Z\simeq+2.8$ but
-$+2.3$ of it is a prior-volume (Occam) term, and the prior-independent
-best-fit comparison gives $\Delta\chi^2=+0.5$, i.e.\ the two models fit these
-data equally well. The DVCH tracking index is constrained to
-$n=0.50\pm0.09$. Planck TT/TE/EE, by contrast, does not
-separate the models ($\Delta\chi^2\simeq+1.0$) and constrains $n$ to small
-values, $n\simeq0.06$ with prior range $n\in[0.01,0.99]$. We quantify the
-resulting $\sim3$--$4\sigma$ internal tension between the two data sets and
-discuss its interpretation as a limit of the background-level treatment rather
-than as a decisive confirmation or refutation. In this form, DVCH is presented
-as an effective interacting-vacuum framework whose late-time phenomenology is
-strongly favoured by the expansion history, while full perturbative and joint
-CMB consistency remains open.
+We present the Dynamic Vacuum Coupling Hypothesis (DVCH), a nonlinear
+interacting-vacuum closure motivated by conformal matter coupling and UV
+curvature suppression. We derive the
+exact implicit background, the interaction kernel $Q$, the effective equation
+of state, and the conditions for a Minkowski end state. The interacting
+reading faces severe background tensions on Pantheon$+$, DESI DR1 BAO,
+cosmic chronometers and Planck 2018; its earlier Planck-only likelihood-ratio
+comparison ($\Delta\chi^2=+14.04$ at $n=0.097$, $\beta=0.101$) is superseded
+because a later joint minimization finds a lower Planck $\chi^2$ for
+$\Lambda$CDM ($2760.37$ versus $2766.81$, i.e.\ $6.44$ lower; a rounded
+re-evaluation gives $2760.29$, $6.52$ lower), so a global re-minimization of the
+interacting closure remains required. The non-interacting reading conserves matter
+separately and admits a parameter-free specialization, ultraviolet-regularized
+Hubble dark energy (UV-HDE), with $n=1/3$ and $\beta=1$, no
+matter-dark-energy exchange ($Q=0$), and Planck-scale saturation
+$H^2=H_0^2E^2(1-\epsilon_{\mathrm{Pl}}E^2)$. UV-HDE is not the standard
+holographic dark-energy model: it is a conserved dark-energy fluid with
+$w_{\mathrm{DE}}\neq-1$ rather than a vacuum with $p=-\rho$. Its equation of state
+crosses $w=-1$ near $z\simeq0.42$ ($w_{\mathrm{DE}}(0)\simeq-0.87$), outside the
+single canonical no-ghost theorem. Four-chain sampling and minimizations give
+$\chi^2_{\min}=4172.40$ for UV-HDE versus $4180.65$ for $\Lambda$CDM
+($\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247$, $\Delta k=0$;
+look-elsewhere caveat for $n=1/3,\beta=1$, and prior-inclusive
+$\Delta(-2\ln P)=-6.98$). The best fit has $H_0=68.08$, $\Omega_m=0.307$,
+$\sigma_8=0.819$, $S_8=0.828$, $r_d=147.29$~Mpc. Sampling stopped before
+$R-1<0.01$ (global $R-1=0.045$ UV-HDE, $0.094$ $\Lambda$CDM; individual
+cosmological $R-1<0.002$ and $<0.005$).
 \end{abstract}
 
 \ifsnclass
-\keywords{Dark energy, Interacting vacuum, Lyapunov stability, Minkowski future}
+\keywords{Dark energy, Interacting vacuum, UV-HDE, Planck cutoff, Lyapunov stability, Minkowski future}
 \fi
 
 
@@ -134,7 +125,7 @@ CMB consistency remains open.
 \label{sec:intro}
 
 The standard $\Lambda$CDM model, while remarkably successful, is under intense
-scrutiny because of the persistent ``Hubble tension''---a $5\sigma$
+scrutiny because of the persistent ``Hubble tension'', a $5\sigma$
 discrepancy between early-universe measurements from Planck and local
 late-time observations from SH0ES \cite{Aghanim:2018eyx,Riess:2021jrx}.
 In addition, the $S_8$ tension suggests that the Universe is less ``clumpy''
@@ -147,7 +138,7 @@ remain both theoretically consistent and observationally viable
 \cite{Amendola2000,Valiviita:2008iv,Wang:2016lxa}. Unlike ad hoc parameterizations that
 can trigger early-time instabilities, DVCH adopts a macroscopic closure
 motivated by ultraviolet (UV) curvature regularization and leads to a
-qualitatively distinct late-time Minkowski attractor. Here the goal is to define an internally consistent interacting-vacuum closure and to document background, stability, growth, and likelihood diagnostics, and to confront the closure with real Pantheon$+$/DESI DR1/cosmic-chronometer data and with the Planck 2018 high-$\ell$ likelihood \cite{Sola:2017znb,Nunes:2022bov,Pan:2021dxa}.
+qualitatively distinct late-time Minkowski attractor. Here the goal is to define an internally consistent interacting-vacuum closure and to document background, stability, growth, and likelihood diagnostics, and to confront the closure with real Pantheon$+$/DESI DR1/cosmic-chronometer data and with the Planck 2018 high-$\ell$ likelihood \cite{Aghanim:2018eyx,Planck:2019nip}.
 
 This work develops DVCH as a \emph{macroscopic closure} for a covariant
 interacting dark sector. The guiding philosophy is explicit: we do not claim
@@ -158,14 +149,14 @@ perturbative prescriptions, and clear numerical implementability.
 \subsection*{Validation framework for DVCH}
 \label{subsec:scope_revision}
 
-This work records a set of consistency checks for DVCH models, combining the covariant action-based motivation, the macroscopic background closure, the exact interaction kernel, the autonomous-system stability analysis, and the structure-growth diagnostic. The components treated here are the covariant motivation, the background closure, the exact interaction kernel, the global stability analysis, the sub-horizon growth calculation, the $(n,\beta)$ background robustness scan, a real-data late-time likelihood analysis, and a confrontation of the closure against the real Planck 2018 high-$\ell$ likelihood with a DVCH-patched CAMB in Cobaya. The repository also includes a passing suite of 21 automated numerical regression tests for these local calculations. The suite checks normalization, finite and positive background solutions, interaction and growth outputs, likelihood behavior, MCMC diagnostic formulas, source-table generation, error handling, preflight reporting, and the presence of generated MCMC diagnostics. It is a local regression suite for the consistency of the implementation itself.
+This work records a set of consistency checks for DVCH models, combining the covariant action-based motivation, the macroscopic background closure, the exact interaction kernel, the autonomous-system stability analysis, and the structure-growth diagnostic. The components treated here are the covariant motivation, the background closure, the exact interaction kernel, the global stability analysis, the sub-horizon growth calculation, the $(n,\beta)$ background robustness scan, a real-data late-time likelihood analysis, and a confrontation of the closure against the real Planck 2018 likelihood with a DVCH-patched CAMB in Cobaya. The repository also includes a passing suite of 24 automated numerical regression tests for these local calculations. The suite checks normalization, finite and positive background solutions, interaction and growth outputs, likelihood behavior, MCMC diagnostic formulas, source-table generation, error handling, preflight reporting, the corrected real-data sets (DESI DR1, cosmic chronometers), agreement of the fitted DVCH background with the reference provider, and the presence of generated MCMC diagnostics. It is a local regression suite for implementation consistency.
 
 The CMB/Planck requirements are represented explicitly in the diagnostic
 package: a DVCH background/source-table interface for CLASS/CAMB-style backend checks \cite{Blas:2011rf,Lewis:1999bs}, the photon--baryon/CMB
 component checklist, angular-spectrum and lensing targets, a Planck
 \texttt{clik} likelihood configuration target \cite{Planck:2019nip}, and a
 Cobaya-compatible Planck-stack configuration target
-\cite{Torrado:2020dgo}. Of these, the patched-CAMB runtime together with the official Planck high-$\ell$ likelihood and data \emph{has} been executed, and its converged posterior is reported in Sec.~\ref{subsec:planck_results}; the remaining components (photon--baryon hierarchy with the interaction, low-$\ell$, and lensing blocks) are still external integration targets, and the perturbative CMB validation claim is reserved for that future runtime. The aim is to state the assumptions and limitations of the UV-regularized interacting-vacuum closure and to separate local calculations from CMB literature benchmarks.
+\cite{Torrado:2020dgo}. Of these, the patched-CAMB runtime together with the official Planck likelihood and data \emph{has} been executed, including the background sector: the CAMB patch integrates the CDM--vacuum conservation equation, $H(z)$ reproduces the closure to $<8\times10^{-4}$ against an independent integration, and the nested $\Lambda$CDM point is recovered exactly. The earlier Planck-only minimization of the interacting closure is reported in Sec.~\ref{subsec:planck_results}; its $\Lambda$CDM reference minimum is not global, so that LRT is superseded and is not used as a definitive exclusion below. The final four-chain MCMC and separate minimizations for the fixed non-interacting UV-HDE specialization ($n=1/3$, $\beta=1$) and $\Lambda$CDM were completed on the joint Planck$+$CC$+$BAO$+$Pantheon$+$ stack, stopping explicitly before the strict $R-1<0.01$ gate; the final comparison gives $\chi^2_{\min,\mathrm{UV\text{-}HDE}}=4172.40$ versus $4180.65$ for $\Lambda$CDM ($\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247$, $\Delta k=0$) and is reported with its convergence diagnostics in Sec.~\ref{subsec:uvhde_final}.
 
 \section{Covariant theoretical basis: an interacting dark sector from an EFT-motivated action}
 \label{sec:action}
@@ -186,25 +177,30 @@ We consider (in units $\hbar=c=1$ unless explicitly restored)
 S &= \int \dd^4x\,\sqrt{-g}\Bigg[
 \frac{\mpl^2}{2} R
 -\frac{1}{2}(\nabla\phi)^2 - V(\phi)
-+ \frac{\gamma}{2}\lpl^2 R^2
++ \frac{c_R}{2}\lpl^2 R^2
 \Bigg]\\
 &\quad + S_m\!\left[\psi_m,\,A^2(\phi)\,g_{\mu\nu}\right]
 + S_r\!\left[\psi_r,\,g_{\mu\nu}\right].
 \end{aligned}
 \end{equation*}
-Here $A(\phi)$ is a conformal coupling function. The $R^2$ term is the simplest
+Here $A(\phi)$ is a conformal coupling function and $c_R$ is the
+dimensionless coefficient of the $R^2$ term; it is unrelated to the FLRW
+parameter $\beta\equiv(H_0/M_{\mathrm{DVCH}})^2$ introduced in
+Eq.~\eqref{eq:beta_mdvch}. The action is written with the full measure
+$\int \dd^4x\sqrt{-g}$, the Einstein term $\mpl^2R/2$, the canonical scalar
+kinetic term $-(\nabla\phi)^2/2$, and the potential $V(\phi)$. The $R^2$ term is the simplest
 local higher-curvature EFT correction, in the same broad class of curvature corrections used in early-universe model building \cite{Starobinsky:1980te}; its role is \emph{motivational} for a
 high-curvature suppression scale and does not dominate at observable redshifts.
 
 Varying the action yields
 \begin{equation}
-\nabla_\mu T^{\mu\nu}_{(m)} = +Q^\nu,\qquad
-\nabla_\mu T^{\mu\nu}_{(\phi)} = -Q^\nu,\qquad
+\nabla_\mu T^{\mu\nu}_{(m)} = -Q^\nu,\qquad
+\nabla_\mu T^{\mu\nu}_{(\phi)} = +Q^\nu,\qquad
 \nabla_\mu T^{\mu\nu}_{(r)}=0,
 \end{equation}
 with the standard scalar-tensor exchange vector
 \begin{equation}
-Q^\nu = \left(\frac{\dd \ln A}{\dd\phi}\right)T_{(m)}\,\nabla^\nu\phi,
+Q^\nu = -\left(\frac{\dd \ln A}{\dd\phi}\right)T_{(m)}\,\nabla^\nu\phi,
 \qquad T_{(m)} \equiv T^{\mu}{}_{(m)\mu}\simeq -\rho_m.
 \label{eq:Qvec_scalar_tensor}
 \end{equation}
@@ -238,7 +234,7 @@ equation of state (Sec.~\ref{sec:quintessence_eff}).
 DVCH is the choice of a specific functional relation
 $\rho_\Lambda=\rho_\Lambda(\rho_m,H)$ motivated by tracking and curvature
 suppression; given this closure, $Q$ is fixed by \eqref{eq:cont_L}. This
-replaces ambiguous ad hoc $Q\propto H\rho_i$ ansätze by an explicit $Q$
+replaces ambiguous ad hoc $Q\propto H\rho_i$ ans\"atze by an explicit $Q$
 computed from a stated $\rho_\Lambda(\rho_m,H)$.
 
 % ==============================================================
@@ -277,7 +273,9 @@ suppression of the effective vacuum density,
 \qquad 0<n<1.
 \label{eq:DVCH_covariant}
 \end{equation}
-Here $M_{\mathrm{DVCH}}$ is the fixed mass scale of the effective closure, and
+Here $M_{\mathrm{DVCH}}$ is the crossover scale of the effective closure
+(not assumed to be a heavy UV mass: the fitted range $\beta\sim0.1$--$1$
+corresponds to $M_{\mathrm{DVCH}}\sim H_0$, an infrared scale), and
 $\mathcal{I}$ denotes a positive local curvature/expansion invariant with
 mass dimension two. A convenient covariant choice is
 $\mathcal{I}\sim (R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma})^{1/2}$, or an
@@ -299,13 +297,15 @@ on a flat FLRW background and uses the mapping to the FLRW background
 \end{aligned}
 \label{eq:beta_mdvch}
 \end{equation}
-If desired, the dimensionless parameter used in the numerical scans can be
-written as $\alpha\equiv (\mpl/M_{\mathrm{DVCH}})^2$, so that
-$\beta=\alpha(H_0/\mpl)^2$; the physical cutoff scale is
-$M_{\mathrm{DVCH}}$, not the observer epoch.
-Thus $\alpha$ is the observer-independent coupling associated with the physical
-cutoff scale, while $\beta$ is the dimensionless FLRW bookkeeping parameter
-used after normalizing the expansion rate by the present value $H_0$.
+If desired, write $\alpha\equiv(\mpl/M_{\mathrm{DVCH}})^2$, so that
+$\beta=\alpha(H_0/\mpl)^2$. Thus $\alpha$ is the observer-independent
+coupling, while $\beta$ is the FLRW bookkeeping parameter. Note that
+$\beta\simeq1$ implies $M_{\mathrm{DVCH}}\simeq H_0\simeq1.4\times10^{-33}$~eV,
+the most infrared scale in cosmology, so in the fitted regime
+$\beta\sim0.1$--$1$ this parameter is \emph{not} a heavy UV scale. The label
+``UV-regularized'' refers to the high-curvature suppression of the closure
+in the early universe, not to a heavy ${M}_{\mathrm{DVCH}}$ in the fitted
+parameter range.
 The background closure used in the figures and CSV tables is therefore
 \begin{equation}
 \boxed{\Omega_\Lambda(z)=
@@ -343,9 +343,7 @@ FLRW background we project this dependence as a function of $E(z)$. The phrase
 vacuum density in the early-universe/strong-gravity regime, not a
 particle-physics ultraviolet cutoff imposed directly as a function of redshift.
 
-Equivalently, if the gravitational EFT is written as an expansion in inverse
-powers of a heavy scale, $M_{\mathrm{DVCH}}$ plays the role of the effective
-suppression scale for the macroscopic closure. The DVCH ratio
+The DVCH ratio
 $(1+\beta)/(1+\beta E^2)$ is the normalized FLRW version of the curvature
 suppression: it equals unity today and regularizes the effective vacuum-energy
 closure against uncontrolled growth as the background curvature/expansion scale
@@ -354,9 +352,18 @@ that the macroscopic closure is consistent with the standard EFT expectation
 that high-curvature corrections decouple as the cosmic expansion scale drops
 far below the cutoff scale.
 We emphasize:
-(i)~small $\beta$ corresponds to $M_{\mathrm{DVCH}}\gg H_0$;
-(ii)~the phenomenology at $z\lesssim \mathcal{O}(10^3)$ is effectively the
-$\beta\to 0$ regime.
+(i)~$\beta\ll1$ corresponds to $M_{\mathrm{DVCH}}\gg H_0$;
+(ii)~since $E^2(z)\sim\mathcal{O}(10^5$--$10^9)$ for
+$z\simeq10^2$--$10^3$, the condition $\beta E^2\ll1$ at those redshifts
+requires $\beta\ll10^{-5}$--$10^{-9}$. The fitted values
+$\beta\simeq0.1$--$1.1$ are \emph{not} in the $\beta\to0$ regime at high
+redshift. For $E>1$,
+$\dd[(1+\beta)/(1+\beta E^2)]/\dd\beta=(1-E^2)/(1+\beta E^2)^2<0$, so the
+high-curvature factor decreases monotonically with $\beta$; $\beta=1$ is not
+an extremum but simply the fixed UV-HDE value. The small-$\beta$ formulas
+used below must therefore be restricted explicitly to $\beta E^2\ll1$.
+(iii)~In UV-HDE with $n=1/3$, $\beta=1$, $Q=0$, the fitted parameters are
+not a $\beta\to0$ expansion and the closure is evaluated exactly.
 
 \paragraph{Relation to the Cardassian family and to scaling IDE.}
 The factor $\rho_\Lambda\propto\rho_m^{\,n}$ has a known antecedent in the
@@ -490,9 +497,9 @@ n
 }.
 \label{eq:Q_exact_box}
 \end{equation}
-For $\beta\ge 0$ and $0<n<1$, the bracket is positive throughout the
-perturbative regime $\beta E^2\ll 1$ relevant for the fiducial EFT
-interpretation (indeed it is $\simeq n$ when $\beta\ll 1$), hence
+For $\beta\ge0$ and $0<n<1$, the bracket is positive when
+$\beta E^2\ll n$ (rather than merely $\beta E^2\ll1$, which is insufficient
+if $n<\beta E^2$), since it then approaches $n>0$; under this condition
 \begin{equation}
 \Qtilde<0\quad \Rightarrow \quad Q<0,
 \end{equation}
@@ -530,9 +537,13 @@ $\Omega_m(z)\approx \Omm(1+z)^3$, then
 For example, with $n=0.2$ and $\OmL/\Omm\simeq 2.17$,
 \begin{equation}
 f_{\rm EDE}(1100)\equiv \left.\frac{\Omega_\Lambda}{\Omega_m}\right|_{z=1100}
-\simeq 2.17\times 1100^{-2.4}\simeq 2.8\times 10^{-8},
+\simeq 2.17\times 1100^{-2.4}\simeq 1.09\times 10^{-7},
+\label{eq:EDE_bound}
 \end{equation}
-well below percent-level EDE limits.
+where the ratio is normalized to matter; normalized to the total density
+($\Omega_{\rm tot}\simeq\Omega_m+\Omega_r$, with $\Omega_r/\Omega_m\simeq0.34$
+at $z=1100$) it is $8.1\times10^{-8}$. Either convention is far below
+percent-level EDE limits.
 
 % ==============================================================
 \section{Effective equation of state and ghost-free scalar reconstruction}
@@ -551,7 +562,7 @@ w_{\Lambda,\mathrm{eff}}
 \label{eq:weff}
 \end{equation}
 Therefore the sign of $1+w_{\Lambda,\mathrm{eff}}$ is controlled entirely by
-the sign of $Q$: if $Q<0$ the behavior is quintessence-like, while any
+the sign of $Q$: for $Q<0$ the behavior is quintessence-like, while any
 phantom-divide crossing $w_{\Lambda,\mathrm{eff}}=-1$ necessarily coincides
 with $Q=0$. In particular, a numerical phase with
 $w_{\Lambda,\mathrm{eff}}<-1$ cannot coexist with the blanket statement
@@ -647,21 +658,23 @@ u' &= -4u.
 \subsection{Critical points and linear stability}
 \label{subsec:critical_points}
 
-The physically relevant fixed points are:
-\begin{enumerate}
-\item Radiation point: $P_R=(x,y,u)=(0,0,u)$ with $u>0$ (a line of points in
-this normalization).
-\item Matter point: $P_M=(x,y,u)=(x,0,0)$ with $x>0$ (a line).
-\item Minkowski point: $P_0=(0,0,0)$.
-\end{enumerate}
-Because we normalize by $\Ecrit$ rather than $3\mpl^2H^2$, the Minkowski point
-is \emph{well-defined}.
+The finite fixed points of the autonomous system in $(x,y,u)$ are
+determined by $f_1=f_2=f_3=0$. The only finite fixed point is
+$P_0=(x,y,u)=(0,0,0)$. The apparent ``matter line''
+$P_M=(x,0,0)$ with $x>0$ is \emph{not} a fixed point because
+$f_1(P_M)=-3x\neq0$, and the ``radiation line'' $P_R=(0,0,u)$ with $u>0$ is
+\emph{not} a fixed point either because $f_3(P_R)=-4u\neq0$. In the relative
+fraction variables $\Omega_i\equiv\rho_i/\rho_{\mathrm{crit}}(z)=(x,y,u)_i/E^2$
+(with $x_1=x$, $x_2=y$, $x_3=u$) one recovers the familiar matter- and
+radiation-dominated fixed points; there
+$y/x\propto a^{+3(1-n)}$ (consistently with Eq.~\ref{eq:EDE_scaling}), so at
+early times ($a\to0$) $y/x\to0$ and matter domination is approached for
+$0<n<1$.
 
-The Jacobian analysis around $P_R$ and $P_M$ reproduces the expected behavior:
-radiation is unstable to matter (since $u'=-4u$ decays fastest in forward
-time), matter is a saddle enabling exit to the vacuum-tracking regime.
-The Minkowski point is non-hyperbolic (Jacobian eigenvalues vanish) and must
-be assessed globally rather than by naive linearization.
+Because we normalize by $\Ecrit$ rather than $3\mpl^2H^2$, the Minkowski point
+is well defined. The point $(0,0,0)$ is a removable $0/0$ singularity of
+$f_1$ and $f_2$ (their ratios have finite directional limits), so it must be
+assessed with the Lyapunov proof below.
 
 For completeness, writing the reduced vector field as
 $\mathbf{F}(x,y,u)=(f_1,f_2,f_3)$ with
@@ -678,18 +691,17 @@ J(x,y,u)=
 \end{pmatrix}.
 \label{eq:jacobian}
 \end{equation}
-Along the matter line $P_M=(x,0,0)$ ($x>0$),
-\begin{equation}
-J(P_M)=
-\begin{pmatrix}
--3 & 3n & 0\\
-0 & -3n & 0\\
-0 & 0 & -4
-\end{pmatrix},
-\end{equation}
-with eigenvalues $\{-3,-3n,-4\}$. Along the radiation line
-$P_R=(0,0,u)$ ($u>0$), the $(x,y)$ block is non-hyperbolic, while the
-radiation direction has eigenvalue $-4$.
+The algebraic continuation along $x\to x>0$, $y,u\to0$ has eigenvalues
+$\{-3,-3n,-4\}$ (all negative for $n>0$) and is not a saddle in the original
+$(x,y,u)$ variables (where $P_M$ is not even a fixed point). In the relative
+fraction variables $\Omega_i=(x,y,u)_i/E^2$ the formal matter point is instead
+a saddle for $0<n<1$: the vacuum/dark-energy direction $\Omega_\Lambda$ has
+eigenvalue $+3(1-n)>0$ (the vacuum fraction grows along it), while near the
+matter point $\Omega_r=u/E^2\propto a^{-1}$ has eigenvalue $-1$. The value
+$-4$ is the eigenvalue of $u$ in the original variables $(x,y,u)$, not of
+$\Omega_r$. Along the formal radiation boundary $x,y\to0$ the $(x,y)$ block
+is non-hyperbolic, while the radiation direction has eigenvalue $-4$ in the
+original variables.
 
 \subsection{Global Lyapunov proof of depletion to Minkowski}
 \label{subsec:lyapunov}
@@ -700,12 +712,12 @@ V(x,y,u) \equiv E^2 = x+y+u \ge 0.
 \end{equation}
 Differentiate using \eqref{eq:uprime} and \eqref{eq:xprime_general}--\eqref{eq:yprime_general}:
 \begin{equation}
-V' = x'+y'+u' = (-3x) + (-4u).
+V^{\prime}=x^{\prime}+y^{\prime}+u^{\prime}=(-3x)+(-4u).
 \label{eq:Vprime}
 \end{equation}
 Thus, for all trajectories with $x\ge 0$, $u\ge 0$,
 \begin{equation}
-V' = -3x - 4u \le 0,
+V^{\prime}=-3x-4u\le0,
 \end{equation}
 with equality only when $x=u=0$. Moreover, with $0<n<1$ the closure implies
 $y\to 0$ as $x\to 0$ (since $y\propto x^n$), hence the largest invariant set
@@ -724,37 +736,52 @@ but the attractor of the depleted densities in this normalization.
 \label{sec:results}
 
 The statistical viability of the DVCH framework cannot be assessed from the
-present diagnostics alone; it requires a converged likelihood analysis
-against real cosmological probes. This section reports exactly that. Two
-independent analyses were executed against public data:
+present diagnostics alone; it requires a likelihood analysis against real
+cosmological probes. This section reports the executed analyses, including
+the final joint comparison. Three stages were completed against public data:
 
 \begin{enumerate}
     \item A background-level late-time analysis of the DVCH closure against the
-    real Pantheon$+$ SH0ES supernova sample (1701 SNe with the full
-    STAT$+$SYS covariance), the DESI DR1 BAO measurements, and the
-    Moresco et al.\ cosmic-chronometer compilation, with both MCMC posteriors
-    and Bayesian evidence computed by nested sampling.
-    \item A full Cobaya/CAMB pipeline with the DVCH interaction patched into
-    CAMB, run against the real Planck 2018 TT/TE/EE high-$\ell$
-    (\texttt{plik\_rd12\_HM\_v22b\_TTTEEE}) likelihood with the official
-    18-parameter nuisance sector, producing a converged MCMC posterior
-    ($R-1<0.03$, $1.17\times10^5$ accepted samples over 5 chains).
+    real Pantheon$+$ SH0ES supernova sample restricted to $z>0.01$ and to the
+    non-calibrator SNe (1580 of the 1701, with the full STAT$+$SYS covariance),
+    the DESI DR1 BAO measurements in their published form (correlated
+    $D_M/r_d$ and $D_H/r_d$ plus isotropic $D_V/r_d$), and the 31-point
+    cosmic-chronometer compilation, with both MCMC posteriors and Bayesian
+    evidence computed by nested sampling and with $r_d$ marginalised.
+    \item A Cobaya/CAMB pipeline with the DVCH interaction patched into
+    CAMB, run against the Planck 2018 TT/TE/EE likelihood. This run included
+    the background patch that integrates the CDM--vacuum conservation
+    equation, the official nuisance priors, and re-optimised nested minima;
+    the corrected CMB comparison is reported in
+    Sec.~\ref{subsec:planck_results}, with the earlier perturbation-only
+    exploratory chain retained only as historical diagnostics.
+    \item The final joint Planck $+$ CC $+$ DESI DR1 BAO $+$ Pantheon$+$
+    analysis of the fixed non-interacting UV-HDE specialization
+    ($n=1/3$, $\beta=1$, $Q=0$) and $\Lambda$CDM, with four chains per model
+    (30\% burn-in) and independent Cobaya minimizations. The results,
+    including the exact $\chi^2_{\min}$ breakdown, best-fit and posterior
+    parameters, convergence diagnostics, and corner plots, are reported in
+    Sec.~\ref{subsec:uvhde_final}.
 \end{enumerate}
 
-Both analyses use $\Lambda$CDM as the nested reference model: the DVCH
-closure returns exactly to $\Lambda$CDM for $n=0,\beta=0$, so every
-comparison below is between two versions of the same physical framework
-rather than between unrelated parametrisations. The public data products are
-cited through the corresponding survey papers
+The $\Lambda$CDM reference model is nested in the free $(n,\beta)$ closure
+at $n=0,\beta=0$; the fixed UV-HDE specialization is instead a
+parameter-free realization with $\Delta k=0$ relative to $\Lambda$CDM. The
+public data products are cited through the corresponding survey papers
 \cite{Aghanim:2018eyx,Planck:2019nip,Adame:2024ywp,Brout2022,Moresco:2016mzx}.
 
 The observational material is interpreted conservatively. Where a diagnostic
 is not yet at publication standard we say so explicitly. In particular, the
-background-level results use a late-time closure only, and the Planck
-analysis is a high-$\ell$ TT/TE/EE run: combining both into a single joint
-posterior is a well-defined but separate task that is \emph{not} performed
-here. The tension reported in Sec.~\ref{subsec:tension} is therefore the
-honest output of the two analyses, not a resolved joint constraint.
+joint sampling of Sec.~\ref{subsec:uvhde_final} was stopped explicitly before
+the strict $R-1<0.01$ gate and its convergence diagnostics are reported
+alongside the results; the perturbative treatment of the interaction is
+bounded by the measured $\delta Q$ source contribution rather than by a
+complete $\delta Q\neq0$ implementation. The apparent tension between the
+CMB and late-time values of $n$ reported in earlier versions of this work was
+obtained from a late-time fit that contained data errors (wrong DESI DR1
+observables, two non-chronometer $H(z)$ points, the full Pantheon$+$
+sample); it was recomputed against the corrected fit and replaced by the
+fixed-point background-sensitivity test of Sec.~\ref{subsec:tension}.
 
 That late-time statement is necessary but not sufficient for a complete
 cosmological model test. A referee-grade analysis must also verify that the
@@ -773,69 +800,64 @@ diagnostic implementation, realized as the plain Python
 script \texttt{dvch\_colab\_simple.py}. This route requires only standard
 Python packages, evaluates the implicit DVCH background, writes
 \texttt{dvch\_background\_table.csv}, and produces the diagnostic summary figure
-shown below. The second level consists of the more advanced Cobaya diagnostic implementation
+stored in the repository. The second level consists of the more advanced Cobaya diagnostic implementation
 \texttt{dvch\_theory.py}+\texttt{dvch\_cobaya.yaml}, intended as the
 starting point for likelihood work \cite{Torrado:2020dgo}. Public observational data products are
 cited through the corresponding survey papers rather than through notebook URLs
 \cite{Aghanim:2018eyx,Planck:2019nip,Adame:2024ywp,Brout2022,Moresco:2016mzx}.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/dvch_results_with_numbers.png}
-\caption{Complete easy DVCH diagnostic output with plots and numerical
-values. The top row shows $H(z)$, the density components, and the interaction
-kernel $\widetilde Q=Q/(3H_0\rho_{\rm crit,0})$. The middle table reports the
-representative numerical values at selected redshifts, and the lower text box
-summarizes the numerical consistency checks.}
-\label{fig:dvch_easy_summary}
-\end{figure*}
 
-
-
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/dvch_sigma8_global_comparison.png}
-\caption{Growth, $\sigma_8/S_8$, and global comparison dashboard for the
-DVCH diagnostic implementation. The displayed $\sigma_8$ and $S_8$ values are
-low-redshift growth estimates normalized to a reference
-$\sigma_{8,\Lambda{\rm CDM}}=0.811$, not a substitute for a final
-Planck-level Boltzmann posterior. The lower table separates blocks that are
-background-ready from the CMB benchmark block based on the CLASS/CAMB interface and Planck literature targets.}
-\label{fig:dvch_sigma8_global}
-\end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/dvch_realdata_diagnostics.png}
-\caption{Additional non-overlapping real-data best-fit diagnostics generated
+\caption{Additional non-overlapping real-data posterior-median diagnostics
 from the self-contained master cell. The panels show the deceleration parameter
 and transition redshift, the interaction-sign diagnostic, and the
-regularized statefinder plane. The repeated growth/RSD information from
-Fig.~\ref{fig:dvch_sigma8_global} is intentionally omitted here.}
+regularized statefinder plane.}
 \label{fig:dvch_realdata_diagnostics}
 \end{figure*}
 
 \begin{table*}[t]
 \centering
 \caption{Non-overlapping diagnostic numbers associated with
-Fig.~\ref{fig:dvch_realdata_diagnostics}. Only the new kinematic and
-state-equation diagnostics are listed; growth and global-fit summaries are kept
-in Fig.~\ref{fig:dvch_sigma8_global} and Table~\ref{tab:final_global_status}.}
+Fig.~\ref{fig:dvch_realdata_diagnostics}. The numbers are evaluated at the
+posterior median $(\Omega_m,H_0,n,\beta)=(0.3804,68.08,0.5175,1.1036)$;
+the true best-fit point, in the order
+$(\Omega_m,H_0,M,n,\beta,r_d)=(0.3804,68.02,-19.408,0.4226,0.5257,147.03)$,
+differs mainly in $n$ and $\beta$ (while $H_0$ changes by only $0.09\%$).
+Only the new kinematic and state-equation diagnostics are
+listed; growth and global-fit summaries are kept in
+Table~\ref{tab:final_global_status} and the repository outputs.}
 \label{tab:realdata_diagnostics}
 \begin{tabular}{lc}
 \toprule
 Diagnostic & Value \\
 \midrule
-DVCH transition redshift $z_t$ from $q(z_t)=0$ & $0.70755$ \\
-$\Lambda$CDM reference transition redshift $z_t$ & $0.64263$ \\
-Transition shift $\Delta z_t$ & $+0.06492$ \\
-$\min\,\widetilde Q$ over $-0.95\le z\le2$ & $-0.0954$ \\
-$\max\,\widetilde Q$ over $-0.95\le z\le2$ & $-0.0312$ \\
+Posterior median used ($\Omega_m,H_0,n,\beta$) & $0.3804,\,68.08,\,0.5175,\,1.1036$ \\
+DVCH transition redshift $z_t$ from $q(z_t)=0$ & $0.70925$ \\
+$\Lambda$CDM reference transition redshift $z_t$ & $0.48203$ \\
+Transition shift $\Delta z_t$ & $+0.22722$ \\
+$\min\,\widetilde Q$ over $0\le z\le2$ & $-0.118475$ \\
+$\max\,\widetilde Q$ over $0\le z\le2$ & $+0.571921$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
+\textbf{Sign of the interaction.}\quad As recorded in
+Table~\ref{tab:realdata_diagnostics} and
+Fig.~\ref{fig:dvch_realdata_diagnostics}, the sign structure is not a typo.
+At the posterior median $(n,\beta)=(0.5175,1.1036)$, $\widetilde Q$ changes
+sign within $0\le z\le2$: $\widetilde Q(0)\simeq-0.107<0$, and it becomes
+positive only near $z\simeq0.8$. The best-fit point is different,
+$(n,\beta)=(0.4226,0.5257)$. The qualitative statements made elsewhere (that
+the vacuum always donates energy to matter, i.e.\ $\widetilde Q<0$, and that
+consequently $w_{\Lambda,\rm eff}>-1$) are derived under the sufficient
+small-curvature condition $\beta E^2\ll n$; at the posterior median
+$\beta\simeq1.1$ and $\beta E^2>n$ already at $z=0$, which violates the
+sufficient condition but does not by itself force $\widetilde Q>0$ (as
+$\widetilde Q(0)$ remains negative and crosses later). The sign change is a
+genuine property of the closure rather than an artefact of the diagnostic.
 
 \begin{figure*}[t]
 \centering
@@ -864,9 +886,9 @@ Grid size & $272$ parameter points \\
 Viable background points & $150$ \\
 Viable fraction & $0.551$ \\
 Scanned range in $n$ & $0.05\le n\le0.45$ \\
-Scanned range in $\beta$ & $10^{-6}\le\beta\le10^{-1}$ \\
+Scanned range in coupling $\beta$ & $10^{-6}\le\beta\le10^{-1}$ \\
 Median $z_t$ among viable points & $1.251$ \\
-Largest $\widetilde Q$ among viable points & $-3.12\times10^{-2}$ \\
+$\max\widetilde Q$ among viable points (least negative) & $-3.12\times10^{-2}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -875,7 +897,7 @@ Largest $\widetilde Q$ among viable points & $-3.12\times10^{-2}$ \\
 \centering
 \caption{Summary of the DVCH--$\Lambda$CDM comparison against real data.
 ``Executed'' denotes a completed analysis on the public data products named
-in the row; the interpretation column states the result, not the intent.
+in the row; the interpretation column states the result, not the intent
 \cite{Aghanim:2018eyx,Planck:2019nip,Adame:2024ywp,Brout2022,Moresco:2016mzx}.}
 \label{tab:final_global_status}
 \scriptsize
@@ -886,69 +908,114 @@ Block & Data & Result & Interpretation \\
 Background $H(z)$ & \texttt{dvch\_background\_table.csv}, \texttt{dvch\_robustness\_scan.csv} &
 $E(z)>0$ for the fiducial run; $150/272$ scanned points pass background tests &
 Fiducial background and finite parameter scan in the stated range. \\
-Interaction $Q$ & \texttt{dvch\_background\_table.csv} &
-$\widetilde Q(0)=-0.0954$ in the displayed fiducial background table &
+Interaction $\widetilde Q$ & \texttt{dvch\_realdata\_diagnostics.csv} (posterior median) &
+$\widetilde Q\in[-0.118,+0.572]$ over $\mbox{$0\le z\le 2$}$: \emph{changes sign} &
 Sign history is finite and reported with the adopted convention. \\
-Growth $\sigma_8/S_8$ & \texttt{dvch\_growth\_sigma8\_table.csv} &
-$\sigma_{8,\rm DVCH}\simeq S_{8,\rm DVCH}\simeq0.745$ &
-Low-redshift growth estimate; not a final Planck-normalized posterior. \\
-\textbf{SNe Pantheon$+$ (real)} & 1701 SNe, STAT$+$SYS cov.\ (\texttt{dvch\_vs\_lcdm\_real.py}) &
+Growth $\sigma_8/S_8$ & \texttt{dvch\_sigma8\_s8\_summary.csv} & 
+Final joint posterior: $\sigma_{8,\mathrm{UV\text{-}HDE}}=0.817\pm0.006$,
+$S_{8,\mathrm{UV\text{-}HDE}}=0.829\pm0.010$; $\sigma_{8,\Lambda\mathrm{CDM}}=0.809\pm0.006$,
+$S_{8,\Lambda\mathrm{CDM}}=0.817\pm0.010$ &
+Supersedes the earlier low-$z$ diagnostic $\sigma_{8}\simeq S_8\simeq0.745$. \\
+\textbf{SNe Pantheon$+$ (real)} & 1580 SNe ($z>0.01$, no calibrators), STAT$+$SYS cov.\ (\texttt{dvch\_vs\_lcdm\_real.py}) &
 Executed: $5.3\times10^4$ MCMC samples, $\ln Z$ by nested sampling &
 See Sec.~\ref{subsec:bayes_latetime} for the evidence comparison. \\
-\textbf{DESI DR1 BAO + CC (real)} & 6 BAO $D_M/r_d$ + 33 $H(z)$ points, same fit &
+\textbf{DESI DR1 BAO + CC (real)} & 12 BAO observables (Table~1 of \cite{Adame:2024ywp}, correlated) + 31 $H(z)$, same fit &
 Executed jointly with the SNe above &
 Posterior medians in Table~\ref{tab:latetime_mcmc}. \\
-\textbf{Model comparison (real)} & Same data, nested sampling &
-$\Delta\ln Z=+10.53\pm0.40$ vs $\Lambda$CDM, $+2.79\pm0.42$ vs $w_0w_a$CDM
-(of which $+2.32$ is an Occam/prior-volume term; the prior-independent
-$\Delta\chi^2_{\rm fit}=+0.49$, i.e.\ both fit equally well) &
-DVCH strongly preferred over $\Lambda$CDM; equivalent in fit quality to its
-same-parameter control once prior volumes are equalised. \\
-\textbf{Planck 2018 high-$\ell$ (real)} & \texttt{plik\_rd12\_HM\_v22b\_TTTEEE.clik} + DVCHCAMB in Cobaya &
-Executed: $R-1=0.0295$, $1.17\times10^5$ samples, $\Delta\chi^2=+0.96$ vs $\Lambda$CDM &
-CMB does not separate the models; with widened prior $n\in[0.01,0.99]$ constrains $n=0.063\ [0.026,0.13]$ (Sec.~\ref{subsec:planck_results}). \\
+\textbf{Model comparison (real)} & Same data, $\chi^2$ min and nested sampling &
+$\Delta\chi^2_{\rm fit}=-3.60$ vs $\Lambda$CDM with 2 extra parameters
+($\Delta\mathrm{AIC}=+0.4$); see Sec.~\ref{subsec:bayes_latetime} for $\ln Z$ &
+No significant preference for the free $(n,\beta)$ DVCH; equivalent to the $w_0w_a$CDM control. \\
+\textbf{Final joint UV-HDE vs $\Lambda$CDM} &
+Planck 2018 (TT/TE/EE$+$low-$\ell$$+$lowE$+$lensing)$+$CC$+$DESI DR1 BAO$+$Pantheon$+$;
+4 chains each $+$ independent minimization &
+$\chi^2_{\min,\mathrm{UV\text{-}HDE}}=4172.4026$, $\chi^2_{\min,\Lambda\mathrm{CDM}}=4180.6496$;
+$\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247000$ with $\Delta k=0$.
+Global $R-1$: $0.045198$ (UV-HDE), $0.094330$ ($\Lambda$CDM);
+per-parameter cosmological $R-1<0.002$ and $<0.005$ (stopped before $0.01$) &
+Fixed-parameter UV-HDE improves the joint best fit with zero extra parameters;
+posterior errors carry the stated convergence caveat
+(Sec.~\ref{subsec:uvhde_final}). \\
+\textbf{Planck 2018 (real)} & \texttt{plik\_rd12\_HM\_v22b\_TTTEEE.clik} + DVCHCAMB (background-patched) in Cobaya &
+Official minimizers (free nuisance, background-patched CAMB):
+Earlier Planck-only minima: LCDM $=2766.81$, DVCH $=2780.85$
+($n=0.097$, $\beta=0.101$); superseded because the later joint LCDM minimum
+stores $\chi^2_{\rm Planck}=2760.37$ ($6.44$ lower; rounded direct
+evaluation $2760.29$, $6.52$ lower). CAMB reproduces the closure to $<8\times10^{-4}$ &
+The old $\Delta\chi^2=+14.04$ LRT is not global; re-minimization of the
+interacting closure remains open (Sec.~\ref{subsec:planck_results}). \\
 \textbf{CMB--late-time tension} & Independent CMB and expansion fits &
-Forcing $n=0.47$ into Planck: $\Delta\chi^2\simeq+15.8$ &
-$\simeq3.9\sigma$ internal tension; discussed in Sec.~\ref{subsec:tension}. \\
+The previous value ($\simeq3.9\sigma$) used $n=0.47$ from a late-time fit
+with erroneous data and is withdrawn. Fixed-point profile with the real CAMB
+at the $\Lambda$CDM cosmology: the cost rises steeply with $n$ and $\beta$
+(late-time median: $\Delta\chi^2\simeq+5.9\times10^4$) &
+Fixed-point profile shows strong background sensitivity; the old LRT is superseded pending global re-minimization (Sec.~\ref{subsec:tension}). \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \noindent\textbf{Execution status of the Planck pipeline.}
 The CAMB build carrying the DVCH module was compiled and the official Planck
-high-$\ell$ \texttt{plik\_rd12\_HM\_v22b\_TTTEEE.clik} data directory was
+\texttt{plik\_rd12\_HM\_v22b\_TTTEEE.clik} data directory was
 opened successfully by \texttt{clik}; its built-in reference vector reproduces
-the package check value to $|\Delta|=4\times10^{-7}$. The Cobaya MCMC then
-sampled the full 26-parameter space (6 cosmological $+$ 2 DVCH $+$ 18
-nuisance) and converged at $R-1=0.0295$ on $1.17\times10^5$ accepted
-samples over 5 chains, and the $\Lambda$CDM nested subcase was
-re-optimised from the same pipeline as a control. The numerical Planck
-values quoted in Sec.~\ref{subsec:planck_results} are therefore outputs of
-this run, not literature benchmarks. What is \emph{not} done in this article
-is also stated explicitly: the low-$\ell$ and lensing likelihood blocks were
-initialised but not included in the sampled posterior, no joint
-late-time$+$CMB chain was run, and the perturbative treatment of the
-interaction in the photon--baryon hierarchy remains the matter-sector
-implementation of Sec.~\ref{sec:perturbations} rather than a full
-Boltzmann-level treatment in the Planck run itself.
-
-The Planck row of Table~\ref{tab:final_global_status} is therefore reported as
-an executed CMB analysis with a converged posterior, and every numerical
-Planck likelihood value quoted in this article comes from that run. The local
-files additionally include the DVCH source-table interface, the homogeneous
-CAMB-ready DVCH background provider, the linear synchronous-gauge perturbation
-closure, the CAMB Fortran interaction module, the Planck YAML target, and the
-matter-sector modified linear solver. The separate expansion-history,
-density-evolution, and interaction-rate plots are not repeated because their
-information is already consolidated in Fig.~\ref{fig:dvch_easy_summary}; the
-main text keeps the non-redundant composite and status figures only.
+the package check value to $|\Delta|=4\times10^{-7}$. The execution history
+is as follows, stated explicitly because the interpretation of the CMB
+numbers depends on it:
+\begin{itemize}
+    \item An exploratory Cobaya MCMC sampled the 26-parameter space
+    (6 cosmological $+$ 2 DVCH $+$ 18 nuisance) with the \emph{first}
+    version of the CAMB patch, which modified only the CDM perturbation
+    equation and left the background identical to $\Lambda$CDM
+    (verified numerically). That run stopped at $R-1=0.03$, included
+    the low-$\ell$ (commander), low-$\ell$ EE (simall) and lensing
+    blocks (the $\chi^2\simeq2768$ level is consistent with that
+    combination), and fixed several nuisance parameters that are free
+    in the Planck baseline. Its posterior is reported in
+    Sec.~\ref{subsec:planck_results} as an exploratory diagnostic only.
+    \item The CAMB patch was then extended to the \emph{background}
+    sector (\texttt{camb\_patch/README\_patch.md}): the CDM--vacuum
+    conservation equation is integrated and the implicit closure
+    defines both the matter and the vacuum densities, so $H(z)$ of the
+    patched CAMB reproduces the DVCH closure to $<8\times10^{-4}$
+    against an independent high-precision integration
+    (\texttt{dvch\_camb\_patch\_check.py}). The nested $\Lambda$CDM
+    point ($n=\beta=0$) is recovered exactly, bit for bit.
+    \item With that patched CAMB, the nuisance sector was corrected to
+    the official Planck 2018 priors (copied from the cobaya
+    \texttt{planck\_2018\_highl\_plik} definition), and both nested
+    minima were re-optimised with Cobaya BOBYQA \cite{Powell:2009}
+    (Eq.~\ref{eq:chi2_planck}): the CMB comparison of
+    Sec.~\ref{subsec:planck_results} refers to \emph{these} runs.
+\end{itemize}
+What still is \emph{not} referee-grade applies to the interacting closure:
+its MCMC chain has not been re-run to $R-1<0.01$ with the free nuisance
+sector (the re-optimised minima are), and the perturbative treatment of the
+interaction (in particular $\delta Q$ for the vacuum component) remains the
+matter-sector closure of Sec.~\ref{sec:perturbations}. The fixed
+non-interacting UV-HDE chains and minima, by contrast, are reported in
+Sec.~\ref{subsec:uvhde_final}. The local
+files additionally include the DVCH
+source-table interface, the homogeneous CAMB-ready DVCH background
+provider, the linear synchronous-gauge perturbation closure, the CAMB
+Fortran interaction module, the Planck YAML target, and the matter-sector
+modified linear solver. The separate expansion-history, density-evolution,
+and interaction-rate plots are not repeated because their information is
+available in the repository.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/dvch_late_time_residuals.png}
-\caption{Late-time residual diagnostic generated from the local exploratory
-fit. The panels compare DVCH and $\Lambda$CDM residuals for compressed DESI BAO
-and cosmic-chronometer points available to the diagnostic implementation \cite{Adame:2024ywp,Moresco:2016mzx}. This is not a CMB residual plot; Planck TT/TE/EE information is used here only through published benchmark constraints \cite{Planck:2019nip}.}
+\caption{Late-time residual diagnostic generated from the real-data best
+fits of Sec.~\ref{subsec:latetime_real}. The panels compare DVCH and
+$\Lambda$CDM residuals for the cosmic-chronometer compilation and the 12 DESI
+DR1 BAO observables of Table~1 of \cite{Adame:2024ywp} (circles $D_M/r_d$,
+triangles $D_H/r_d$, open squares $D_V/r_d$, all with published $1\sigma$
+error bars). Right: Pantheon$+$ binned residuals over $0.01\le z\le2.30$ in
+29 bins of width $\Delta z=0.079$; only the 12 bins with at least five SNe are
+shown, with weighted $1\sigma$ error bars. The isolated $+0.22$~mag bin near
+$z=1.0$ is a $\simeq1.8\sigma$ fluctuation of five SNe that are included in the
+1580-SN fit; it is not removed or downweighted. This is not a CMB residual
+plot; no Planck information enters these panels.}
 \label{fig:dvch_late_time_residuals}
 \end{figure*}
 
@@ -959,44 +1026,29 @@ sampled redshift range; it is not an RSD fit and is not a CMB-calibrated
 prediction for $f\sigma_8$.
 
 
- The $(H_0,\Omega_m,n,\beta)$ posterior summary from the converged runs of
+ The posterior summary from the runs of
  Secs.~\ref{subsec:latetime_real} and \ref{subsec:planck_results} is reported
- there in tabular form; the posteriors of the late-time MCMC are shown as
- corner plots in Fig.~\ref{fig:dvch_latetime_corner}, and the model evidence
- comparison is shown in Fig.~\ref{fig:dvch_model_comparison}. All
- posterior values quoted are the numerical MCMC outputs, not targets.
+ in tabular form, and the late-time model-evidence comparison is shown in
+ Fig.~\ref{fig:dvch_model_comparison}. All posterior values quoted are the
+ numerical MCMC outputs, not targets.
 
-\begin{center}
-\refstepcounter{figure}\label{fig:dvch_latetime_corner}
-\includegraphics[width=0.96\linewidth]{figures/dvch_latetime_corner.png}
-\begin{minipage}{0.96\linewidth}\footnotesize
-\textbf{Figure~\thefigure.} Late-time posteriors of $\Omega_m$, $H_0$,
-$M$, $n$ and $\beta$ on real data (Pantheon$+$ 1701 SNe with the full
-STAT$+$SYS covariance, DESI DR1 BAO, cosmic chronometers), from the
-$5.3\times10^4$-sample MCMCs of Sec.~\ref{subsec:latetime_real}. Blue:
-$\Lambda$CDM nested subcase ($n=\beta=0$). Orange: DVCH. Diagonals show
-the marginal posteriors; off-diagonals show the joint DVCH samples. The
-DVCH tracking index is constrained to $n=0.496\pm0.092$, clearly away from
-zero.
-\end{minipage}
-\end{center}
 
-\begin{center}
-\refstepcounter{figure}\label{fig:dvch_model_comparison}
-\includegraphics[width=0.85\linewidth]{figures/dvch_model_comparison.png}
-\begin{minipage}{0.9\linewidth}\footnotesize
-\textbf{Figure~\thefigure.} Bayesian evidence $\ln Z$ of the three models on
-the same real data (nested sampling, 400 live points): $\Lambda$CDM,
-$w_0w_a$CDM control, and DVCH. DVCH is very strongly preferred over
-$\Lambda$CDM ($\Delta\ln Z=+10.53\pm0.40$); the difference against
-$w_0w_a$CDM is dominated by the prior-volume (Occam) term, see
-Eq.~\eqref{eq:occam_stripped} and Eq.~\eqref{eq:chi2_w0wa}.
-\end{minipage}
-\end{center}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/dvch_model_comparison.png}
+\caption{Bayesian evidence $\ln Z$ of the three models on the same real data
+(nested sampling, 200 live points): $\Lambda$CDM, $w_0w_a$CDM control, and
+DVCH. The evidence difference is small on the Jeffreys scale
+(Sec.~\ref{subsec:bayes_latetime}); the prior-independent best-fit comparison
+gives $\Delta\chi^2=-3.6$ with two extra parameters, i.e.\ no significant
+preference, see Eqs.~\eqref{eq:dchi2_latetime} and~\eqref{eq:chi2_w0wa}.}
+\label{fig:dvch_model_comparison}
+\end{figure*}
 
  The same local workflow also provides a low-redshift growth
 estimate. Normalizing to a reference $\Lambda$CDM value
-$\sigma_{8,\Lambda{\rm CDM}}=0.811$, the fiducial DVCH background gives
+$\sigma_{8,\Lambda{\mathrm{CDM}}}=0.811$, the fiducial DVCH background gives
 \begin{equation}
 \sigma_{8,\mathrm{DVCH}}\simeq 0.745,
 \qquad
@@ -1007,18 +1059,31 @@ as a growth-level diagnostic, not as a final posterior from
 Planck+DESI+Pantheon$+$ chains.
 
 The real-data comparison of this article supersedes the earlier exploratory
-summary. The information-criterion numbers quoted in
-Fig.~\ref{fig:dvch_sigma8_global}, which were generated by the
-differential-evolution diagnostic implementation with the curvature regulator held at
-$\beta=10^{-4}$, are retained in the figure as a record of the exploratory
-stage and are \emph{not} part of the model comparison reported here. The
+summary. The exploratory information-criterion numbers generated by the
+differential-evolution diagnostic implementation with the curvature regulator
+held at $\beta=10^{-4}$ are retained only in the repository output as a record
+of the exploratory stage and are \emph{not} part of the model comparison
+reported here. The
 quantitative comparison uses the analysis of
-Secs.~\ref{subsec:latetime_real}--\ref{subsec:tension} on the real data sets,
-with $\Delta\ln Z=+10.53$ (vs.\ $\Lambda$CDM), $\Delta\ln Z=+2.79$ (vs.\
-$w_0w_a$CDM, of which $+2.32$ is prior volume; the prior-independent
-$\Delta\chi^2_{\rm fit}=+0.49$ shows both fit equally well) from nested
-sampling, and $\Delta\chi^2\simeq+0.96$ on Planck
-
+Secs.~\ref{subsec:latetime_real}--\ref{subsec:tension} on the real data
+sets: the prior-independent best-fit difference for the free $(n,\beta)$
+late-time analysis is
+$\Delta\chi^2_{\rm fit}=-3.60$ (DVCH$-$$\Lambda$CDM, two extra parameters)
+and the Bayesian evidence from nested sampling is given in
+Eq.~\eqref{eq:logZ_latetime}. The earlier background-patched Planck comparison gave
+$\Delta\chi^2_{\rm fit}=+14.04$ for the interacting closure, but that
+minimum is non-global (Sec.~\ref{subsec:planck_results}) and is no longer
+used as a quantitative exclusion; the final fixed-parameter
+UV-HDE joint minimization gives
+$\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247000$ with
+$\Delta k=0$ (Sec.~\ref{subsec:uvhde_final}). The earlier claim of
+$\Delta\ln Z\simeq+10.5$ (very strong evidence)
+came from a fit that used the wrong DESI observables, two BAO-derived
+``chronometers'' and the uncut Pantheon$+$ sample; it does not survive the
+corrections and is withdrawn here. The earlier provisional Planck estimate $\Delta\chi^2\simeq+0.96$ from the
+perturbation-only patched run is likewise withdrawn; no global re-minimized
+interacting-DVCH minimum is currently available to supersede it
+quantitatively.
 
 As an additional robustness check, the supplied scan over the $(n,\beta)$
 plane explicitly verifies numerical convergence of the implicit solver and
@@ -1119,11 +1184,21 @@ $\delta H/H=\mathcal{O}[(aH/k)^2\delta_m]$, so that
 \qquad k\gg aH.
 \label{eq:deltaQ_subh}
 \end{equation}
-Under these assumptions the $\delta Q$ source is parametrically subleading
-with respect to the background interaction friction term $\Gamma$ in
-\eqref{eq:growth}. Thus the growth equation below should be read as a
-controlled sub-horizon approximation rather than as a statement that
-$\delta Q$ vanishes identically in the full relativistic system.
+This assumption is \emph{not} parametrically justified at low redshift.
+Differentiating Eq.~\eqref{eq:Q_exact_box} in the $\beta\to0$ limit gives
+\begin{equation}
+\frac{\delta Q/(H\rho_m)}{\Gamma\,\delta_m}
+=\frac{r}{1+r},\qquad r\equiv\frac{n\rho_\Lambda}{\rho_m}.
+\label{eq:deltaQ_ratio}
+\end{equation}
+At $z=0$ with $n\simeq0.5$ and
+$\rho_\Lambda/\rho_m\simeq2.17$, this ratio is $r/(1+r)\simeq0.52$: the
+$\delta Q$ term is $O(1)$ and cancels more than half of the $\Gamma\delta_m$
+term rather than being subleading. The simplified growth equation
+(\ref{eq:growth}) below is therefore an illustrative approximation with
+$\delta Q$ neglected; it is not a complete relativistic prediction, and a
+calculation including $\delta Q$ at the re-optimized background is required
+before quoting precision growth constraints.
 
 \subsection{Sub-horizon growth equation used for \texorpdfstring{$f\sigma_8$}{f sigma 8}}
 \label{subsec:growth}
@@ -1132,18 +1207,26 @@ For $k\gg aH$ and neglecting DE clustering in the stable vacuum-like
 approximation, one may derive an effective second-order growth equation in
 $N=\ln a$:
 \begin{equation}
-\delta_m'' + \left(2+\frac{H'}{H}+\Gamma\right)\delta_m'
-- \frac{3}{2}\,\Omega_m^{(H)}(a)\,\mu(a)\,\delta_m \simeq 0.
+\begin{aligned}
+\delta_{m,NN} &+ \left(2+\frac{H'}{H}-\Gamma\right)\delta_{m,N}\\
+&-\left[\frac{3}{2}\,\Omega_m^{(H)}(a)\,\mu(a)
++\Gamma_N+\left(2+\frac{H'}{H}\right)\Gamma\right]\delta_m \simeq 0.
+\end{aligned}
 \label{eq:growth}
 \end{equation}
-Here $\Omega_m^{(H)}\equiv \rho_m/(3\mpl^2 H^2)$ is the \emph{instantaneous}
-matter fraction, and
+Here $\Omega_m^{(H)}\equiv\rho_m/(3\mpl^2 H^2)$ is the instantaneous matter
+fraction, primes denote derivatives with respect to $N=\ln a$, and
 \begin{equation}
-\Gamma(a)\equiv \frac{Q}{H\rho_m}
+\Gamma(a)\equiv\frac{Q}{H\rho_m},\qquad \Gamma_N\equiv\frac{\dd\Gamma}{\dd N}.
 \end{equation}
-acts as an extra friction (or anti-friction) term. For DVCH, $Q<0$ implies
-$\Gamma<0$, which modifies the effective damping and can shift growth relative
-to $\Lambda$CDM depending on epoch and parameter values. This interaction
+For DVCH, $Q<0$ implies $\Gamma<0$, so $-\Gamma>0$ in the damping term acts as
+extra friction: it slows growth and suppresses $f\sigma_8$ relative to
+$\Lambda$CDM. At the posterior median $\beta\simeq1.1036$ (not the
+best-fit $\beta=0.5257$), however, $\widetilde Q$ changes sign and $Q>0$ for
+$z\gtrsim0.8$, so $-\Gamma$
+becomes negative there and the interaction acts as anti-friction; a full
+growth analysis must use the sign-changing background rather than the
+constant-sign approximation. This interaction
 provides a direct mechanism to rebalance structure formation. Consequently,
 the DVCH parametrization provides a route to modifying the predicted
 growth history relevant to the $S_8$ tension reported by weak lensing surveys
@@ -1164,7 +1247,7 @@ amplitude $A_s$ and evolving it with the DVCH background and the
 interaction-modified perturbation equations. In the diagnostic figures of this
 article, however, $\sigma_8$ is not treated as a new Planck-normalized posterior
 constraint; it is a low-redshift growth estimate anchored to the stated
-reference value $\sigma_{8,\Lambda{\rm CDM}}=0.811$ unless explicitly noted
+reference value $\sigma_{8,\Lambda{\mathrm{CDM}}}=0.811$ unless explicitly noted
 otherwise. This is the second essential stress test after $H_0$: a viable DVCH
 fit should not merely avoid worsening the Hubble discrepancy, but should also
 remain compatible with the observed $S_8$ range inferred from weak lensing and
@@ -1213,62 +1296,63 @@ self-consistent Einstein--Boltzmann metric sources, CMB $C_\ell$ spectra, CMB
 lensing spectra, and the local Planck likelihood stack \cite{Planck:2019nip}. The script writes machine-readable status files in JSON/CSV format and the PNG
 diagnostic shown in Fig.~\ref{fig:relativistic_perturbation_validation}.
 
-\begin{center}
-\refstepcounter{table}
-\begin{minipage}{0.98\linewidth}
+\begin{table*}[t]
 \centering
-\footnotesize
-\textbf{\label{tab:relativistic_perturbation_validation}Table~\thetable. Relativistic perturbation preflight/status gate for DVCH.}
+\caption{Relativistic perturbation preflight/status gate for DVCH.
 ``Available'' means the local interface file or configuration target is present;
-``Executed'' means the component was compiled and run against the real Planck 2018 high-$\ell$ likelihood in
-Sec.~\ref{subsec:planck_results}; ``Protocol target'' means the component is specified as a benchmark requirement
-rather than executed.
-\begin{tabular}{p{0.40\linewidth}p{0.18\linewidth}p{0.30\linewidth}}
+``Executed'' means the component was compiled and run; ``Protocol target''
+refers specifically to the interacting $\delta Q\neq0$ closure and means the
+component is specified as a benchmark requirement rather than executed.}
+\label{tab:relativistic_perturbation_validation}
+\scriptsize
+\begin{tabular}{p{0.34\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
 \toprule
 Validation item & Status here & Requirement \\
 \midrule
-Patched CLASS/CAMB backend & Executed (background-level patch) & consumes DVCH sources \\
+Patched CLASS/CAMB backend & Executed (v2 background-level patch) & consumes DVCH sources \\
 Photon--baryon hierarchy & Protocol target & full Boltzmann hierarchy \\
 Einstein--Boltzmann metric sources & Protocol target & metric and line-of-sight evolution \\
 CMB $C_\ell$ spectra & Protocol target & TT/TE/EE from DVCH perturbations \\
 CMB lensing spectra & Protocol target & lensing potential/reconstruction \\
-Planck likelihood stack & Executed (high-$\ell$ TTTEEE \texttt{clik}) & Cobaya/clik/native Planck data \\
+Planck likelihood stack & Executed (TTTEEE $+$ low-$\ell$ $+$ lowE $+$ lensing, v2) & Cobaya/clik/native Planck data \\
 DVCH source-table module & Available & local interface module present \\
 Planck YAML target & Available & local YAML target present \\
 \bottomrule
 \end{tabular}
-\end{minipage}
-\end{center}
+\end{table*}
 
-\begin{center}
-\refstepcounter{figure}\label{fig:relativistic_perturbation_validation}
-\includegraphics[width=0.96\linewidth]{figures/dvch_relativistic_perturbation_validation_status.png}
-\begin{minipage}{0.96\linewidth}\footnotesize
-\textbf{Figure~\thefigure.} Executable relativistic-perturbation prelight/status
-summary for DVCH. Green entries denote local interface/configuration files that
-are present; the patched-CAMB and high-$\ell$ Planck \texttt{clik} rows are
-now executed at background level as reported in
-Sec.~\ref{subsec:planck_results}; the remaining yellow entries denote external
-inputs still required before a full perturbative CMB validation can be quoted.
-The figure is a reproducibility/status diagnostic.
-\end{minipage}
-\end{center}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/dvch_relativistic_perturbation_validation_status.png}
+\caption{Executable relativistic-perturbation preflight/status summary for DVCH.
+Green entries denote executed background/interface components or present local
+configuration files; yellow/amber entries denote items that remain protocol
+targets for the interacting $\delta Q\neq0$ closure. The patched-CAMB, Planck
+2018 \texttt{clik} (high-$\ell$, low-$\ell$, lowE and lensing) and UV-HDE joint
+runs are executed; the photon--baryon hierarchy and full DVCH perturbation
+spectra remain open. The figure is a reproducibility/status diagnostic.}
+\label{fig:relativistic_perturbation_validation}
+\end{figure*}
 
 
 \paragraph{Planck benchmark interpretation.}
-The CMB material in this article is of two kinds. The high-$\ell$
-TT/TE/EE analysis of Sec.~\ref{subsec:planck_results} is an executed run of
-a DVCH-patched CAMB together with the official Planck 2018
-\texttt{plik\_rd12\_HM\_v22b\_TTTEEE} \texttt{clik} likelihood, and its
-converged posterior, $\chi^2$ comparison against $\Lambda$CDM, and the
-resulting constraint on $n$ and $\beta$ are quoted there as outputs of that
-run, not as literature benchmarks.
+The CMB material in this article is of two kinds. The interacting-closure
+analysis of Sec.~\ref{subsec:planck_results} is an executed run of a
+DVCH-patched CAMB together with the official Planck 2018
+\texttt{plik\_rd12\_HM\_v22b\_TTTEEE} \texttt{clik} likelihood and the
+low-$\ell$, lowE and lensing blocks; its background-patched minima
+(now superseded as non-global) and the earlier perturbation-only exploratory
+chain are both reported there, with their respective roles stated explicitly. The final joint UV-HDE comparison does not use the DVCH background-patched
+module: it evaluates the exact algebraic UV-HDE background through the CAMB
+PPF dark-energy interface \cite{Fang:2008}, with official nuisance priors
+and four chains per model, and is reported in
+Sec.~\ref{subsec:uvhde_final} with its explicit convergence caveat.
 Table~\ref{tab:relativistic_perturbation_validation},
 Figure~\ref{fig:relativistic_perturbation_validation}, and the roadmap of
 Sec.~\ref{subsec:dvch_precision_roadmap} state which background,
-source-table, and hierarchy targets are still external: the photon--baryon
-hierarchy with the interaction included, the $C_\ell$ spectra from DVCH
-perturbations, the lensing block, and the joint late-time$+$CMB chain. A full
+source-table, and hierarchy targets remain external: a complete
+$\delta Q\neq0$ implementation in the photon--baryon hierarchy and a
+strictly converged $R-1<0.01$ joint chain. A full
 perturbative CMB validation claim may be made only after those external
 runtimes are executed with the patched backend and the Planck likelihood
 data.
@@ -1290,11 +1374,17 @@ Therefore
 In GR, $\dot H = -\frac{1}{2\mpl^2}\left(\rho_{\mathrm{tot}}+p_{\mathrm{tot}}\right)$,
 so $\dot S_h\ge 0$ holds whenever the Null Energy Condition (NEC)
 $\rho_{\mathrm{tot}}+p_{\mathrm{tot}}\ge 0$ is satisfied.
-In DVCH,
+In the interacting DVCH reading,
 \begin{equation}
 \rho_{\mathrm{tot}}+p_{\mathrm{tot}}=\rho_m+\frac{4}{3}\rho_r\ge 0,
 \end{equation}
-hence $\dot S_h\ge 0$.
+hence $\dot S_h\ge 0$. For the non-interacting UV-HDE realization the
+dark-energy fluid contributes an additional term
+$\rho_{\mathrm{tot}}+p_{\mathrm{tot}}
+=\rho_m+\frac{4}{3}\rho_r+(1+w_{\mathrm{DE}})\rho_{\mathrm{DE}}$;
+since $w_{\mathrm{DE}}<-1$ only for $z\gtrsim0.42$ and
+$\rho_{\mathrm{DE}}/\rho_m$ is small there, the matter term still dominates
+and the NEC remains satisfied at the background level.
 
 For the entropy of the matter+radiation content inside the horizon, the Gibbs
 equation gives (for a common temperature assignment as an effective coarse
@@ -1325,7 +1415,9 @@ and the horizon choice; it does not require assuming $Q$ has a particular sign.
 
 An earlier version of this subsection compared the standard double-slit intensity
 \begin{equation}
-I_{\rm QM}(x)=I_0\left[\frac{\sin\!\left(\pi d x/(\lambda L)\right)}{\pi d x/(\lambda L)}\right]^2
+I_{\rm QM}(x)=I_0
+\left[\frac{\sin\!\left(\pi a x/(\lambda L)\right)}{\pi a x/(\lambda L)}\right]^2
+\cos^2\!\left(\frac{\pi d x}{\lambda L}\right)
 \end{equation}
 against a DVCH model obtained by multiplying it by a constant factor
 $1+\alpha Q/\mpl^2$, using a synthetic profile generated from $I_{\rm QM}$
@@ -1360,30 +1452,44 @@ by
 \begin{equation}
 F_\rho\equiv\left(\frac{\rho_{\rm mat}}{\rho_{m0}}\right)^{n}
 \simeq\begin{cases}
-78 & n=0.063\ \text{(Planck posterior median)}\\
-8.1\times10^{14} & n=0.4959\ \text{(late-time posterior median)}
+78 & n=0.063,\\
+3.6\times10^{15} & n=0.5175,
 \end{cases}
 \end{equation}
-relative to the cosmological value. This is a genuine, falsifiable consequence
+relative to the cosmological value (first value from the exploratory
+perturbation-only chain, superseded; second from the late-time median). This is a genuine, falsifiable consequence
 of the closure, independent of any interference experiment: with $n>0$ the
-closure places the effective vacuum energy \emph{inside} matter, enhanced by one
-to six orders of magnitude, rather than uniformly in empty space.
+closure places the effective vacuum energy \emph{inside} matter, enhanced by
+between two and fifteen orders of magnitude, rather than uniformly in empty
+space.
 
 The curvature channel is ambiguous because the invariant
 $\mathcal{I}$ in~\eqref{eq:DVCH_covariant} is not fixed uniquely by the
 construction. With $\mathcal{I}\sim H^2$ a comoving laboratory still expands at
 $H_0$, giving $\mathcal{I}/M_{\rm DVCH}^2=\beta$ and a suppression factor
-$(1+\beta)^{-1}\simeq0.9995$. With the alternative choice
-$\mathcal{I}\sim(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma})^{1/2}$, Earth's own
-curvature dominates over $H_0$ at the surface and gives
-$\mathcal{I}/M_{\rm DVCH}^2\simeq1.3\times10^{5}$, i.e.\ a suppression factor
-$\simeq7.5\times10^{-6}$. Both choices are reported rather than selected.
+$(1+\beta)^{-1}$; for the fitted range $\beta=0.1$--$1.1$ this is
+$0.48$--$0.91$ (the old illustrative $\beta=5\times10^{-4}$ value
+$0.9995$ is not used). With the alternative choice
+$\mathcal{I}\sim(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma})^{1/2}
+=\sqrt K$, Earth's own curvature dominates at the surface:
+$\sqrt K/(H_0/c)^2\simeq2.24\times10^{30}$, so
+$\mathcal{I}/M_{\rm DVCH}^2=\beta\sqrt K/(H_0/c)^2
+\simeq2.3\times10^{29}$ for $\beta=0.101$
+($1.1\times10^{27}$ for the old $\beta=5\times10^{-4}$ reference), i.e.\ a
+suppression factor $\sim4\times10^{-30}$ (or $9\times10^{-28}$ for that
+reference). The enormous renormalization of the vacuum by local Earth
+curvature is therefore far stronger than previously stated; both channels
+are reported rather than selected.
 
 \paragraph{Discriminating observable and result.}
 The observable that is not degenerate with alignment is the \emph{differential}
 fringe phase $\delta$ between two asymmetric configurations, with a dense mask
 adjacent to one arm versus the other; the alignment offset and the flux
-normalisation are common to both images and therefore cancel. Fitting the joint
+normalisation are common to both images and therefore cancel. Because
+Bach et al.\ do not report two independent asymmetric mask configurations,
+the Config A and Config B points in Fig.~\ref{fig:dvch_double_slit} are
+synthetic Poisson realizations generated with their geometry and electron
+count; they define a forecast design, not experimental data. Fitting the joint
 model against a Poisson error model derived from the reported electron count
 gives $|\delta|<0.20$~rad at 95\% confidence (shot-noise limited; see
 Fig.~\ref{fig:dvch_double_slit}). The only DVCH$\to$electron phase channel
@@ -1398,7 +1504,7 @@ even a good laboratory vacuum is dense by cosmological standards: at
 $10^{-9}$~mbar the residual gas gives $F_\rho\simeq8$ for $n=0.063$, so the
 chamber-vacuum offset must be subtracted from any differential observable. The
 relevant quantity is $\Delta F_\rho(n)=F_\rho(\mathrm{SiN})-F_\rho(\mathrm{vac})$,
-which is $70$ for $n=0.063$ and $8.1\times10^{14}$ for $n=0.4959$.
+which is $70$ for $n=0.063$ and $3.6\times10^{15}$ for $n=0.5175$.
 
 \paragraph{Direct constraint on the theory's own parameter.}
 Parametrising the not-yet-derived non-gravitational coupling as an effective de
@@ -1413,8 +1519,8 @@ n<4.4\times10^{-7}\qquad(\zeta=\mathcal{O}(1)),
 which excludes the Planck posterior value $n=0.063$ by five orders of magnitude.
 Read the other way, the closure's own signal survives only if the laboratory
 coupling is unnaturally small:
-$|\zeta|<2.3\times10^{-7}$ for $n=0.063$ and $|\zeta|<1.9\times10^{-20}$ for
-$n=0.4959$, i.e.\ 7--20 orders of magnitude below a natural value. The honest
+$|\zeta|<2.3\times10^{-7}$ for $n=0.063$ and $|\zeta|<4.4\times10^{-21}$ for
+$n=0.5175$, i.e.\ 7--20 orders of magnitude below a natural value. The honest
 conclusion is that the closure cannot be a local field equation with an
 $\mathcal{O}(1)$ coupling at laboratory scales: it must be interpreted as a
 cosmological background relation, or it requires a screening mechanism at high
@@ -1422,100 +1528,164 @@ local matter density.
 
 \paragraph{A discriminating design that measures $n$ directly.}
 The unknown coupling $\zeta$ is an overall factor common to every material, so
-\emph{ratios} of the differential phase between two materials depend only on $n$
+\emph{ratios} of the differential phase between two materials depend only on $n$,
 and $\zeta$ cancels exactly. Placing slabs of different materials behind one
 arm and referencing every measurement to silicon nitride, the predicted ratios
-$R_X=\Delta F_\rho(X)/\Delta F_\rho(\mathrm{SiN})$ move from $R_{\rm gas}=0.57$
-and $R_{\rm Au}=1.14$ at $n=0.063$ to $R_{\rm gas}=0.4$ and $R_{\rm Au}=1.5$
-at $n=0.4959$: a gas-versus-gold contrast that changes by a factor of $2$ to
-$\sim\!10^{2}$, far
-above any realistic systematic. A multi-material double-slit therefore measures
+$R_X=\Delta F_\rho(X)/\Delta F_\rho(\mathrm{SiN})$ move from $R_{\rm gas}=0.56$
+and $R_{\rm Au}=1.14$ at $n=0.063$ to $R_{\rm gas}=0.017$ and $R_{\rm Au}=2.58$
+at $n=0.5175$ (here $R_{\rm gas}$ is evaluated for air at $\sim1$~atm,
+$\rho\sim1.2$~kg~m$^{-3}$, not for the residual $10^{-9}$~mbar chamber gas):
+a gas-versus-gold contrast that changes by a factor of $2$ to
+$\sim\!1.5\times10^{2}$, far above any realistic systematic. A multi-material
+double-slit therefore measures
 $n$ with no dependence on the undetermined coupling.
 
 The repository implements this analysis in \texttt{dvch\_double\_slit.py}, in the
 conceptual setting discussed by Feynman et al.~\cite{Feynman:1965} and Landau \&
 Lifshitz~\cite{Landau:1981}.
 
-\begin{center}
-\refstepcounter{figure}\label{fig:dvch_double_slit}
-\includegraphics[width=0.96\linewidth]{figures/dvch_double_slit.png}
-\begin{minipage}{0.96\linewidth}\footnotesize
-\textbf{Figure~\thefigure.} Corrected \textbf{DVCH} double-slit analysis, using
-the real Bach et al.~\cite{Bach:2013} geometry. Top: the two asymmetric
-configurations (mask adjacent to each arm) with the joint quantum-mechanical
-null and the maximum DVCH phase allowed at 95\%. Middle: profile likelihood in
-the differential phase $\delta$, with the 68/95/99.7\% thresholds; the closure
-is indistinguishable from quantum mechanics. Bottom: the closure prediction
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/dvch_double_slit.png}
+\caption{Corrected DVCH double-slit analysis using the Bach et al.
+\cite{Bach:2013} geometry for the symmetric reference measurement. The
+asymmetric Config A and Config B points in the top and middle panels are
+\emph{synthetic Poisson realizations} generated with that geometry and
+electron-count model; they are not independent asymmetric measurements reported
+by Bach et al. Top: the two synthetic asymmetric configurations (mask adjacent
+to each arm) with the joint quantum-mechanical null and the maximum DVCH phase
+allowed at 95\%. Middle: profile likelihood in the differential phase $\delta$,
+with the 68/95/99.7\% thresholds; the closure is indistinguishable from quantum
+mechanics. Bottom: the closure prediction
 $F_\rho=(\rho_{\rm mat}/\rho_{m0})^n$ for silicon nitride and gold, with the
-Planck and late-time values of $n$ marked; the resulting laboratory
-bounds on the coupling $\zeta$ are annotated.
-\end{minipage}
-\end{center}
+Planck and late-time values of $n$ marked; the resulting laboratory bounds on
+the coupling $\zeta$ are annotated.}
+\label{fig:dvch_double_slit}
+\end{figure*}
 
 \subsection{Late-time real-data analysis (Pantheon$+$ + DESI DR1 BAO + CC)}
 \label{subsec:latetime_real}
 
 The late-time analysis fits the DVCH background closure directly to three
-real data sets: the Pantheon$+$ SH0ES distance moduli of 1701 supernovae
-\cite{Brout2022} with the full $1701\times1701$ STAT$+$SYS covariance matrix,
-the six DESI DR1 BAO $D_M/r_d$ measurements \cite{Adame:2024ywp}, and the
-33-point Moresco et al.\ cosmic-chronometer $H(z)$ compilation
-\cite{Moresco:2016mzx}. The absolute supernova magnitude is sampled and
-marginalised numerically, and all distance integrals are evaluated
-self-consistently from the implicit $E^2(z)$ closure of
-Eq.~\eqref{eq:implicit}. Four parameters are free:
-$(\Omega_m,H_0,\,n,\beta)$.
+real data sets, all in their published form:
+\begin{itemize}
+    \item the Pantheon$+$ SH0ES distance moduli \cite{Brout2022}, restricted
+    to the standard analysis with a free absolute magnitude: SNe with
+    $z_{\rm HD}>0.01$ (the regime dominated by peculiar velocities is
+    removed) and the 77 Cepheid calibrators excluded, leaving 1580 SNe
+    with the corresponding $1580\times1580$ block of the full STAT$+$SYS
+    covariance; the $(1+z)$ factor of the luminosity distance uses
+    $z_{\rm HEL}$, as in the published analysis;
+    \item the DESI DR1 BAO measurements \cite{Adame:2024ywp} exactly as
+    published in Table~1 of the DESI DR1 BAO paper: correlated
+    $D_M/r_d$ and $D_H/r_d$ in the five anisotropic tracers (LRG1, LRG2,
+    LRG3$+$ELG1, ELG2, Ly$\alpha$) and the isotropic $D_V/r_d$ for BGS and
+    QSO, i.e.\ 12 correlated observables;
+    \item the 31-point cosmic-chronometer compilation
+    \cite{Moresco:2016mzx,Moresco2012,Moresco:2015,Stern:2010,Zhang:2014,Simon:2005,Ratsimbazafy:2017,Borghi:2022}, which
+    excludes the two BAO-derived entries sometimes quoted as chronometers
+    ($z=0.44$, WiggleZ, and $z=2.34$, BOSS Ly$\alpha$) and uses the
+    published values $H(z=0.593)=103.8\pm12.5$ and
+    $H(z=0.352)=83.0\pm14.0$ \cite{Moresco2012}.
+\end{itemize}
+The sound horizon $r_d$ is \emph{not} fixed to the Planck value: it enters
+the BAO observables only as a scale, so it is sampled with a flat prior
+$r_d\in[130,180]$~Mpc and marginalised numerically, keeping the analysis
+independent of CMB information. The absolute supernova magnitude $M$ is
+sampled as well, so six parameters are free for DVCH
+$(\Omega_m,H_0,M,n,\beta,r_d)$ against four for $\Lambda$CDM
+$(\Omega_m,H_0,M,r_d)$. A further point separates this analysis from the
+earlier version of this work: the matter density is evolved with the
+CDM--vacuum conservation equation of Sec.~\ref{sec:background} (the same
+integration as \texttt{dvch\_camb\_background.py}), \emph{not} as
+$\Omega_m(1+z)^3$ with a separately evolving vacuum; the earlier choice
+violated total energy conservation.
 
-\modeltable
-\begin{center}
-\refstepcounter{table}\label{tab:latetime_mcmc}
-\begin{minipage}{0.98\linewidth}
+\begin{table*}[t]
 \centering
-\footnotesize
-\textbf{Table~\thetable. DVCH late-time posteriors from real data.}
-Pantheon$+$ (1701 SNe, STAT$+$SYS covariance) $+$ DESI DR1 BAO $+$ cosmic
-chronometers; $5.3\times10^4$ post-burn-in MCMC samples per model
-(\texttt{dvch\_vs\_lcdm\_real.py}).
+\caption{DVCH late-time posteriors from real data. Pantheon$+$ (1580 SNe
+with $z>0.01$ and no Cepheid calibrators, from 1701 total: 77 calibrators and
+44 SNe with $z_{\rm HD}\le0.01$ removed; STAT$+$SYS covariance) $+$ DESI DR1
+BAO (12 correlated observables) $+$ 31 cosmic chronometers; $5.3\times10^4$
+post-burn-in MCMC samples per model, with $r_d$ marginalised
+(\texttt{dvch\_vs\_lcdm\_real.py}).}
+\label{tab:latetime_mcmc}
+\small
 \begin{tabular}{lccc}
 \toprule
 Parameter & Median & 68\% CI & 95\% CI \\
 \midrule
-$\Omega_m$ & $0.2582$ & $0.2363$--$0.2787$ & $0.2196$--$0.3011$ \\
-$H_0$      & $68.46$  & $67.82$--$69.14$   & $67.10$--$69.91$ \\
-$n$        & $0.4959$ & $0.3905$--$0.5745$ & $0.2787$--$0.6829$ \\
-$\beta$    & $1.1329$ & $0.4697$--$1.7963$ & $0.0609$--$1.9767$ \\
+$\Omega_m$ & $0.3804$ & $[0.3553,\,0.4050]$ & $[0.3264,\,0.4281]$ \\
+$H_0$ [km\,s$^{-1}$\,Mpc$^{-1}$] & $68.08$ & $[66.44,\,69.68]$ & $[64.91,\,71.25]$ \\
+$M$ [mag] & $-19.406$ & $[-19.458,\,-19.357]$ & $[-19.507,\,-19.310]$ \\
+$n$ & $0.5175$ & $[0.3502,\,0.6204]$ & $[0.1504,\,0.7111]$ \\
+$\beta$ & $1.1036$ & $[0.3847,\,1.7345]$ & $[0.0551,\,1.9531]$ \\
+$r_d$ [Mpc] & $146.91$ & $[143.62,\,150.51]$ & $[140.61,\,153.95]$ \\
 \bottomrule
 \end{tabular}
-\end{minipage}
-\end{center}
+\end{table*}
+
+The $\Lambda$CDM reference fit on the same data gives $\chi^2_{\min}=1416.51$
+with $(\Omega_m,H_0,r_d)=(0.3108,\,68.54,\,146.77)$ and $M=-19.404$, and the
+DVCH fit gives $\chi^2_{\min}=1412.91$ at
+$(\Omega_m,H_0,n,\beta,r_d)=(0.3804,\,68.02,\,0.4226,\,0.5257,\,147.03)$ with
+$M=-19.408$, i.e.
+\begin{equation}
+\Delta\chi^2_{\rm fit} = \chi^2_{\min,\rm DVCH} - \chi^2_{\min,\Lambda\mathrm{CDM}}
+= -3.60
+\label{eq:dchi2_latetime}
+\end{equation}
+with two extra parameters. The block breakdown at these best-fit points is
+$\Lambda$CDM: CC $14.54$, BAO $14.02$, Pantheon$+$ $1387.95$ (total $1416.51$);
+DVCH: CC $14.926$, BAO $11.857$, Pantheon$+$ $1386.135$, which sum to
+$1412.918$ at the quoted rounded best-fit coordinates (the unrounded fit value
+is quoted as $1412.91$, a $0.01$-level rounding difference).
+The data count for the information criteria is
+$N=1623=31\ (\mathrm{CC})+12\ (\mathrm{BAO})+1580\ (\mathrm{SNe})$.
+The corresponding information criteria are
+($\Delta\mathrm{AIC}=+0.40$ and $\Delta\mathrm{BIC}=+11.2$), and the independent
+$w_0w_a$CDM control reaches $\chi^2_{\min}=1413.16$ on the same data, only
+$0.25$ above DVCH. The plain reading is that the late-time data do not
+significantly prefer DVCH: the improvement is well within the
+$\mathcal{O}(1)$--$\mathcal{O}(10)$ regime typical of a two-parameter
+extension that reproduces a flexibility the data already show. It should
+also be noted that $n=0$ lies at the boundary of the sampled prior
+$n\in[0.01,0.99]$, so the posterior for $n$ cannot be read as an exclusion
+of $\Lambda$CDM, and the $\beta$ posterior spans almost the entire prior
+($95\%$ interval $[0.06,1.95]$), so $\beta$ is not detected either.
 
 \subsection{Bayesian evidence against $\Lambda$CDM and $w_0w_a$CDM}
 \label{subsec:bayes_latetime}
 
 Posterior medians alone do not settle model comparison, so the Bayesian
-evidence $\ln Z$ of each model was computed by nested sampling (dynesty,
-400 live points) over the same data. The reference model here is a nested
+evidence $\ln Z$ of each model was computed by nested sampling
+(dynesty \cite{Speagle:2020}, 200 live points, slice sampling, parallel pool) over the same data. The
+reference model here is a nested
 subcase of DVCH ($n=\beta=0$), and $w_0w_a$CDM is included as an independent
 control with the same number of fitted parameters as DVCH
 \cite{Chevallier:2000qy,Linder:2002et}. The results are
 \begin{equation}
 \begin{aligned}
-\ln Z_{\Lambda\mathrm{CDM}} &= -928.09\pm0.27,\\
-\ln Z_{w_0w_a\mathrm{CDM}} &= -920.31\pm0.31,\\
-\ln Z_{\mathrm{DVCH}} &= -917.57\pm0.29,
+\ln Z_{\Lambda\mathrm{CDM}} &= -722.32\pm0.34,\\
+\ln Z_{w_0w_a\mathrm{CDM}} &= -725.47\pm0.38,\\
+\ln Z_{\mathrm{DVCH}} &= -722.50\pm0.35,
 \end{aligned}
 \label{eq:logZ_latetime}
 \end{equation}
 so that
 \begin{equation}
-\Delta\ln Z_{\mathrm{DVCH}-\Lambda\mathrm{CDM}} = +10.53\pm0.40,
-\qquad
-\Delta\ln Z_{\mathrm{DVCH}-w_0w_a\mathrm{CDM}} = +2.79\pm0.42 .
+\begin{aligned}
+\Delta\ln Z_{\mathrm{DVCH}-\Lambda\mathrm{CDM}} &= -0.18\pm0.49,\\
+\Delta\ln Z_{\mathrm{DVCH}-w_0w_a\mathrm{CDM}} &= +2.97\pm0.52 .
+\end{aligned}
 \label{eq:deltalogZ}
 \end{equation}
-On the Jeffreys scale \cite{Jeffreys:1961} the first is \emph{very strong}
-evidence for DVCH over $\Lambda$CDM. The second is best read with care, and
-we therefore separate it into its two contributions before interpreting it.
+On the Jeffreys scale \cite{Jeffreys:1961} the first is \emph{zero}: the
+late-time data do not prefer DVCH over $\Lambda$CDM once the prior volumes
+are accounted for, in line with the $\Delta\chi^2=-3.6$ best-fit
+improvement found with two extra parameters. The second is best read with
+care, and we therefore separate it into its two contributions before
+interpreting it.
 
 \noindent\textbf{Decomposition of the $w_0w_a$CDM difference.}\quad
 The $\Delta\ln Z$ of Eq.~\eqref{eq:deltalogZ} is a prior-dependent quantity:
@@ -1523,135 +1693,459 @@ it contains both the fit quality and the Occam factor of the adopted prior
 volumes. The priors used here are $n\in[0.01,0.99]$, $\beta\in[0,2]$ for DVCH
 (volume $1.96$) and $w_0\in[-3,1]$, $w_a\in[-3,2]$ for $w_0w_a$CDM (volume
 $20$), so the Occam term alone contributes $\ln(20/1.96)=+2.32$ to the
-difference, i.e.\ more than $80\%$ of the measured $+2.79$. The genuinely
+difference, i.e.\ about $80\%$ of the measured $+2.97$. The genuinely
 fit-driven part is therefore
 \begin{equation}
 \Delta\ln Z_{\mathrm{DVCH}-w_0w_a\mathrm{CDM}}\big|_{\rm Occam-stripped}
-\simeq +0.47\pm0.42 ,
+\simeq +0.65 ,
 \label{eq:occam_stripped}
 \end{equation}
 consistent with zero. To remove the prior dependence entirely we compare the
 best-fit $\chi^2$ values, which are prior-independent. The minimisation of
-$w_0w_a$CDM on the same data gives $\chi^2_{\min}=1807.18$, against
-$\chi^2_{\min}=1807.67$ for DVCH and $1832.45$ for $\Lambda$CDM:
+$w_0w_a$CDM on the same data gives $\chi^2_{\min}=1413.16$, against
+$\chi^2_{\min}=1412.91$ for DVCH and $1416.51$ for $\Lambda$CDM:
 \begin{equation}
-\Delta\chi^2_{\mathrm{DVCH}-w_0w_a\mathrm{CDM}} = +0.49 ,
+\Delta\chi^2_{\mathrm{DVCH}-w_0w_a\mathrm{CDM}} = -0.25 ,
 \label{eq:chi2_w0wa}
 \end{equation}
-i.e.\ the two models fit these data equally well once the prior volumes are
-equalised, and both fit better than $\Lambda$CDM by
-$\simeq-25$. We conclude that the honest reading is: DVCH is strongly
-preferred over $\Lambda$CDM by the late-time data, and is statistically
-equivalent to $w_0w_a$CDM in quality of fit. The comparison against
-$w_0w_a$CDM is included precisely to make this explicit: $w_0w_a$CDM itself
-is already strongly preferred over $\Lambda$CDM by these data,
-$\Delta\ln Z\simeq+7.8$, consistent with the published DESI preference for
-evolving dark energy \cite{Adame:2024ywp}, so the DVCH result is a
-two-parameter refinement of a preference that the data set already shows,
-not an anomaly that only DVCH can produce. Reporting the $\Delta\ln Z$
-against $w_0w_a$CDM without the Occam decomposition of
+i.e.\ DVCH and $w_0w_a$CDM fit these data equally well: DVCH improves over
+$\Lambda$CDM by $3.60$ and $w_0w_a$CDM by $3.35$ in $\chi^2$ with the same
+number of parameters. Note
+also that $w_0w_a$CDM is \emph{dis}favoured against $\Lambda$CDM in
+$\ln Z$ ($-3.1$) despite fitting better: that is the Occam factor of its
+large prior volume, exactly the same effect that inflates the DVCH/$w_0w_a$
+comparison. We conclude that the honest reading is: \emph{the late-time
+data show no significant preference for DVCH over $\Lambda$CDM, and DVCH is
+statistically equivalent to $w_0w_a$CDM in quality of fit}; the mild DESI
+preference for evolving dark energy
+\cite{Adame:2024ywp} is reproduced equally by both two-parameter
+extensions, so the DVCH result is a reparametrisation of a flexibility the
+data already show, not an anomaly that only DVCH can produce. Reporting the
+$\Delta\ln Z$ against $w_0w_a$CDM without the Occam decomposition of
 Eq.~\eqref{eq:occam_stripped}, or without the prior-independent
 $\chi^2$ comparison of Eq.~\eqref{eq:chi2_w0wa}, would overstate the
 result, and we deliberately do not do it.
-
 \subsection{Planck high-$\ell$ analysis with a DVCH-patched CAMB}
 \label{subsec:planck_results}
 
-The CMB side of the confrontation runs a Cobaya MCMC
-\cite{Torrado:2020dgo} with a CAMB build patched by the DVCH Fortran module
-(\texttt{camb\_patch/DVCHModel.f90}), which exposes
-\texttt{DVCH\_flag}, \texttt{DVCH\_n} and \texttt{DVCH\_beta} as first-class
-parameters of the background solver. The likelihood is the official Planck
-2018 high-$\ell$ \texttt{plik\_rd12\_HM\_v22b\_TTTEEE} \texttt{clik} object
-\cite{Planck:2019nip} with its 18 nuisance parameters sampled under the
-published Gaussian priors; the built-in reference vector of the
-\texttt{.clik} file reproduces the package check value to
-$|\Delta|=4\times10^{-7}$, validating the data path. The free cosmological
-parameters are $(H_0,\omega_b,\omega_c,\tau,\ln10^{10}A_s,n_s)$ plus the two
-DVCH parameters, for 26 dimensions in total.
-
-The run reached $1.17\times10^5$ accepted samples over 5 chains with
-Gelman--Rubin $R-1=0.0295<0.03$, so the posterior is converged by the stated
-criterion. The best-fit $\chi^2$ values are
+The CMB side of the confrontation uses a CAMB build patched by the DVCH
+Fortran module (\texttt{camb\_patch/DVCHModel.f90}), which exposes
+\texttt{DVCH\_flag}, \texttt{DVCH\_n} and \texttt{DVCH\_beta} to Python.
+\textbf{Two patch versions are distinguished explicitly.} Version v1
+(exploratory) modified only the CDM perturbation equation and left the
+background identical to $\Lambda$CDM (verified numerically by
+\texttt{dvch\_camb\_patch\_check.py}); the high-$\ell$ exploratory chain
+reported in Eq.~\ref{eq:n_planck_posterior} used v1 with a partly fixed
+nuisance sector and is retained only as a diagnostic. Version v2
+(definitive) extends the patch to the background sector: it integrates the
+CDM--vacuum conservation equation, reproduces the DVCH closure to
+$<8\times10^{-4}$ against an independent integration, and recovers the
+nested $\Lambda$CDM point $n=\beta=0$ bit for bit. The earlier Planck-only minima reported below use the background-patched v2
+pipeline and the official Planck 2018 nuisance priors (as shown, that minimum
+is non-global and cannot be quoted as a definitive CMB exclusion). The joint
+UV-HDE comparison of Sec.~\ref{subsec:uvhde_final} instead uses the exact
+algebraic UV-HDE background through the CAMB PPF interface. The likelihood objects are the official Planck 2018 \texttt{clik}
+files \cite{Planck:2019nip}: the high-$\ell$
+\texttt{plik\_rd12\_HM\_v22b\_TTTEEE} object together with the low-$\ell$
+(commander), low-$\ell$ EE (simall) and lensing blocks. The free
+cosmological parameters are
+$(H_0,\omega_b,\omega_c,\tau,\ln10^{10}A_s,n_s)$ plus the two DVCH
+parameters, for 26 dimensions in total for the exploratory v1 configuration;
+the full v2 nuisance count is specified below. An earlier Planck-only minimization with the background-patched v2 pipeline
+was performed with Cobaya BOBYQA \cite{Powell:2009} (two multi-start runs each,
+ignore-prior mode) and gave
 \begin{equation}
-\chi^2_{\Lambda\mathrm{CDM}} = 2768.32,\qquad
-\chi^2_{\mathrm{DVCH}} = 2769.28,
+\chi^2_{\min,\Lambda\mathrm{CDM}} = 2766.81,\qquad
+\chi^2_{\min,\mathrm{DVCH}} = 2780.85,
 \label{eq:chi2_planck}
 \end{equation}
-i.e.\ $\Delta\chi^2\simeq+0.96$ with two extra parameters. A likelihood-ratio
-test against the nested $n=\beta=0$ subcase gives $p\simeq0.62$, and the
-information criteria $\Delta\mathrm{AIC}\simeq+5.0$ and
-$\Delta\mathrm{BIC}\simeq+18.8$ both prefer $\Lambda$CDM. The plain reading
-is that Planck high-$\ell$ data do not distinguish the two models at the level
-of fit quality, so any preference for DVCH must come from late-time data
-rather than from the CMB. This is the opposite of the late-time result of
-Sec.~\ref{subsec:bayes_latetime}, and the next subsection quantifies the
-conflict instead of hiding it.
+with the DVCH minimum at $n=0.097$, $\beta=0.101$, $H_0=69.2$.
+\textbf{This pair is not a global minimum of the stated likelihood.}
+Direct re-evaluation of the same Planck likelihood at the later joint
+$\Lambda$CDM best fit stores $\chi^2_{\rm Planck}=2760.37$ (a direct
+re-evaluation with the rounded best-fit parameters gives $2760.29$; the
+$0.08$ difference is rounding/configuration, not floating-point error),
+which is $6.44$ lower than $2766.81$ for the stored value ($6.52$ lower
+for the direct evaluation). Consequently the old
+$\Delta\chi^2_{\mathrm{fit}}=+14.04$ ($p\simeq9\times10^{-4}$),
+$\Delta\mathrm{AIC}=+18.0$ and $\Delta\mathrm{BIC}=+31.9$ are superseded and
+must not be quoted as a definitive exclusion. The interacting DVCH minimum
+must be re-optimized with the converged nuisance sector; the later joint
+minimization of Sec.~\ref{subsec:uvhde_final} was performed only for UV-HDE
+and $\Lambda$CDM. The free v2 nuisance sector contains 27 parameters
+(19 Gaussian-prior and 8 uniform-prior Planck foreground/calibration fields,
+with the official SZ prior) plus 6 cosmological parameters, so
+$k_{\Lambda\mathrm{CDM}}=33$ and $k_{\mathrm{DVCH}}=35$ ($\Delta k=2$); the
+earlier $k=24/26$ bookkeeping was incorrect. The BIC uses $N=7527$ data points of the high-$\ell$ TTTEEE vector, giving
+the historical $\Delta\mathrm{BIC}=+31.89$. Free nuisance parameters are not
+added to $N$; the earlier $N=7554$ was the length of the likelihood check
+vector (7527 data entries plus 27 free nuisance slots), not a data count, and
+the low-$\ell$/lowE/lensing bins were not included in that old number. The
+number inherits the non-global minimum and is superseded as evidence.
 
-\paragraph{Second run with a widened prior.}
+\paragraph{Run with a widened prior (exploratory, perturbation-only patch).}
 The first run used the exploratory prior $n\in[0.01,0.25]$, which cannot
 probe the region $n\sim0.5$ favoured by the late-time data. To test whether
 the CMB excludes large $n$ or merely failed to explore it, a second
 independent 26-parameter run was performed with the widened prior
 $n\in[0.01,0.99]$ ($\beta$ unchanged). It collected $1.07\times10^5$ accepted
-samples over 5 chains and converged to $R-1=0.0294<0.03$. Its posterior gives
-a real CMB constraint on the DVCH parameters. The 68\% credible intervals are
+samples over 5 chains ($R-1=0.0294$). Its posterior gives
 \begin{equation}
-n = 0.063\ [0.026,\,0.13],
-\qquad
-\beta = 1.00\ [0.35,\,1.65] ,
+n = 0.063\ [0.026,\,0.13]\ \text{(68\%)},\qquad
+\beta = 1.00\ [0.35,\,1.65],
 \label{eq:n_planck_posterior}
 \end{equation}
-i.e.\ only $0.11\%$ of the samples have $n>0.45$, and the 95\% interval
-$n\in[0.013,\,0.256]$ excludes $n=0$ at roughly the $2\sigma$ level. Two
+i.e.\ only $0.11\%$ of the samples have $n>0.45$. Two
 features are worth stating explicitly:
 (i) the CMB does constrain $n$ and is \emph{not} blind to the interaction even
-with a prior wide enough to reach $n\simeq1$, and (ii) $\beta$ is consistent
-with the value $1.13\pm0.63$ found independently by the late-time fit, while
-the preferred values of $n$ in the two data sets are disjoint
-(Sec.~\ref{subsec:tension}).
+with a prior wide enough to reach $n\simeq1$; and (ii) the 95\% interval
+$n\in[0.013,\,0.256]$ does \emph{not} exclude $n=0$ at any meaningful level,
+because $n=0$ lies outside the sampled prior $n\in[0.01,0.99]$ and the
+interval is cut by the prior boundary. Correspondingly, the $\beta$
+posterior occupies almost the full prior width, so $\beta$ is not detected
+by the CMB either. This exploratory posterior was obtained with the perturbation-only patch.
+The background-patched comparison of Eq.~\ref{eq:chi2_planck} cannot confirm
+it quantitatively because its $\Lambda$CDM minimum is non-global; it remains
+only as the historical indication quoted above, pending a global
+re-minimization of the interacting closure.
 
 \subsection{Internal tension between the CMB and late-time expansions}
 \label{subsec:tension}
 
-The two analyses above were run on independent data, and they disagree about
-the value of $n$. The CMB high-$\ell$ posterior is concentrated at small $n$
-where DVCH is close to $\Lambda$CDM; the late-time expansion data pull $n$ to
-a value where the interaction is dynamically important. Forcing the CMB
-pipeline to $n=0.47,\beta=1.04$ (the late-time maximum-a-posteriori point)
-and re-optimising all 24 remaining parameters gives
-$\chi^2=2784.11$, i.e.\ $\Delta\chi^2\simeq+15.8$ ($\simeq3.9\sigma$ for two
-constrained parameters) relative to the $\Lambda$CDM best fit. The tension is
-therefore real and not an artefact of a narrow prior: it was measured after
-widening the prior to $n\in[0.01,0.99]$ and after re-optimising the CMB
-nuisance and cosmological parameters.
+The two analyses were run on independent data, and they disagree about
+the value of $n$: the CMB posterior is concentrated at small $n$
+where DVCH is close to $\Lambda$CDM, while the late-time data give
+$n=0.52^{+0.10}_{-0.17}$. An earlier version of this article forced the
+CMB pipeline to $n=0.47$, $\beta=1.04$ and re-optimised the remaining
+parameters, obtaining $\chi^2=2784.11$, i.e.\ $\Delta\chi^2\simeq+15.8$
+relative to the $\Lambda$CDM best fit, quoted as $\simeq3.9\sigma$. That
+number is withdrawn here: the forced point $n=0.47$ was the best fit of
+the late-time analysis that contained the data errors corrected in
+Sec.~\ref{subsec:latetime_real} (wrong DESI observables, BAO-derived
+``chronometers'', uncut Pantheon$+$), and in any case $15.8$ in $\chi^2$
+with two constrained parameters is $3.6\,\sigma$, not $3.9\,\sigma$.
+The re-computation has been performed on the corrected late-time median
+(\texttt{cmb\_npoint\_check.py}, which reads the median of
+Sec.~\ref{subsec:latetime_real} automatically): evaluating the full
+likelihood (high-$\ell$ plik $+$ low-$\ell$ $+$ lowE $+$ lensing, nuisance
+at the official \texttt{check\_param} values) at the $\Lambda$CDM
+minimiser cosmology with the background-patched CAMB gives
+\begin{equation}
+\chi^2_{\Lambda\mathrm{CDM}} = 2772.82,\qquad
+\chi^2_{\mathrm{DVCH}}\big|_{n=0.518,\beta=1.104} = 61961.4,
+\end{equation}
+i.e.\ a fixed-point cost of $\Delta\chi^2\simeq+5.9\times10^4$ with no
+re-optimisation of cosmology or nuisance. A grid profile over $(n,\beta)$
+at the same point (\texttt{dvch\_cmb\_npoint\_profile.csv}) shows how
+steeply the cost grows: at $\beta=0$ it is $+185$ at $n=0.01$, $+761$ at
+$n=0.02$, $+5.2\times10^3$ at $n=0.05$ and $+1.3\times10^5$ at
+$n=0.2$; $\beta$ alone is also costly ($+4.1\times10^4$ at $n=0$,
+$\beta=0.53$, because the bracket $(1+\beta)/(1+\beta E^2)$ itself
+deviates from unity at $z>0$). With cosmology and nuisance free, the earlier Planck-only run quoted
+$\Delta\chi^2_{\rm fit}=+14.04$ at the best permitted point ($n=0.097$,
+$\beta=0.101$), but that pair is superseded by the non-global minimum issue
+discussed in Sec.~\ref{subsec:planck_results}. At the earlier best-fit point
+($n=0.097$, $\beta=0.101$) with cosmology fixed to the $\Lambda$CDM best fit
+(not to the re-optimized DVCH best fit) and nuisance fixed,
+\texttt{cmb\_npoint\_check.py} gives
+$\chi^2_{\Lambda\mathrm{CDM}}=2772.82$,
+$\chi^2_{\rm DVCH,source\,ON}=3871.05$ and
+$\chi^2_{\rm DVCH,source\,OFF}=3867.96$. Switching the source at this fixed
+background changes $\chi^2$ by $+3.09$, which is $0.28\%$ of the fixed-point
+excess $1098.23$, but it is $22.0\%$ of the superseded $+14.04$ excess and
+says nothing about a re-optimized $\delta Q$ fit. Thus the fixed-point test
+only shows that the background dominates the excursion at the fixed
+$\Lambda$CDM cosmology; it does not prove that a $\delta Q$ closure cannot
+move the verdict at the re-optimized minimum. That calculation remains open.
+Two steps were identified for a referee-grade treatment. The first --
+running the joint likelihood chains and independent minimizations -- has
+been carried out for the fixed non-interacting UV-HDE specialization and
+$\Lambda$CDM and is reported in Sec.~\ref{subsec:uvhde_final}, including the
+explicit caveat that sampling was stopped before the strict $R-1<0.01$ gate.
+The second, implementing a perturbative closure with $\delta Q\neq0$ in the
+photon--baryon hierarchy, remains open; its source effect at fixed background
+does not replace an evaluation at the re-optimized minimum.
 
-We do not soften this number. It has a clear interpretation in the
-background-only closure: the DVCH interaction with $n\sim0.5$ is a
-\emph{late-time} phenomenology, and the same power that improves
-Pantheon$+$/BAO/$H(z)$ residuals noticeably alters the acoustic-scale physics
-that Planck constrains. Two next steps are implied, and neither is performed
-in this article: run a joint late-time$+$CMB posterior and let the
-models compete over the compromise region in $n$; and move the closure from
-a background relation to a perturbative one with the interaction rate
-consistently inserted in the photon--baryon hierarchy, because the CMB
-$\chi^2$ cost reported here uses a background-patched CAMB path and should
-not be read as a perturbative verdict.
+\subsection{Final UV-HDE specialization and joint Planck$+$CC$+$BAO$+$Pantheon$+$ analysis}
+\label{subsec:uvhde_final}
+
+The non-interacting reading of the closure has a parameter-free analytic
+specialization, denoted ultraviolet-regularized Hubble dark energy (UV-HDE)
+in what follows; it is not the standard holographic dark-energy model.
+It is obtained by setting $n=1/3$, $\beta=1$ and no matter-dark-energy
+exchange, $Q=0$, in the closure relation; matter and radiation conserve
+separately, $\Omega_m(z)=\Omm(1+z)^3$ and $\Omega_r(z)=\Omr(1+z)^4$.
+Crucially, UV-HDE \emph{abandons} the vacuum equation of state
+$p_\Lambda=-\rho_\Lambda$ and Eq.~\eqref{eq:cont_L} ($\dot\rho_\Lambda=Q$):
+here $Q=0$ only means that matter is not exchanging energy with dark energy.
+The closure is reinterpreted as an algebraic relation for a
+\emph{conserved} dark-energy fluid whose density is
+$\rho_{\mathrm{DE}}(z)=\rho_{\rm DE,0}\,2(1+z)/[1+E^2(z)]$ and whose equation of
+state is $w_{\mathrm{DE}}(z)\neq-1$ (Eq.~\ref{eq:uvhde_w}). Defining
+\begin{equation}
+A(z)=\Omr(1+z)^4+\Omm(1+z)^3,\qquad B(z)=2\Omega_{\Lambda 0}(1+z),
+\end{equation}
+the physical root of the algebraic Friedmann equation is
+\begin{equation}
+\boxed{
+\begin{aligned}
+E^2_{\mathrm{UV\text{-}HDE}}(z) &= A(z)\\
+&\quad+\frac{2B(z)}
+{1+A(z)+\sqrt{[1+A(z)]^2+4B(z)}},
+\end{aligned}}
+\label{eq:uvhde_E2}
+\end{equation}
+which satisfies $E^2(0)=1$ and reproduces the closure relation
+$\rho_{\mathrm{DE}}(z)/\rho_{\rm DE,0}=2(1+z)/[1+E^2(z)]$ for the conserved
+dark-energy fluid. Its effective dark-energy equation of state is
+\begin{equation}
+\begin{aligned}
+w_{\mathrm{DE}}(z)&=-1+\frac{1}{3}\frac{\dd\ln\rho_{\mathrm{DE}}}{\dd\ln(1+z)}\\
+&=-1+\frac{1+z}{3}\left[\frac{1}{1+z}-\frac{1}{1+E^2}\frac{\dd E^2}{\dd z}\right],
+\end{aligned}
+\label{eq:uvhde_w}
+\end{equation}
+which gives $w_{\mathrm{DE}}(0)\simeq-0.87$, crosses $w=-1$ near $z\simeq0.42$,
+approaches $-5/3$ in matter domination and $-2$ in radiation domination,
+with $\Omega_{\mathrm{DE}}/\Omega_m\propto(1+z)^{-5}$ negligible at recombination.
+Because $w_{\mathrm{DE}}$ crosses the phantom divide ($w_{\mathrm{DE}}(0)\simeq-0.87$
+and $w_{\mathrm{DE}}<-1$ for $z\gtrsim0.42$), the UV-HDE realization is outside
+the single canonical no-ghost theorem discussed in
+Sec.~\ref{sec:quintessence_eff}; the evolution is shown in
+Fig.~\ref{fig:uvhde_wde}. The Planck-scale ultraviolet completion adds the
+saturation
+\begin{equation}
+H^2(z)=H_0^2E^2_{\mathrm{UV\text{-}HDE}}(z)\left[1-\epsilon_{\mathrm{Pl}}E^2_{\mathrm{UV\text{-}HDE}}(z)\right],
+\label{eq:uvhde_H2}
+\end{equation}
+with
+\begin{equation}
+\epsilon_{\mathrm{Pl}}\equiv\frac{\rho_{\mathrm{crit},0}}{\rho_{\mathrm{Pl}}}
+=\frac{3H_{0,\rm SI}^2}{8\pi G}\frac{\hbar G^2}{c^5}
+\quad\text{and}\quad \rho_{\mathrm{Pl}}=c^5/(\hbar G^2).
+\end{equation}
+For the Planck fiducial $H_0=67.36$~km\,s$^{-1}$\,Mpc$^{-1}$,
+$\epsilon_{\mathrm{Pl}}=1.6533\times10^{-123}$, $a_{\min}=1.9738\times10^{-32}$
+and $z_{\rm bounce}=5.0664\times10^{31}$. At $H_0=68.08$,
+$\epsilon_{\mathrm{Pl}}=1.6889\times10^{-123}$ ($2.15\%$ higher). Under the
+standard fixed-$T_{\rm CMB}$ convention ($\Omega_{r0}h^2=\mathrm{const}$,
+so $\Omega_{r0}\propto h^{-2}$), the ratio $\rho_r/\rho_{\mathrm{Pl}}$,
+$a_{\min}=(\rho_{r0}/\rho_{\mathrm{Pl}})^{1/4}=1.9738\times10^{-32}$ and
+$z_{\rm bounce}=5.0664\times10^{31}$ are independent of $H_0$; if instead
+$\Omega_{r0}=9.18\times10^{-5}$ is held fixed, the best-fit values would be
+$a_{\min}=1.9843\times10^{-32}$ and $z_{\rm bounce}=5.0395\times10^{31}$.
+For $z\le10^{15}$, including radiation which dominates above $z\simeq3400$,
+$\max(\epsilon_{\mathrm{Pl}}E^2)\simeq1.52\times10^{-67}$ (independent of
+$H_0$ at fixed $T_{\rm CMB}$; $1.55\times10^{-67}$ only if $\Omega_{r0}$ is
+held fixed). The bounce is
+therefore dynamically negligible over the entire observable cosmology, where
+$H^2=H_0^2E^2$ holds to machine precision. The model has no extra free
+cosmological parameters relative to $\Lambda$CDM ($\Delta k=0$).
+
+The final comparison used a joint Cobaya likelihood \cite{Torrado:2020dgo}
+with one CAMB evaluation per point \cite{Lewis:1999bs}, PPF
+\cite{Fang:2008} dark-energy perturbations across $w=-1$, and the official Planck 2018 nuisance sector:
+Planck 2018 TT/TE/EE $+$ low-$\ell$ $+$ lowE $+$ lensing
+\cite{Aghanim:2018eyx,Planck:2019nip}, 31 cosmic chronometers
+\cite{Moresco:2016mzx}, the 12 correlated DESI DR1 BAO observables
+\cite{Adame:2024ywp} and the 1580 Pantheon$+$ SNe with full STAT$+$SYS
+covariance \cite{Brout2022}. The sampled cosmological parameters are
+$(H_0,\omega_b,\omega_c,\tau,\ln10^{10}A_s,n_s,M)$ plus the official
+nuisance parameters; $\Omega_m$, $\sigma_8$, $S_8$ and $r_d$ are derived
+from CAMB. Four MPI chains per model were run and the posteriors use a
+30\% burn-in. Both models were then minimized independently with Cobaya BOBYQA
+\cite{Powell:2009} starting from the best MCMC sample; both minimizations
+completed successfully, with outputs \texttt{uvhde\_min.bestfit.txt} (UV-HDE)
+and \texttt{lcdm\_min.bestfit.txt} ($\Lambda$CDM). Accepted-sample counts and
+convergence diagnostics are reported below.
+
+\begin{table*}[t]
+\centering
+\caption{Minimum $\chi^2$ breakdown of the final minimized UV-HDE and
+$\Lambda$CDM fits to the joint Planck$+$CC$+$BAO$+$Pantheon$+$ stack.
+$\Delta=\mathrm{UV\text{-}HDE}-\Lambda$CDM and $\Delta k=0$.}
+\label{tab:uvhde_chi2}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & $\chi^2_{\rm Planck}$ & $\chi^2_{\rm CC}$ & $\chi^2_{\rm BAO}$ &
+$\chi^2_{\rm Pantheon+}$ & $\chi^2_{\rm late}$ & $\chi^2_{\rm total}$ \\
+\midrule
+UV-HDE & 2758.23 & 15.28 & 12.51 & 1386.39 & 1414.17 & 4172.40 \\
+$\Lambda$CDM & 2760.37 & 14.84 & 17.43 & 1388.02 & 1420.28 & 4180.65 \\
+$\Delta$ & $-2.14$ & $+0.44$ & $-4.92$ & $-1.63$ & $-6.11$ & $-8.25$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\noindent The tabulated $\chi^2$ values are the sum of the likelihood
+component columns (Planck+CC+BAO+Pantheon$+$; late $=$ CC$+$BAO$+$SNe).
+The Cobaya \texttt{.bestfit} summary line is labelled ``$-\log(\mathrm{Like})$'',
+but the printed numbers $4276.72$ (UV-HDE) and $4283.70$ ($\Lambda$CDM) are
+actually $-2\ln P$ (twice the negative log posterior):
+$4172.4026+2\times52.157287=4276.7172$ and
+$4180.6496+2\times51.525824=4283.7012$, where
+$-\ln p_{\rm prior}=52.157287$ (UV-HDE) and $51.525824$ ($\Lambda$CDM) are
+the exact Gaussian prior penalties. Their difference $0.631463$ gives
+$\Delta(-2\ln P)=-6.984$, whereas the pure likelihood component sum used
+throughout this paper gives $\Delta\chi^2=-8.247$; the $-6.984$ value is the
+prior-inclusive posterior difference, not a normalization constant and not
+the likelihood-only comparison. Because the table displays two-decimal
+components, rounded sums differ by $0.01$ from the displayed late-time totals
+($1414.17$ for UV-HDE and $1420.28$ for $\Lambda$CDM); this is only column
+rounding, and the exact six-decimal values are in
+\texttt{final\_chi2\_comparison.csv}.
+
+The improvement decomposes across likelihood blocks as
+$\Delta\chi^2_{\rm Planck}=-2.141$, $\Delta\chi^2_{\rm CC}=+0.443$,
+$\Delta\chi^2_{\rm BAO}=-4.919$ and
+$\Delta\chi^2_{\rm Pantheon+}=-1.630$ (BAO $60\%$, Planck $26\%$,
+Pantheon$+$ $20\%$, CC $-5\%$); the exact component values are in
+\texttt{final\_chi2\_comparison.csv}. No joint $w_0w_a$CDM fit on this same
+Planck$+$CC$+$BAO$+$Pantheon$+$ stack was performed, so the improvement
+relative to $\Lambda$CDM cannot be attributed uniquely beyond the
+late-time CPL comparison of Sec.~\ref{subsec:bayes_latetime}.
+
+The resulting differences are
+$\Delta\chi^2=-8.247000$, $\Delta\mathrm{AIC}=-8.247000$, and
+$\Delta\mathrm{BIC}=-8.247000$ (since $\Delta k=0$); the
+$\Lambda$CDM minimum improves over its previous best MCMC sample
+($\chi^2_{\rm total}=4188.9038$). Table~\ref{tab:uvhde_params} reports the
+best-fit parameters and the posterior means $\pm1\sigma$.
+
+\begin{table*}[t]
+\centering
+\caption{Best-fit and posterior mean $\pm1\sigma$ (30\% burn-in) for the
+final UV-HDE and $\Lambda$CDM joint analyses. The sampled cosmological vector
+is $(H_0,\omega_b,\omega_c,\tau,\ln(10^{10}A_s),n_s,M)$; $M$ is the Pantheon$+$
+absolute magnitude.}
+\label{tab:uvhde_params}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Parameter & UV-HDE best-fit & $\Lambda$CDM best-fit & UV-HDE mean $\pm1\sigma$ & $\Lambda$CDM mean $\pm1\sigma$ \\
+\midrule
+$H_0$ [km\,s$^{-1}$\,Mpc$^{-1}$] & 68.08 & 67.74 & $67.98\pm0.33$ & $68.04\pm0.39$\\
+$\Omega_m$ & 0.3068 & 0.3097 & $0.3085\pm0.0046$ & $0.3059\pm0.0050$\\
+$\sigma_8$ & 0.819 & 0.811 & $0.817\pm0.006$ & $0.809\pm0.006$\\
+$S_8$ & 0.828 & 0.824 & $0.829\pm0.010$ & $0.817\pm0.010$\\
+$r_d$ [Mpc] & 147.29 & 147.30 & $147.19\pm0.22$ & $147.38\pm0.22$\\
+$\omega_b$ & 0.02240 & 0.02241 & $0.02241\pm0.00013$ & $0.02248\pm0.00014$\\
+$\omega_c$ & 0.1192 & 0.1191 & $0.1195\pm0.0008$ & $0.1185\pm0.0008$\\
+$\tau$ & 0.0547 & 0.0548 & $0.0530\pm0.0069$ & $0.0583\pm0.0071$\\
+$n_s$ & 0.9671 & 0.9676 & $0.9666\pm0.0037$ & $0.9691\pm0.0036$\\
+$\ln(10^{10}A_s)$ & 3.0482 & 3.0498 & $3.0403\pm0.0139$ & $3.0494\pm0.0141$\\
+$M$ [mag] & $-19.4032$ & $-19.4300$ & $-19.4063\pm0.0104$ & $-19.4219\pm0.0113$\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The convergence diagnostics are reported explicitly. The sampling was
+stopped before the strict $R-1<0.01$ gate by explicit decision; the final
+global $R-1$ is 0.045198 for UV-HDE and 0.094330 for $\Lambda$CDM. The
+accepted UV-HDE samples are 141{,}286 (\texttt{uvhde.1}=35{,}552,
+\texttt{uvhde.2}=35{,}289, \texttt{uvhde.3}=35{,}045,
+\texttt{uvhde.4}=35{,}400); $\Lambda$CDM has 62{,}456
+(\texttt{lcdm.1}=15{,}739, \texttt{lcdm.2}=15{,}552,
+\texttt{lcdm.3}=15{,}707, \texttt{lcdm.4}=15{,}458). Individual cosmological
+$R-1$ values for UV-HDE are $H_0:0.001883$, $\Omega_m:0.001743$,
+$\sigma_8:0.001241$, $S_8:0.001805$, $r_d:0.000901$,
+$\omega_b:0.001457$, $\omega_c:0.001472$, $\tau:0.001407$,
+$n_s:0.000850$, $\ln(10^{10}A_s):0.001598$, $M:0.001621$; for $\Lambda$CDM
+they are $H_0:0.002925$, $\Omega_m:0.002933$, $\sigma_8:0.001927$,
+$S_8:0.003927$, $r_d:0.000634$, $\omega_b:0.004580$,
+$\omega_c:0.003472$, $\tau:0.001158$, $n_s:0.003416$,
+$\ln(10^{10}A_s):0.000372$, $M:0.003147$. The quoted global $R-1$ is Cobaya's multivariate diagnostic (the
+largest absolute eigenvalue of the orthogonalized covariance-of-means matrix),
+not the maximum of the 49 marginal per-parameter values. Recomputing the
+marginal Gelman--Rubin statistic for all 49 columns gives much smaller values:
+the largest UV-HDE marginal $R-1$ values are $A_{sz}:0.0041$,
+$\mathrm{ps}_{A,100,100}:0.0033$, $g_{\rm alf,EE}^{100,217}:0.0029$,
+$\xi_{sz,cib}:0.0028$; for $\Lambda$CDM the largest are
+$g_{\rm alf,TE}^{217}:0.0054$, $\mathrm{gal545}_{A,100}:0.0044$,
+$A_{cib,217}:0.0043$, $\mathrm{ps}_{A,217,217}:0.0040$. The multivariate
+value can exceed every marginal value because correlated nuisance/foreground
+directions amplify coherent chain-mean shifts in its worst eigenmode; this is
+the origin of the 0.045198 (UV-HDE) and 0.094330 ($\Lambda$CDM) global numbers
+and does not imply that any single nuisance parameter individually has that
+$R-1$. The posterior errors
+in Table~\ref{tab:uvhde_params} must therefore be read with this explicit
+convergence caveat; the minimization comparison itself does not depend on the
+sampling gate. CAMB is fixed to its default single massive neutrino with
+$m_\nu=0.06$~eV ($\omega_\nu\simeq0.00064$), PPF dark-energy perturbations
+use $c_s^2=1$, and no Planck $\Delta C_\ell^{TT,TE,EE}$ spectra/residual
+files are archived for this run. The extended corner plot is shown in
+Fig.~\ref{fig:uvhde_corner_extended}. The mean $H_0=67.98\pm0.33$ is slightly \emph{lower} than the $\Lambda$CDM
+value $68.04\pm0.39$ and remains above $4\sigma$ below the local SH0ES
+measurement \cite{Riess:2021jrx}, while $S_8$ is higher
+($0.829\pm0.010$ versus $0.817\pm0.010$), an additional $\sim1.2\sigma$ shift
+measured in units of its own error ($0.012/0.010$), further increasing the
+total $\sim2.7\sigma$ tension with the KiDS-1000 and DES Y3 weak-lensing
+amplitudes \cite{Asgari:2020wuj,Abbott:2021asy}. Thus UV-HDE does not alleviate either
+the $H_0$ or the $S_8$ tension, failing the joint $H_0$--$S_8$ criterion of
+Sec.~\ref{subsec:dvch_precision_roadmap}. The best-fit improvement of UV-HDE
+over $\Lambda$CDM is $\Delta\chi^2=-8.247$ with zero extra parameters, while
+the model remains a fixed-parameter realization of an evolving dark-energy
+fluid rather than a new interacting sector.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/uvhde_wde_z.png}
+\caption{UV-HDE effective dark-energy equation of state $w_{\mathrm{DE}}(z)$ at
+the joint best fit. The curve gives $w_{\mathrm{DE}}(0)\simeq-0.87$, crosses
+$w=-1$ near $z\simeq0.42$, and approaches $-5/3$ in the matter era and $-2$ in
+the radiation era.}
+\label{fig:uvhde_wde}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/uvhde_joint_residuals.png}
+\caption{Residuals of the final joint fit for UV-HDE and $\Lambda$CDM:
+cosmic chronometers (left), the 12 DESI DR1 BAO observables (center; circles
+$D_M/r_d$, triangles $D_H/r_d$, open squares $D_V/r_d$) and binned Pantheon$+$
+distance-modulus residuals (right; 29 bins of width $\Delta z=0.079$ over
+$0.01\le z\le2.30$, of which the 12 bins with at least five SNe are shown,
+with weighted $1\sigma$ error bars). The isolated $+0.22$~mag bin near $z=1.0$
+is a $\simeq1.8\sigma$ fluctuation of five SNe that remain in the 1580-SN
+fit, not a fit failure. Pantheon$+$ uses the full 1580-SN sample after the
+stated cuts and best-fit offset; error bars in the first two panels are the
+published $1\sigma$ errors.}
+\label{fig:uvhde_residuals}
+\end{figure*}
+
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{chains/uvhde_joint_full/figures/uvhde_vs_lcdm_corner_extended.png}
+\caption{Extended final corner plot in
+$(H_0,\Omega_m,\sigma_8,S_8,r_d)$ for the same joint analysis.
+Posteriors use 30\% burn-in.}
+\label{fig:uvhde_corner_extended}
+\end{figure*}
 
 \subsection{Parameter set and priors}
 \label{subsec:priors}
 
 A minimal DVCH parameter vector is
 \begin{equation}
-\bm{\theta} = \{ \Omm,\,H_0,\,n,\,\alpha,\,\Omega_{b0},\,n_s,\,A_s,\,\tau \}
+\bm{\theta} = \{ \Omm,\,H_0,\,n,\,\beta,\,\Omega_{b0},\,n_s,\,A_s,\,\tau \}
 \end{equation}
-for a full CMB + late-time analysis, while a late-time background-only fit may
-use $\{\Omm,H_0,n\}$ with $\alpha$ effectively unconstrained (since $\beta\ll 1$).
+for a full CMB + late-time analysis, while a late-time background-only fit
+samples $\{\Omm,H_0,M,n,\beta,r_d\}$. Note that the small-$\beta$ limit
+($\beta E^2\ll1$) used to derive several analytic statements in
+Sec.~\ref{sec:background} is \emph{not} the regime of the current fits:
+the late-time best fit has $\beta\simeq0.5$--$1.1$, so $\beta E^2>1$ already
+at $z=0$, and the phenomenology is not the $\beta\to0$ limit.
 
 Physically motivated prior:
 \begin{equation}
-0<n<1,\qquad \alpha\ge 0.
+0<n<1,\qquad \beta\ge 0,
 \end{equation}
+with the sampling priors used in this article being
+$n\in[0.01,0.99]$, $\beta\in[0,2]$ and $r_d\in[130,180]$~Mpc.
 
 \subsection{Fisher matrix (optional forecasting extension)}
 \label{subsec:fisher}
@@ -1664,8 +2158,8 @@ C^{-1}_{ab}\,
 \end{equation}
 Common choices are $X=\{H(z),D_M(z),f\sigma_8(z)\}$ for BAO+RSD forecasts in
 future-survey applications. In the present manuscript the quantitative data
-confrontation is the converged real-data analysis of
-Secs.~\ref{subsec:latetime_real}--\ref{subsec:tension}: a late-time MCMC plus
+confrontation is the corrected real-data analysis of
+Secs.~\ref{subsec:latetime_real}--\ref{subsec:uvhde_final}: a late-time MCMC plus
 nested-sampling evidence computation on Pantheon$+$/DESI DR1/CC data, and a
 Planck high-$\ell$ MCMC with the DVCH-patched CAMB. The Fisher block is
 included to specify how the framework can be extended with growth (RSD) data,
@@ -1697,16 +2191,17 @@ with luminosity distance
 D_L(z)=(1+z)\int_0^z \frac{\dd z'}{H(z')}.
 \end{equation}
 
-For a publication-grade cosmological test, the late-time distances analysed in
-Secs.~\ref{subsec:latetime_real}--\ref{subsec:bayes_latetime} must be combined
-with the CMB likelihood in a single joint run, and the CMB block must be
-extended beyond the high-$\ell$ TT/TE/EE range actually executed in
-Sec.~\ref{subsec:planck_results} to include the low-$\ell$ and lensing blocks,
-together with a validated compressed or perturbative CMB likelihood built from
-acoustic-scale and distance-prior information. This is not a cosmetic addition: any
-interacting-vacuum scenario that modifies the low-redshift expansion must still
-reproduce the high-redshift calibration fixed by Planck. In practice, the joint
-publication-level MCMC pipeline is
+For the fixed non-interacting UV-HDE specialization, the joint run including
+Planck 2018 TT/TE/EE, low-$\ell$, lowE and lensing, CC, DESI DR1 BAO and
+Pantheon$+$ has already been performed and is reported in
+Sec.~\ref{subsec:uvhde_final}. The following requirements apply to the
+remaining interacting closure ($\delta Q\neq0$): its late-time distances must
+be combined with the CMB likelihood in a single joint run, and its CMB block
+must include the low-$\ell$ and lensing likelihoods together with a validated
+perturbative hierarchy. This is not a cosmetic addition: any
+interacting-vacuum scenario that modifies the low-redshift expansion must
+still reproduce the high-redshift calibration fixed by Planck. In practice,
+the joint publication-level MCMC pipeline is
 \begin{equation}
 \mathcal{L}_{\mathrm{tot}}=
 \mathcal{L}_{\mathrm{Planck}}
@@ -1718,29 +2213,35 @@ publication-level MCMC pipeline is
 where the cosmic-chronometer block is optional but useful as a low-redshift
 consistency test.
 
-In the same run, one should propagate the perturbation sector far enough to
-derive the posterior for $\sigma_8$ and $S_8$ using Eq.~\eqref{eq:S8_def}.
-Only then can one claim that DVCH has been confronted with both the background
-and clustering history of the Universe.
+In the same joint analysis, one propagates the perturbation sector far enough to
+derive the posterior for $\sigma_8$ and $S_8$ using Eq.~\eqref{eq:S8_def}. For
+the fixed non-interacting UV-HDE specialization this is done through CAMB's
+PPF \cite{Fang:2008} dark-energy interface in Sec.~\ref{subsec:uvhde_final}, where
+$\sigma_8=0.817\pm0.006$ and $S_8=0.829\pm0.010$ are obtained together with
+the cosmological parameters; for the interacting closure a complete
+$\delta Q\neq0$ hierarchy implementation remains the next theoretical step.
 
 When comparing DVCH with $\Lambda$CDM, information criteria must be reported
 alongside the raw best-fit $\chi^2$. The real-data results of
 Sec.~\ref{subsec:bayes_latetime} supersede the earlier exploratory
-comparison: on Pantheon$+$/DESI DR1/CC, the Bayesian evidence gives
-$\Delta\ln Z_{\mathrm{DVCH}-\Lambda\mathrm{CDM}}=+10.53\pm0.40$, i.e.\ very
-strong evidence for DVCH over $\Lambda$CDM, while the prior-independent
-best-fit comparison against the $w_0w_a$CDM control gives
-$\Delta\chi^2_{\rm fit}=+0.49$, i.e.\ equivalence of fit quality. On Planck
-high-$\ell$ TT/TE/EE, $\Delta\chi^2\simeq+0.96$ with $\Delta\mathrm{AIC}\simeq+5$
-and $\Delta\mathrm{BIC}\simeq+18.8$, so the CMB data alone do not prefer DVCH
-over $\Lambda$CDM. The reference to the exploratory differential-evolution numbers
+comparison: on the corrected Pantheon$+$/DESI DR1/CC data the
+prior-independent best-fit comparison gives
+$\Delta\chi^2_{\rm fit}=-3.60$ with two extra parameters
+($\Delta\mathrm{AIC}=+0.4$, $\Delta\mathrm{BIC}=+11.2$) and the Bayesian
+evidence is weak (Eq.~\ref{eq:logZ_latetime}); the free $(n,\beta)$ closure
+also does not beat the same-parameter $w_0w_a$CDM control. The earlier Planck-only interacting comparison gave
+$\Delta\chi^2=+14.04$, but it is superseded by the non-global minimum
+finding of Sec.~\ref{subsec:planck_results}; the final fixed-parameter
+UV-HDE joint minimization gives
+$\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247000$ with
+$\Delta k=0$ (Sec.~\ref{subsec:uvhde_final}). The reference to the
+exploratory differential-evolution numbers
 ($\Delta\chi^2\approx-3.2$, $\Delta\mathrm{BIC}\approx+4.2$) that appears in
-Fig.~\ref{fig:dvch_sigma8_global} is retained only as a record of that earlier
+that diagnostic is retained only as a record of that earlier
 stage and is superseded by the real-data analysis. The motivation for studying
-DVCH is then its physical structure---UV-regularized interacting vacuum
-dynamics, a Minkowski asymptotic state, and the very strong late-time
-preference reported above---together with the honest accounting of the
-CMB--late-time tension of Sec.~\ref{subsec:tension}.
+DVCH is then its physical structure---UV-regularized vacuum dynamics with a
+Minkowski asymptotic state---together with an honest accounting of the
+status of the interacting closure and of the final joint comparison.
 
 For clarity, the standard information criteria are
 \begin{equation}
@@ -1757,30 +2258,32 @@ $\Delta\chi^2$, $\Delta\mathrm{AIC}$, and $\Delta\mathrm{BIC}$ together.
 \subsection{Roadmap to a competitive DVCH precision-cosmology analysis}
 \label{subsec:dvch_precision_roadmap}
 
-The next stage is to treat DVCH in the same way as competitive interacting-dark-energy
-models in the literature: as a full precision-cosmology hypothesis rather than
-only as a background diagnostic. This requires four coordinated upgrades.
-First, the DVCH interaction must be propagated into the photon--baryon
-hierarchy and the remaining Planck 2018 low-$\ell$ and lensing data blocks,
-and combined with the already-executed high-$\ell$ run of
-Sec.~\ref{subsec:planck_results} in a joint fit with BAO, SNe, RSD,
-cosmic-chronometer, and weak-lensing/$S_8$ data
+The next stage for the interacting closure is to treat it in the same way as
+competitive interacting-dark-energy models in the literature: as a full
+precision-cosmology hypothesis rather than only as a background diagnostic.
+The fixed non-interacting UV-HDE specialization and $\Lambda$CDM have already
+been confronted with the joint Planck$+$CC$+$DESI$+$Pantheon$+$ likelihood in
+Sec.~\ref{subsec:uvhde_final}, including the exact $\chi^2_{\min}$ breakdown,
+best-fit parameters, posteriors with their convergence caveat, and corner
+plots. For the interacting closure, four coordinated upgrades remain. First,
+the DVCH interaction must be propagated into the photon--baryon hierarchy and
+combined with the full Planck low-$\ell$ and lensing blocks in a joint fit
+with BAO, SNe, RSD, cosmic-chronometer, and weak-lensing/$S_8$ data
 \cite{Aghanim:2018eyx,Planck:2019nip,Blas:2011rf,Lewis:1999bs,Torrado:2020dgo,Adame:2024ywp,Brout2022,Asgari:2020wuj,Abbott:2021asy}.
-The role of the current manuscript is to report the executed background-level
-confrontation of Secs.~\ref{subsec:latetime_real}--\ref{subsec:tension} and to
-define the closure, source tables, and validation gates needed for that joint
-run; it does not replace the joint Planck-level posterior. A concrete fiducial
-data combination for that run is
+The fixed-background source test is discussed in
+Sec.~\ref{subsec:tension}; the interacting-closure minimization must still be
+re-run globally. A concrete fiducial data
+combination for the remaining interacting-closure run is
 \begin{equation}
 \begin{aligned}
 \mathcal{D}_{\rm fid}={}&
-\mathrm{Planck}_{2018}\{\mathrm{TT,TE,EE}+\mathrm{low}\ell+\mathrm{lensing}\}\\
+\mathrm{Planck}_{2018}\{\mathrm{TT,TE,EE}+\mathrm{low}\ell+\mathrm{lowE}+\mathrm{lensing}\}\\
 &+\mathrm{BAO}_{\rm DESI}+\mathrm{SN}_{\rm Pantheon+}
 +\mathrm{RSD}+\mathrm{CC}+S_8 .
 \end{aligned}
 \label{eq:fiducial_data_combo}
 \end{equation}
-where the target diagnostics are the joint posterior of $(H_0,S_8,\sigma_8,n,\alpha)$,
+where the target diagnostics are the joint posterior of $(H_0,S_8,\sigma_8,n,\beta)$,
 not $H_0$ alone.
 
 Second, one should test controlled DVCH subfamilies that interpolate between
@@ -1829,220 +2332,25 @@ otherwise plausible choices of $w$ and $Q$ \cite{Valiviita:2008iv}. The
 low-redshift public diagnostics are restricted to the survey range used in the
 figures, while the EFT interpretation of the UV-suppression factor should be
 regarded as conservative up to the CMB-validation regime as long as
-$\beta E^2(z)\ll1$; pushes to $z\gtrsim10^4$ should be treated as a numerical
-and EFT stress test requiring a patched Boltzmann backend with tighter step-size
-control rather than as part of the present evidence claim. Fourth, model
+$\beta E^2(z)\ll1$; a serious extrapolation to $z\gtrsim10^4$ would be a
+numerical and EFT stress test requiring tighter step-size control, not part of
+the present evidence claim. Fourth, model
 selection should be based
 on the joint $H_0$--$S_8$ compromise rather than on either tension separately.
 A useful target diagnostic is therefore the posterior distribution in
-$(H_0,S_8,n,\alpha)$ together with $\Delta\chi^2$, AIC, BIC, and, where
+$(H_0,S_8,n,\beta)$ together with $\Delta\chi^2$, AIC, BIC, and, where
 computationally feasible, Bayesian evidence ratios \cite{Jeffreys:1961}. A
 submodel that raises $H_0$ but worsens $S_8$, or improves late-time distances
 but fails Planck calibration, should not be advertised as a successful DVCH
 solution.
 
-The easiest complete route is therefore: (i) run
-\texttt{python dvch\_colab\_simple.py} to
-reproduce the background table and figures; (ii) use the generated CSV file to
-inspect $E(z)$, $H(z)$, $\Omega_m(z)$, $\Omega_\Lambda(z)$, and
-$\widetilde Q(z)$; and (iii) only after this background validation, move to the
-Cobaya diagnostic implementation for likelihood-level work. The correct \texttt{Cobaya}
-interface for the background module is to define the hooks
-\texttt{initialize()}, \texttt{get\_can\_provide()},
-\texttt{must\_provide()}, \texttt{calculate()}, and
-\texttt{get\_result()}, rather than ad hoc methods such as
-\texttt{get\_can\_support\_params()} or \texttt{get\_distances()} that are
-not part of the standard theory API. This background-only diagnostic implementation is
-appropriate for late-time distances; full Planck 2018 likelihoods still require
-a Boltzmann-level perturbation implementation, while Pantheon$+$, DESI BAO/RSD,
-and optionally cosmic chronometers can be coupled more directly
-\cite{Adame:2024ywp}.
-
-
-\subsection{Executable modified linear Boltzmann diagnostic implementation}
-\label{subsec:modified_boltzmann_solver}
-
-To document the intended Boltzmann-level extension, the
-analysis archive includes an executable DVCH modified linear solver,
-\texttt{dvch\_modified\_boltzmann\_solver.py}. This code is separate from the
-background-only Cobaya bridge: it evolves the DVCH background to recombination,
-inserts the interaction rate $Q$ into the matter-sector continuity/growth
-source, computes the normalized linear growth $D(z)$ and $f\sigma_8(z)$, and
-exports a matter transfer/power-spectrum diagnostic. The generated files are
-\texttt{dvch\_boltzmann\_modified\_background.csv},
-\texttt{dvch\_boltzmann\_modified\_growth.csv},
-\texttt{dvch\_boltzmann\_modified\_matter\_power.csv}, and
-\texttt{dvch\_boltzmann\_modified\_summary.csv}, and the figure
-\texttt{figures/dvch\_modified\_boltzmann\_solver.png}. For the fiducial run included
-in the archive the summary gives
-\begin{equation}
-\sigma_8=0.8110,\qquad S_8=0.8289,\qquad f_0=0.4492,
-\end{equation}
-with the normalization chosen for a solver-consistency demonstration rather
-than as a Planck posterior constraint.
-
-\begin{center}
-\refstepcounter{figure}\label{fig:dvch_modified_boltzmann_solver}
-\includegraphics[width=0.96\linewidth]{figures/dvch_modified_boltzmann_solver.png}
-\begin{minipage}{0.96\linewidth}\footnotesize
-\textbf{Figure~\thefigure.} Executable DVCH modified linear Boltzmann-diagnostic implementation output. The left
-panel shows the normalized matter growth factor and $f\sigma_8(z)$ obtained by
-evolving the DVCH interaction source in the linear matter sector. The right
-panel shows the corresponding matter power-spectrum diagnostic. This figure is
-included to document the implemented solver pathway; it is not a replacement
-for a full CLASS/CAMB photon--baryon hierarchy or a Planck likelihood chain.
-\end{minipage}
-\end{center}
-
-The precise status is therefore the following. The present analysis archive contains
-a modified linear Boltzmann-sector implementation for the background and matter
-perturbations, plus source tables for insertion into a patched CLASS/CAMB
-backend. A DVCH-patched CAMB build \texttt{camb\_patch/DVCHModel.f90} was
-compiled and executed in Cobaya against the official Planck 2018 high-$\ell$
-\texttt{clik} likelihood, giving the converged background-level posterior
-reported in Sec.~\ref{subsec:planck_results}. That patch modifies the
-background solver only; it is not yet a DVCH-patched photon--baryon hierarchy.
-Thus Fig.~\ref{fig:dvch_modified_boltzmann_solver} should be read as an executable
-matter-sector solver diagnostic, complementing (not replacing) the Planck
-high-$\ell$ posterior already obtained.
-
-
-For avoidance of ambiguity, this implementation separates the executable DVCH
-matter-sector diagnostic implementation from the CLASS/CAMB--Planck validation layer supplied
-in the analysis archive. The validation layer explicitly defines the
-following CMB components:
-\begin{itemize}
-    \item the full photon--baryon hierarchy;
-    \item line-of-sight CMB source integration;
-    \item angular CMB spectra $C_\ell$;
-    \item full CMB lensing reconstruction;
-    \item the Planck \texttt{clik} likelihood evaluation.
-\end{itemize}
-Of these, only the last is already executed (at background level with the
-high-$\ell$ TTTEEE block, as reported in
-Sec.~\ref{subsec:planck_results}). Therefore the correct interpretation is that
-the archive contains a modified linear Boltzmann solver for the DVCH background
-and matter sector, the CLASS/CAMB source-table interface, the executed
-patched-CAMB$+$Planck high-$\ell$ run, the Planck target configuration for the
-remaining blocks, preflight checks, and a status gate.
-
-
-\begin{center}
-\fbox{%
-\begin{minipage}{0.94\linewidth}
-\textbf{CMB/CLASS-CAMB status.} The package includes a CLASS/CAMB--Planck interface layer: the executable modified linear solver for the DVCH background and matter perturbations, the DVCH source-table interface for a compiled backend, the Planck 2018 target configuration, and benchmark targets for the photon--baryon hierarchy, line-of-sight sources, angular spectra $C_\ell$, CMB lensing, and the low-$\ell$/residual Planck \texttt{clik} blocks. The patched CAMB build has been compiled and executed against the official Planck 2018 high-$\ell$ TTTEEE \texttt{clik} likelihood with real data (converged posterior reported in Sec.~\ref{subsec:planck_results}); the perturbative components listed above remain the open integration targets.
-\end{minipage}}
-\end{center}
-
-
-
-
-\subsection{Planck benchmark configuration}
-\label{subsec:cmb_class_camb_mcmc_runner}
-
-The archive includes \texttt{dvch\_cmb\_class\_camb\_mcmc.py} as a configuration
-and environment-checking layer for a Planck-style benchmark analysis. It records
-whether Cobaya, a CLASS or CAMB Python backend, the Planck \texttt{clik}
-interface, the DVCH Boltzmann source-table module, and the Planck YAML target
-are visible to the runtime \cite{Torrado:2020dgo,Blas:2011rf,Lewis:1999bs,Planck:2019nip}. In this manuscript this layer is an environment/interface
-diagnostic only; the Planck posterior and $\chi^2$ values reported in
-Sec.~\ref{subsec:planck_results} come from the separate converged Cobaya run
-with the patched CAMB build and the actual high-$\ell$ \texttt{clik} data, not
-from this status script.
-
-\begin{center}
-\refstepcounter{figure}\label{fig:dvch_cmb_class_camb_mcmc_status}
-\includegraphics[width=0.88\linewidth]{figures/dvch_cmb_class_camb_mcmc_status.png}
-\begin{minipage}{0.96\linewidth}\footnotesize
-\textbf{Figure~\thefigure.} Planck-style benchmark-interface diagnostic for the
-DVCH CLASS/CAMB/Cobaya target. Green bars denote available interface components
-and red bars denote benchmark components represented only as targets. The figure
-is generated by \texttt{dvch\_cmb\_class\_camb\_mcmc.py} and is not a Planck
-posterior-convergence plot.
-\end{minipage}
-\end{center}
-
-\subsection{Executable MCMC convergence diagnostic}
-\label{subsec:mcmc_convergence}
-
-As a local sampler check, the archive includes \texttt{dvch\_mcmc\_convergence.py}.
-The script runs four independent Metropolis chains for the local DVCH
-BAO+chronometer likelihood, writes the chains to \texttt{dvch\_mcmc\_chains.csv},
-and reports posterior summaries in \texttt{dvch\_mcmc\_convergence\_summary.csv}.
-For the run included here, the convergence diagnostics are
-\begin{equation}
-\max(\widehat R)=1.104,\qquad \min(N_{\rm eff})\simeq 57,
-\end{equation}
-with chain acceptance fractions stored in \texttt{dvch\_mcmc\_acceptance.csv}.
-This is a local late-time BAO+chronometer MCMC diagnostic; it is not a
-production Planck CMB MCMC chain and is not used as CMB evidence.
-
-\begin{center}
-\refstepcounter{figure}\label{fig:dvch_mcmc_convergence}
-\includegraphics[width=0.96\linewidth]{figures/dvch_mcmc_convergence.png}
-\begin{minipage}{0.96\linewidth}\footnotesize
-\textbf{Figure~\thefigure.} Executable DVCH MCMC convergence diagnostic for the local
-BAO+chronometer likelihood. The dashed line marks burn-in. The displayed chains
-are generated by \texttt{dvch\_mcmc\_convergence.py} and summarized by
-\texttt{dvch\_mcmc\_convergence\_summary.csv}. This figure documents a
-local late-time MCMC diagnostic, not a Planck CMB posterior.
-\end{minipage}
-\end{center}
-
-The numerical summary of the parameters of the model is shown in
-Table~\ref{tab:final_dvch_posterior}. Both a late-time four-parameter posterior
-(marginalized over $n$ \emph{and} $\beta$) and a Planck high-$\ell$
-twenty-six-parameter posterior are now available, so $\beta$ is a fully
-marginalized constraint in both. The growth diagnostic entry remains a
-low-redshift estimate and is not a Planck-normalized posterior.
-
-\begin{center}
-\refstepcounter{table}\label{tab:final_dvch_posterior}
-\begin{minipage}{0.98\linewidth}
-\centering
-\footnotesize
- \textbf{Table~\thetable. DVCH parameter summary from the real-data analyses.}
-Values are posterior medians of the two converged analyses of
-Secs.~\ref{subsec:latetime_real} and \ref{subsec:planck_results}, not
-diagnostic point values.
-\begin{tabular}{lll}
-\toprule
-Quantity & Value & Source \\
-\midrule
-$H_0$ & $68.46~\mathrm{km\,s^{-1}\,Mpc^{-1}}$ & late-time MCMC (Pantheon$+$/BAO/CC) \\
-$H_0$ & $66.97~\mathrm{km\,s^{-1}\,Mpc^{-1}}$ & Planck high-$\ell$ best fit \\
-$S_8$ & $0.745$ & low-$z$ growth diagnostic \\
-$n$ & $0.4959\pm0.092$ & late-time MCMC, real data \\
-$\beta$ & $1.13\pm0.63$ & late-time MCMC, real data \\
-$n$ & $0.063\ [0.026,0.13]$ & Planck high-$\ell$, widened prior $n\in[0.01,0.99]$ \\
-$\beta$ & $1.00\ [0.35,1.65]$ & Planck high-$\ell$, same run \\
-\bottomrule
-\end{tabular}
-\end{minipage}
-\end{center}
-
-For reference, the archive also includes the intended full Planck-2018
-Cobaya configuration, \texttt{dvch\_planck2018\_full.yaml}, a local
-environment checker, \texttt{dvch\_planck\_preflight.py}, the DVCH
-Boltzmann source module \texttt{dvch\_boltzmann\_backend.py}, and the
-executable local modified linear solver
-\texttt{dvch\_modified\_boltzmann\_solver.py}. The executed Planck analysis
-of Sec.~\ref{subsec:planck_results} uses the high-$\ell$ Plik block of that
-target together with the patched CAMB build; the low-$\ell$ TT/EE and
-lensing blocks of the configuration remain available but were not included
-in the sampled posterior, and the joint late-time$+$CMB combination of
-Sec.~\ref{subsec:tension} is reported there as a measured tension rather
-than as a resolved fit.
-
-% ==============================================================
-\section{Swampland diagnostics and physical discussion of the Minkowski future}
+\section{Physical discussion of the Minkowski future}
 \label{sec:swampland}
 
-Because DVCH can be mapped to an effective canonical scalar with potential
-$V(\phi)$, one may compute swampland-inspired diagnostics such as
-$|\nabla V|/V$ and the field excursion $\Delta\phi/\mpl$. However, since the
-mapping is \emph{effective} (and interaction-induced), any swampland statement
-must be presented as a diagnostic rather than a theorem. The main physical statement is instead:
+No swampland conjecture is evaluated numerically in this work because the
+canonical-scalar mapping is effective and interaction-induced, and the
+present data do not fix a fundamental field excursion or potential. The main
+physical statement of this section is instead:
 
 DVCH predicts a depletion of both matter and effective vacuum density,
 $E\to 0$, asymptotically approaching Minkowski, which differs sharply from
@@ -2066,42 +2374,125 @@ $\rho_\Lambda(\rho_m,H)$ relation. Within this framework, we provide
 well-defined three-dimensional autonomous system,
 (v)~low-redshift growth and parameter-scan diagnostics, plus a real-data
 late-time likelihood analysis of Pantheon$+$, DESI DR1 BAO, and
-cosmic-chronometer data with Bayesian evidence from nested sampling, and
-(vi)~a Planck 2018 high-$\ell$ TT/TE/EE analysis with a DVCH-patched CAMB in
-Cobaya, converged to $R-1=0.0295$, together with the quantification of the
-CMB--late-time tension in $n$ and a roadmap for the remaining perturbative and
-joint-fit steps.
+cosmic-chronometer data with Bayesian evidence from nested sampling,
+(vi)~a Planck 2018 TT/TE/EE$+$low-$\ell$$+$lensing analysis with a
+DVCH-patched CAMB in Cobaya whose earlier Planck-only minimum is
+non-global and therefore superseded as an exclusion test, and
+(vii)~the final joint Planck$+$CC$+$BAO$+$Pantheon$+$ MCMC and independent
+minimizations of the fixed non-interacting UV-HDE specialization
+($n=1/3$, $\beta=1$, $Q=0$) and $\Lambda$CDM (Sec.~\ref{subsec:uvhde_final}).
 
-We emphasize that, although the present work establishes the background
-dynamics and the sub-horizon $f\sigma_8$ growth framework, the supplied
-\texttt{dvch\_modified\_boltzmann\_solver.py} executes a modified linear
-Boltzmann diagnostic implementation for the DVCH background and matter perturbations, while
-\texttt{dvch\_boltzmann\_backend.py} supplies the source-table interface for a future
-compiled CAMB/CLASS fork. Here $\delta Q$ is specified at linear order through the
-Taylor expansion in Eq.~\eqref{eq:deltaQ_taylor}, with the sub-horizon
-reduction \eqref{eq:deltaQ_subh} used for growth calculations. Following the
-effective macroscopic-closure approach, we adopt $c_s^2 = 1$ for the vacuum
-component to avoid early-time gradient instabilities. The Planck analysis
-reported in Sec.~\ref{subsec:planck_results} is a background-patched
-high-$\ell$ TT/TE/EE run against the official \texttt{plik} likelihood, with a
-converged 26-parameter posterior; the perturbative treatment of the DVCH
-interaction in the photon--baryon hierarchy is the remaining upgrade required
-for a full Boltzmann-level CMB verdict, and the precision-cosmology roadmap in
+\paragraph*{What the data say.}\quad On the corrected real data the
+late-time fit improves over $\Lambda$CDM by $\Delta\chi^2=-3.6$ with two
+extra parameters ($\Delta\mathrm{AIC}=+0.4$, $\Delta\mathrm{BIC}=+11.2$),
+and the same-parameter $w_0w_a$CDM control sits $0.25$ above DVCH in
+$\chi^2$. The evidence comparison of Sec.~\ref{subsec:bayes_latetime} is
+likewise weak. The central result of this article is therefore a negative
+one: \emph{the current background-level DVCH closure is not preferred over
+$\Lambda$CDM by the late-time expansion data once these are used in their
+published form, and it does not outperform the standard evolving-dark-energy
+parametrisation}. On the CMB side, the earlier Planck-only interacting
+comparison ($\Delta\chi^2=+14.04$) is not a global minimum: a direct
+re-evaluation of the same likelihood at the later joint $\Lambda$CDM minimum
+gives a stored $\chi^2_{\rm Planck}=2760.37$ ($2760.29$ in a rounded
+re-evaluation), $6.44$ lower ($6.52$ lower direct) than the old $2766.81$, so
+the old exclusion significance is superseded; what survives is a strong
+background/$\theta_*$ tension and the fixed-point fact that switching the
+interaction source at the fixed $\Lambda$CDM cosmology changes $\chi^2$ by
+only $+3.09$ ($0.28\%$ of the fixed-point excess $1098.23$, but $22.0\%$ of
+the superseded $+14.04$). A fresh global minimization of the interacting
+closure remains open. For the fixed non-interacting UV-HDE specialization,
+the final joint minimization gives $\chi^2_{\min,\mathrm{UV\text{-}HDE}}=4172.4026$ versus
+$\chi^2_{\min,\Lambda\mathrm{CDM}}=4180.6496$, i.e.\
+$\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247000$ with
+$\Delta k=0$; its posteriors carry the explicit convergence caveat that
+sampling stopped before $R-1<0.01$ (global $R-1=0.045$ for UV-HDE and
+$0.094$ for $\Lambda$CDM, with all individual cosmological $R-1$ below
+$0.002$ and $0.005$ respectively). UV-HDE gives a mean $H_0=67.98\pm0.33$,
+slightly lower than the $\Lambda$CDM value $68.04\pm0.39$, and a higher
+$S_8=0.829\pm0.010$ versus $0.817\pm0.010$; it therefore fails the joint
+$H_0$--$S_8$ criterion of Sec.~\ref{subsec:dvch_precision_roadmap}.
+Including the exact Planck Gaussian priors, the posterior difference is
+$\Delta(-2\ln P)=-6.984$ versus the likelihood-only
+$\Delta\chi^2=-8.247$. Earlier claims in preprint versions of
+this work (very strong Bayesian evidence, $\Delta\ln Z\simeq+10.5$;
+$n=0.50\pm0.09$; ``$\Lambda$CDM excluded at $>5\sigma$''; a
+$\simeq3.9\sigma$ CMB tension) were based on a fit that mis-transcribed the
+DESI DR1 observables, included two BAO-derived points in the
+cosmic-chronometer set, used the uncut Pantheon$+$ sample, and evolved matter
+as $\Omega_m(1+z)^3$ while letting the vacuum vary. Those claims are
+withdrawn.
+
+\paragraph*{What remains open.}\quad The interacting closure has not yet been
+re-minimized globally with the converged nuisance sector, and it lacks a
+complete $\delta Q\neq0$ perturbative implementation in the photon--baryon
+hierarchy. Its earlier Planck-only minimum is non-global, as demonstrated
+above. The final joint MCMC for the fixed UV-HDE specialization was run with
+four chains per model and stopped explicitly before the strict $R-1<0.01$
+gate; its diagnostics (global $R-1=0.045198$ UV-HDE, $0.094330$ $\Lambda$CDM;
+individual cosmological values below $0.002$ and $0.005$ respectively) are
+reported in Sec.~\ref{subsec:uvhde_final}, so distributed chains at
+$R-1<0.01$ remain open. The precision-cosmology roadmap in
 Sec.~\ref{subsec:dvch_precision_roadmap} specifies the required next steps:
 joint late-time$+$CMB likelihoods, controlled sign-switching and nonlinear
-DVCH subfamilies, perturbative stability gates, and Bayesian model comparison
-using the joint $H_0$--$S_8$ target rather than either tension in isolation.
+DVCH subfamilies, perturbative stability gates, and Bayesian model
+comparison using the joint $H_0$--$S_8$ target rather than either tension in
+isolation. The small-$\beta$ statements derived in Sec.~\ref{sec:background}
+do not apply at the fitted $\beta\sim1$, where $\widetilde Q$ changes sign
+between $z=0$ and $z=2$ (Table~\ref{tab:realdata_diagnostics}); the fixed
+UV-HDE specialization instead sets $n=1/3$, $\beta=1$ analytically, without a
+microphysical derivation of those values, so its $\Delta k=0$ assignment
+carries a look-elsewhere caveat because those values were selected after
+exploring the $(n,\beta)$ plane. The formula is a global FLRW closure; it
+does not by itself define a local black-hole observable, and a covariant
+local completion would be a new theory rather than a consequence of the
+background relation.
 
 Regarding the final-state physics, the Minkowski attractor implies a late-time
 depletion of both effective vacuum and matter densities, in contrast with the
 eternal de Sitter fate of $\Lambda$CDM. This reframes the cosmological-constant
 problem in dynamical terms: the observed acceleration is interpreted as a
-transient interacting-vacuum phase rather than a constant asymptotic
-vacuum energy. In that scenario, event-horizon thermodynamics is also modified
-at ultra-late times because the de Sitter-like horizon does not persist as the
+transient interacting-vacuum phase rather than a constant asymptotic vacuum
+energy. In that scenario, event-horizon thermodynamics is also modified at
+ultra-late times because the de Sitter-like horizon does not persist as the
 global endpoint.
 
-% ==============================================================
+\paragraph*{Final resolution of the two readings.}\quad (i)~The interacting
+reading faces severe tensions: the background modifies the expansion history
+and the angular scale to last scattering, the earlier Planck-only LRT is
+superseded because its $\Lambda$CDM minimum is non-global, the fixed-background
+source test of Sec.~\ref{subsec:tension} is not a substitute for a
+re-optimized $\delta Q$ fit, and the growth equation with $-\Gamma>0$ acts as
+extra friction that suppresses $f\sigma_8$; however, the RSD/trade-off scan and
+the deficit estimates quoted in earlier drafts are not part of the final
+likelihood pipeline and are not used as quantitative evidence here. (ii)~The non-interacting reading, in
+which matter evolves as $\Omega_m(1+z)^3$ and the vacuum relation is
+reinterpreted as an effective dark-energy fluid rather than a vacuum with
+$p=-\rho$, is \emph{consistent}. Its parameter-free analytic UV-HDE
+specialization ($n=1/3$, $\beta=1$, no matter-DE exchange $Q=0$, with the
+Planck-scale saturation $H^2=H_0^2E^2[1-\epsilon_{\mathrm{Pl}}E^2]$) was confronted
+with the full joint Planck$+$CC$+$DESI$+$Pantheon$+$ likelihood: the final
+minima give $\chi^2_{\min}=4172.4026$ for UV-HDE against $4180.6496$ for
+$\Lambda$CDM on the same stack, i.e.\
+$\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247000$ with
+$\Delta k=0$. Its posterior means are $H_0=67.98\pm0.33$,
+$\Omega_m=0.3085\pm0.0046$, $\sigma_8=0.817\pm0.006$,
+$S_8=0.829\pm0.010$ and $r_d=147.19\pm0.22$~Mpc
+(Table~\ref{tab:uvhde_params}), subject to the explicit convergence caveat
+that the chains stopped before $R-1<0.01$ (global $R-1=0.045198$; individual
+cosmological values below $0.002$). Its effective dark-energy equation of
+state remains in the evolving-dark-energy family already used in the
+literature, so the non-interacting reading is a fixed-parameter effective-DE
+realization rather than a new interacting sector. The final verdict is
+therefore: the interacting-vacuum hypothesis is strongly disfavoured (old
+Planck-only LRT superseded, background and growth tensions), while the
+underlying formula, stripped of the interaction and evaluated at
+$n=1/3$, $\beta=1$, gives a joint best-fit improvement with zero extra
+parameters and an explicit look-elsewhere caveat; its posterior errors carry
+the stated convergence caveat. The documentation of the full audited chain,
+from the initial hypothesis to this verdict, is provided in the
+reproducibility notes of the accompanying analysis log.
+
 \section*{Statements and Declarations}
 \textbf{Funding}\quad The author received no specific funding for this work.
 
@@ -2148,12 +2539,30 @@ status outputs, the executable modified linear solver
 \texttt{dvch\_boltzmann\_modified\_summary.csv}, the figure
 \texttt{figures/dvch\_modified\_boltzmann\_solver.png}, and the real
 Pantheon$+$ distance and covariance files in \texttt{realdata/}. The
-converged Planck MCMC chains of Sec.~\ref{subsec:planck_results} are
+Planck MCMC chains of Sec.~\ref{subsec:planck_results} are
 distributed in downsampled form (10{,}000 samples per run, columns include
 weights, $-\ln$~posterior, $\chi^2$, the cosmological parameters and
 $DVCH_n$, $DVCH_\beta$) in \texttt{chains/chain\_summary.csv}, sufficient to
 reproduce the posterior medians, credible intervals, and $\chi^2$ comparison
-quoted in the text.
+quoted in the text. The public repository is
+\url{https://github.com/elpanadero321/DVCH13} (no archived DOI is yet
+assigned). The file \texttt{chains/chain\_summary.csv} stores the exploratory
+v1 wide-prior Planck chains ($1.07\times10^5$ samples, $R-1=0.0294$); the
+production v2 runs are in \texttt{chains/uvhde\_joint\_full/} and the
+Planck-only v2 comparisons exist only as minimization outputs. The final UV-HDE vs $\Lambda$CDM analysis is reproduced by
+the files in \texttt{chains/uvhde\_joint\_full/} (input/updated Cobaya YAMLs,
+chains, \texttt{uvhde\_min.bestfit.txt}, \texttt{lcdm\_min.bestfit.txt},
+\texttt{final\_chi2\_comparison.csv}, \texttt{final\_posterior\_summary.csv},
+\texttt{final\_bestfit\_parameters.csv}, \texttt{final\_model\_comparison.json},
+\texttt{convergence\_*\_final.csv}, \texttt{*\_final\_stats.json}),
+together with \texttt{uvhde\_cosmology.py}, \texttt{uvhde\_joint\_likelihood.py},
+\texttt{uvhde\_joint.yaml}, \texttt{run\_uvhde\_joint\_mcmc.py},
+\texttt{uvhde\_final\_comparison.py}, \texttt{make\_uvhde\_final\_figures.py},
+and the final figures \texttt{uvhde\_wde\_z.png},
+\texttt{uvhde\_joint\_residuals.png},
+the \texttt{chains/uvhde\_joint\_full/figures/} directory
+(\texttt{uvhde\_vs\_lcdm\_corner*.png}), and
+\texttt{FINAL\_COMPARISON.pdf}.
 
 \textbf{Use of Artificial Intelligence Tools}\quad This work made extensive
 use of large language model (AI) assistants for code implementation,
@@ -2170,12 +2579,10 @@ $H_0$ measurements cited in the Introduction.
 % ==============================================================
 \ifsnclass
 \section*{Acknowledgements}
-The author acknowledges technical support and computational resources from the
-Theoretical Cosmology / High Energy Physics Unit.
+No specific acknowledgements.
 \else
 \begin{acknowledgments}
-The author acknowledges technical support and computational resources from the
-Theoretical Cosmology / High Energy Physics Unit.
+No specific acknowledgements.
 \end{acknowledgments}
 \fi
 
@@ -2203,14 +2610,21 @@ coordinate $z$:
     until the convergence criterion $|E_{(k+1)} - E_{(k)}| < 10^{-8}$ is satisfied.
     \item \textbf{Consistency Check:} Once $E^2$ is fixed, we update the energy density $\Omega_\Lambda$ to maintain the background closure.
 \end{itemize}
-
-The stability of this method is guaranteed as long as the curvature coupling
-$\beta$ remains in the perturbative regime ($\beta < 1$). We note as a caveat
-that the late-time fit reported in Sec.~\ref{subsec:latetime_real} returns a
-posterior median $\beta=1.13$, marginally outside that regime, so the numerical
-convergence of the iteration must be monitored empirically in that case; this is
-why the code applies the fixed-point iteration with a convergence check at every
-evaluation.
+In the interacting case, $\Omega_m(z)$ is not known a priori inside the map:
+it is co-integrated simultaneously with the exterior CDM--vacuum conservation
+equation (Eqs.~\ref{eq:cont_m} and~\ref{eq:Q_exact_box}) using the current
+$E^2$ iterate at each sub-step, and the fixed point is updated between the
+cosmology and closure iterations. At fixed $\Omega_m$ and $E^2$ the
+contraction factor of the map is
+$\beta\Omega_\Lambda/(1+\beta E^2)$; this is below unity unconditionally
+for every $\beta\ge0$ and $\Omega_\Lambda\le E^2$ (with
+$0\le\Omega_\Lambda\le E^2$), independently of the sign of the bracket. The
+positivity of the bracket controls only the sign of $\widetilde Q$, not the
+Picard contraction. The coupled iteration is still monitored numerically at
+every step. The late-time fit
+reported in Sec.~\ref{subsec:latetime_real} returns a posterior median
+$\beta=1.10$, so the convergence check is applied explicitly at every
+redshift evaluation.
 
 \section{Analytical Derivation of the Energy Exchange Rate}
 \label{app:exact_Q}
@@ -2226,7 +2640,12 @@ $\dot{\rho}_m + \dot{\rho}_\Lambda = -3H\rho_m$ isolates the exact transfer
 kernel. In dimensionless variables, the interaction rate
 $\tilde{Q} \equiv Q/(3H_0\Ecrit)$ becomes
 \begin{equation}
-    \tilde{Q}(z) = -\frac{E\,\Omega_\Lambda}{1 + n\frac{\Omega_\Lambda}{\Omega_m}} \left[ n - \frac{\beta}{1+\beta E^2} \left( \frac{4\Omega_r + 3\Omega_m}{3} \right) \right]
+\begin{aligned}
+\tilde{Q}(z) = &-\frac{E\,\Omega_\Lambda}{1 + n\frac{\Omega_\Lambda}{\Omega_m}}
+\Bigg[ n\\
+&-\frac{\beta}{1+\beta E^2}
+\left( \frac{4\Omr(1+z)^4 + 3\Omega_m}{3} \right) \Bigg]
+\end{aligned}
 \end{equation}
 This derivation confirms that for $n>0$ and within the perturbative regime
 where the bracket remains positive, the transfer is predominantly from vacuum
@@ -2238,288 +2657,66 @@ the phantom-divide crossing as a nontrivial consistency check rather than as a
 stand-alone physical claim.
 
 
-\section{Planck+BAO+SNe+RSD Bayesian Pipeline for a Baseline \texorpdfstring{$\Lambda$}{Lambda}CDM Analysis}
-\label{app:planck_bao_sne_rsd_pipeline}
-
-This appendix documents the complete observational-cosmology pipeline required
-for a baseline Planck+BAO+SNe+RSD Bayesian analysis. It is written as an
-implementation checklist for a standard spatially flat $\Lambda$CDM run and as
-a template for later generalization to $w$CDM or interacting-vacuum extensions.
-No private data products are assumed; the likelihoods below refer to standard
-public-data interfaces and published covariance matrices.
-
-\subsection{Step-by-step execution plan}
-\label{subsec:pipeline_steps}
-
-The recommended sequence is:
-\begin{enumerate}
-    \item Fix the baseline cosmological model: spatially flat $\Lambda$CDM with six primary parameters and standard radiation/neutrino assumptions.
-    \item Define priors for all cosmological, calibration, and nuisance parameters.
-    \item Select likelihood modules: Planck 2018 TT,TE,EE+lowE+lensing \cite{Aghanim:2018eyx,Planck:2019nip}; BAO \cite{Beutler:2011hx,Ross:2014qpa,Alam:2016hwk,Alam:2020sor}; Pantheon/Pantheon+-type SNe \cite{Brout2022}; and RSD $f\sigma_8$ measurements \cite{Alam:2016hwk,Alam:2020sor}.
-    \item Choose the Boltzmann solver, preferably CLASS or CAMB \cite{Blas:2011rf,Lewis:1999bs}, and fix all numerical precision and output flags.
-    \item Build modular likelihood blocks for Planck, BAO, SNe, and RSD.
-    \item Construct the joint posterior by summing active log-likelihoods and log-priors.
-    \item Run MCMC chains with Cobaya or MontePython \cite{Torrado:2020dgo}, until the Gelman--Rubin convergence criterion is satisfied.
-    \item Apply a relativistic/CMB validation gate before interpreting any posterior constraints.
-    \item Post-process converged chains to obtain primary and derived parameters, residual plots, and posterior-contour diagnostics.
-    \item Document the analysis in a paper-level structure with explicit data, methods, validation, and systematic-robustness sections.
-\end{enumerate}
-
-\subsection{Cosmological model and priors}
-\label{subsec:pipeline_model_priors}
-
-The baseline parameter vector is
-\begin{equation}
-\theta_{\Lambda{\rm CDM}}=\{\omega_b,\omega_c,100\theta_s\;{\rm or}\;H_0,\tau,n_s,\ln(10^{10}A_s)\},
-\end{equation}
-where $\omega_b\equiv\Omega_bh^2$ and $\omega_c\equiv\Omega_ch^2$. A standard
-prior choice for a broad exploratory run is
-\begin{align}
-\omega_b &\sim U(0.005,0.04),\nonumber\\
-\omega_c &\sim U(0.001,0.30),\nonumber\\
-H_0 &\sim U(40,100)\;{\rm km\,s^{-1}\,Mpc^{-1}},\nonumber\\
-\tau &\sim U(0.01,0.8),\nonumber\\
-n_s &\sim U(0.8,1.2),\nonumber\\
-\ln(10^{10}A_s)&\sim U(1.6,3.9).
-\end{align}
-Equivalently one may sample $100\theta_s$ rather than $H_0$, which often
-improves Planck-chain efficiency. The baseline assumptions are
-$\Omega_k=0$, $w=-1$, $N_{\rm eff}=3.046$, and a minimal neutrino mass
-normalization such as $\sum m_\nu=0.06\,{\rm eV}$.
-
-The parameters must be separated into primary cosmological parameters and
-survey-specific nuisance parameters. Planck high-$\ell$ analyses require
-foreground, calibration, and beam nuisance parameters, normally handled by the
-official Planck likelihood. SNe analyses require either an absolute magnitude
-parameter $M_B$, an additive distance-modulus offset, or analytic
-marginalization over this offset. BAO compressed measurements normally do not
-introduce extra nuisance parameters because the published covariance already
-encodes the clustering fit. RSD compressed analyses use $f\sigma_8(z)$ and its
-covariance; full-shape RSD analyses additionally require galaxy-bias,
-velocity-dispersion, Alcock--Paczynski, and nonlinear-modeling nuisance
-parameters.
-
-\subsection{Datasets and likelihood definitions}
-\label{subsec:pipeline_likelihoods}
-
-For Planck, the standard baseline is Planck 2018 TT,TE,EE+lowE+lensing \cite{Aghanim:2018eyx,Planck:2019nip}. The
-theory vector contains the lensed CMB spectra $C_\ell^{TT}$, $C_\ell^{TE}$,
-$C_\ell^{EE}$ and the lensing-potential spectrum $C_L^{\phi\phi}$. The official
-likelihood is not a single elementary Gaussian in all multipoles; in practice it
-is called through the Planck \texttt{clik} interface or a Cobaya/MontePython
-wrapper,
-\begin{equation}
-\ln {\cal L}_{\rm Planck}=\ln {\cal L}_{\rm clik}\left(C_\ell^{TT},C_\ell^{TE},C_\ell^{EE},C_L^{\phi\phi},\theta_{\rm nuis}^{\rm Planck}\right).
-\end{equation}
-
-For BAO, a standard compressed compilation may include 6dFGS \cite{Beutler:2011hx}, SDSS MGS \cite{Ross:2014qpa}, BOSS
-DR12 consensus \cite{Alam:2016hwk}, and eBOSS DR16 LRG/QSO/Ly$\alpha$ measurements \cite{Alam:2020sor}. The observable
-vector is assembled from combinations such as
-\begin{equation}
-\frac{D_V(z)}{r_d},\qquad \frac{D_M(z)}{r_d},\qquad
-\frac{D_H(z)}{r_d},\qquad H(z)r_d,
-\end{equation}
-where $D_H(z)=c/H(z)$, $D_M(z)=(1+z)D_A(z)$ for flat geometry, and
-\begin{equation}
-D_V(z)=\left[zD_M^2(z)D_H(z)\right]^{1/3}.
-\end{equation}
-For a fixed published covariance $C_{\rm BAO}$,
-\begin{equation}
-\chi^2_{\rm BAO}=\Delta_{\rm BAO}^{T}C_{\rm BAO}^{-1}\Delta_{\rm BAO},\qquad
-\ln {\cal L}_{\rm BAO}=-\frac{1}{2}\chi^2_{\rm BAO},
-\end{equation}
-with $\Delta_{\rm BAO}=d_{\rm BAO}^{\rm obs}-d_{\rm BAO}^{\rm th}(\theta)$.
-
-For SNe Ia, a Pantheon/Pantheon+-type likelihood \cite{Brout2022} uses the distance-modulus
-vector and the full statistical-plus-systematic covariance matrix,
-\begin{equation}
-\mu_{\rm th}(z_i)=5\log_{10}\left[\frac{D_L(z_i)}{{\rm Mpc}}\right]+25+\Delta_M,
-\end{equation}
-where $\Delta_M$ denotes the absolute-calibration nuisance parameter or the
-constant offset over which the likelihood is marginalized. The Gaussian form is
-\begin{equation}
-\chi^2_{\rm SNe}=\Delta_{\rm SNe}^{T}C_{\rm SNe}^{-1}\Delta_{\rm SNe},\qquad
-\ln {\cal L}_{\rm SNe}=-\frac{1}{2}\chi^2_{\rm SNe}.
-\end{equation}
-
-For RSD, an initial robust implementation uses compressed $f\sigma_8(z)$ points
-with their covariance matrix. The theoretical prediction is
-\begin{equation}
-f\sigma_8(z)=\frac{\dd\ln D}{\dd\ln a}\,\sigma_8(z),
-\end{equation}
-where $D(z)$ is the linear growth factor. The likelihood is
-\begin{equation}
-\chi^2_{\rm RSD}=\Delta_{\rm RSD}^{T}C_{\rm RSD}^{-1}\Delta_{\rm RSD},\qquad
-\ln {\cal L}_{\rm RSD}=-\frac{1}{2}\chi^2_{\rm RSD}.
-\end{equation}
-A full-shape RSD likelihood replaces these compressed points by clustering
-multipoles or power spectra and introduces the corresponding bias and nonlinear
-nuisance sector.
-
-\subsection{Boltzmann solver interface}
-\label{subsec:pipeline_boltzmann}
-
-The recommended backend is CLASS \cite{Blas:2011rf}, although CAMB \cite{Lewis:1999bs} is equivalent for a baseline
-$\Lambda$CDM analysis. For each proposed parameter vector, the solver must
-return: lensed and unlensed CMB spectra for Planck; $H(z)$, $D_A(z)$,
-$D_M(z)$, $D_L(z)$, $D_V(z)$, and $r_d$ for BAO and SNe; and $D(z)$,
-$f(z)$, $\sigma_8(z)$, and $P(k,z)$ for RSD. The CLASS/Cobaya configuration
-should request CMB spectra, lensing, and the matter power spectrum, e.g.
-\texttt{output=tCl,pCl,lCl,mPk}, \texttt{lensing=yes}, a sufficiently large
-\texttt{l\_max\_scalars}, and a sufficiently large \texttt{P\_k\_max\_h/Mpc}
-for stable $\sigma_8$ and growth calculations.
-
-\subsection{Joint posterior and modular dataset combinations}
-\label{subsec:pipeline_posterior}
-
-For a complete parameter vector
-\begin{equation}
-\theta=\{\theta_{\rm cosmo},\theta_{\rm nuis}^{\rm Planck},\theta_{\rm nuis}^{\rm SNe},\theta_{\rm nuis}^{\rm RSD}\},
-\end{equation}
-the joint log-likelihood is
-\begin{equation}
-\ln {\cal L}_{\rm tot}=\ln {\cal L}_{\rm Planck}+\ln {\cal L}_{\rm BAO}
-+\ln {\cal L}_{\rm SNe}+\ln {\cal L}_{\rm RSD}.
-\end{equation}
-The posterior is
-\begin{equation}
-\ln P(\theta|d)=\ln {\cal L}_{\rm tot}(\theta)+\ln \pi(\theta),
-\end{equation}
-where $\pi(\theta)$ is the product of all priors. The code should allow the
-following run modes without changing the theory engine: Planck only;
-Planck+BAO; Planck+BAO+SNe; and Planck+BAO+SNe+RSD. This modularity is
-essential for diagnosing which dataset drives a parameter shift or an internal
-tension.
-
-\subsection{Sampler and pseudocode}
-\label{subsec:pipeline_sampler}
-
-Cobaya with CLASS is the recommended production sampler \cite{Torrado:2020dgo,Blas:2011rf}, because it provides a
-standard Planck interface, automatic nuisance handling, adaptive MCMC, and
-GetDist-compatible chains \cite{Lewis:2019xzd}. A typical production run uses four to eight chains,
-discards burn-in, and requires $\hat R-1<0.01$ for final constraints; values
-near $0.03$ should be treated as exploratory. A compact pseudocode description
-is:
-\begin{enumerate}
-    \item Draw or initialize $\theta$ from the prior or near a validated fiducial point.
-    \item Reject immediately if any sampled parameter lies outside its prior.
-    \item Call CLASS/CAMB with $\theta_{\rm cosmo}$ and compute all requested theory outputs.
-    \item Evaluate $\ln {\cal L}_{\rm Planck}$, $\ln {\cal L}_{\rm BAO}$, $\ln {\cal L}_{\rm SNe}$, and $\ln {\cal L}_{\rm RSD}$ for the active dataset combination.
-    \item Sum likelihoods and priors to obtain $\ln P(\theta|d)$.
-    \item Accept or reject the proposal according to the Metropolis--Hastings rule or the sampler's internal transition kernel.
-    \item Store accepted and repeated samples, update proposal covariances during adaptation, and extend chains until the convergence criterion is satisfied.
-\end{enumerate}
-
-\subsection{Relativistic and CMB validation gate}
-\label{subsec:pipeline_validation_gate}
-
-Before using the chains for inference, the pipeline must pass a validation gate.
-For parameters near the Planck best fit, the run must reproduce reference CMB
-spectra within the numerical tolerance of the backend, produce positive
-physical densities, and satisfy flat-Friedmann closure. The validation tests are:
-\begin{enumerate}
-    \item Compare $C_\ell^{TT}$, $C_\ell^{TE}$, $C_\ell^{EE}$, and $C_L^{\phi\phi}$ against a reference CLASS/CAMB or Planck benchmark output.
-    \item Verify that $E^2(z)$ agrees with the sum of normalized energy densities and that $|\Omega_{\rm tot}-1|$ is below numerical tolerance for a flat model.
-    \item Check $D_L(z)=(1+z)^2D_A(z)$ and $D_M(z)=(1+z)D_A(z)$ in flat geometry.
-    \item Require positive $D_A$, $D_L$, $H(z)$, $\rho_b$, $\rho_c$, $\rho_\gamma$, and non-negative neutrino densities.
-    \item Confirm that $\sigma_8(z)$ and $f\sigma_8(z)$ behave physically over the redshift range used by the RSD data.
-\end{enumerate}
-The validation archive should store plots of CMB spectra and residuals,
-$H(z)$ and distances, growth functions, a Friedmann-residual table, and a
-machine-readable pass/fail summary including software versions and numerical
-tolerances.
-
-\subsection{Post-processing and minimum outputs}
-\label{subsec:pipeline_postprocessing}
-
-The converged chains should be processed to obtain posterior means, medians,
-best-fit or maximum-posterior points, and $68\%$ and $95\%$ credible intervals.
-The minimum derived parameters are $\Omega_m$, $H_0$, $\sigma_8$,
-$S_8=\sigma_8\sqrt{\Omega_m/0.3}$, $r_d$, and the age of the Universe. The
-minimum figure set is: CMB spectra and residuals; BAO distance ratios versus
-redshift; the SNe Hubble diagram and residuals; RSD $f\sigma_8(z)$ with the
-best-fit curve and posterior band; and a triangle plot for the primary and key
-derived parameters. The minimum table set is: primary-parameter constraints,
-derived-parameter constraints for each dataset combination, and the minimum
-$\chi^2$ contribution by dataset.
-
-\subsection{Paper-level documentation}
-\label{subsec:pipeline_paper_structure}
-
-A paper or arXiv presentation should contain the following sections. The
-\emph{Data and Methods} section defines the $\Lambda$CDM model, priors, Planck
-2018 likelihood, BAO compilation, Pantheon/Pantheon+ SNe likelihood, and RSD
-measurements. The \emph{Analysis Pipeline} section describes the CLASS/CAMB
-backend, likelihood construction, posterior definition, sampler settings, and
-incremental dataset combinations. The \emph{Results} section reports constraints
-for Planck, Planck+BAO, Planck+BAO+SNe, and Planck+BAO+SNe+RSD, including
-$H_0$, $\Omega_m$, $\sigma_8$, $S_8$, $r_d$, and dataset-level goodness of fit.
-The \emph{Validation and Systematics} section documents the relativistic/CMB
-validation gate, dataset-removal tests, prior-sensitivity checks, BAO/RSD
-correlation treatment, SNe calibration choices, Planck foreground robustness,
-and optional CLASS-versus-CAMB benchmark comparisons.
-
-For $w$CDM, the pipeline is generalized by adding $w_0$ with a broad prior such
-as $w_0\sim U(-2,-0.3)$ and activating the dark-energy fluid sector in the
-Boltzmann solver. For $w_0w_a$CDM one uses $w(a)=w_0+w_a(1-a)$ and validates the
-perturbation treatment, especially near phantom crossing. For interacting-vacuum
-or DVCH-like extensions, the background and perturbation equations must be
-implemented directly in CLASS/CAMB and the full validation gate must be rerun
-before any Planck+BAO+SNe+RSD posterior is interpreted.
-
-
-\subsection{Executed status of the CMB+late-time confrontation}
+\section{Executed status of the CMB+late-time confrontation}
 \label{subsec:requested_full_pipeline_execution}
 
 The executed status of the data confrontation is as follows. The workspace
 contains the DVCH Planck YAML target, the DVCH Boltzmann source-table
 interface, the local modified matter-sector solver, and the late-time MCMC
-diagnostics. In WSL2 Ubuntu, the DVCH CAMB fork was compiled with
-\texttt{gfortran}; a smoke test produced finite scalar spectra with
-\texttt{DVCH\_flag=True} and a distinct $\Lambda$CDM comparison. The Planck
-\texttt{clik} source produced a resolved shared library. Building on that
-toolchain, the two analyses reported in
-Secs.~\ref{subsec:latetime_real}--\ref{subsec:tension} were executed to
-convergence:
+diagnostics. The DVCH CAMB build was compiled and validated for finite
+scalar spectra with \texttt{DVCH\_flag=True} and a distinct $\Lambda$CDM
+comparison, and the Planck \texttt{clik} source was built successfully.
+The analyses reported in
+Secs.~\ref{subsec:latetime_real}--\ref{subsec:uvhde_final} were executed:
 \begin{itemize}
-    \item the real-data late-time analysis (Pantheon$+$ 1701 SNe with the full
-    STAT$+$SYS covariance, DESI DR1 BAO, cosmic chronometers) with MCMC
+    \item the real-data late-time analysis (Pantheon$+$ 1580 SNe with
+    $z>0.01$ and no calibrators, DESI DR1 BAO in its published correlated
+    form, 31 cosmic chronometers, $r_d$ marginalised) with MCMC
     posteriors and nested-sampling evidence;
-    \item the Planck 2018 high-$\ell$ TTTEEE Cobaya run with the DVCH-patched
-    CAMB, converged at $R-1=0.0295$ over $1.17\times10^5$ accepted samples in
-    5 chains, giving the $\chi^2$ comparison against $\Lambda$CDM and the
-    posterior constraint $n=0.063\,[0.026,0.13]$, $\beta=1.00\,[0.35,1.65]$.
+    \item the Planck 2018 TTTEEE Cobaya runs with the DVCH-patched CAMB:
+    an exploratory MCMC stopped at $R-1=0.0294$ over $1.07\times10^5$
+    accepted samples in 5 chains (low-$\ell$ TT/EE and lensing blocks
+    summed in), and, with the CAMB \emph{background} patch integrating
+    the CDM--vacuum conservation equation and the official free nuisance
+    sector, an earlier Planck-only minimization gave $2766.81$ ($\Lambda$CDM)
+    versus $2780.85$ (DVCH, $n=0.097$, $\beta=0.101$), later found to be
+    non-global because the joint $\Lambda$CDM minimum reaches
+    $\chi^2_{\rm Planck}=2760.37$ stored, $2760.29$ rounded evaluation
+(Sec.~\ref{subsec:planck_results});
+    \item the final joint Planck$+$CC$+$DESI DR1 BAO$+$Pantheon$+$
+    analysis of UV-HDE ($n=1/3$, $\beta=1$, $Q=0$) against $\Lambda$CDM:
+    four chains per model (30\% burn-in), 141{,}286 UV-HDE and 62{,}456
+    $\Lambda$CDM accepted samples, independent Cobaya minimizations
+    ($\chi^2_{\min}=4172.4026$ versus $4180.6496$,
+    $\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-8.247000$,
+    $\Delta k=0$), global $R-1=0.045198$ and $0.094330$; sampling was
+    stopped explicitly before the strict $R-1<0.01$ gate
+    (Sec.~\ref{subsec:uvhde_final}).
 \end{itemize}
-The SimAll EE binary is present but cannot be loaded by the compiled clik
-library because its \texttt{simall} plugin symbol is absent, so the low-$\ell$
-EE block is not part of the executed CMB posterior; the low-$\ell$ TT and
-lensing likelihoods are likewise connected to the Cobaya adapter but were not
-included in the sampled posterior of Sec.~\ref{subsec:planck_results}. The
-earlier 32-sample integration chain and the short $\hat R>1.2$ chains remain in
-the archive only as integration-validation artifacts, superseded by the
-converged runs above.
+The short integration chains in the archive remain only as
+integration-validation artifacts, superseded by the runs above.
 
-The remaining open items are therefore: loading the SimAll EE plugin or using
-the official Cobaya native low-$\ell$ EE implementation, adding the lensing
-block, propagating the DVCH interaction into the photon--baryon hierarchy, and
-running the joint CMB$+$late-time posterior together with the growth (RSD)
-sector.
+The remaining open items are therefore: a strictly converged
+$R-1<0.01$ joint chain with distributed samples, a global re-minimization of
+interacting DVCH with the converged nuisance sector, a complete
+$\delta Q\neq0$ implementation in the photon--baryon hierarchy, and the
+theoretical origin of the fixed exponents $n=1/3$, $\beta=1$ and of a local
+covariant completion of the global FLRW closure.
 
 The supplied Planck likelihood code and baseline likelihood archive were
-inspected in the external workspace. The WSL2 build now provides the required
-C/Fortran, BLAS/LAPACK, CFITSIO, and MPI toolchain, and produces
-\texttt{libclik.so}. CAMB 2.0.4 and Cobaya 3.6.2 were verified locally,
-including a baseline CAMB calculation with
-$\sigma_8=0.80975$ at $H_0=67~\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and a compiled
-DVCH spectrum smoke test. The automatically generated broad nuisance ranges are deliberately not used:
-they caused a zero-acceptance chain and are not official Planck priors.
+inspected in the external workspace; the build provides the required
+C/Fortran, BLAS/LAPACK, CFITSIO and MPI toolchain and produces
+\texttt{libclik.so}. CAMB and Cobaya were checked with a baseline CAMB
+calculation ($\sigma_8=0.80975$ at $H_0=67~\mathrm{km\,s^{-1}\,Mpc^{-1}}$).
+The broad automatically generated nuisance ranges are deliberately not used;
+they are not official Planck priors.
 
-\textbf{Perspectiva futura:} Extender DVCH a escalas cuánticas para derivar
-formalmente el acoplamiento entre la modificaci\'on local de $\rho_\Lambda$
-predicha por la cerradura y la propagaci\'on de una part\'icula de laboratorio
-(el par\'ametro $\zeta$ de la Sec.~\ref{subsec:double_slit_test}), de modo que la
-cota $|\zeta|<2.3\times10^{-7}$ pueda convertirse en una restricci\'on directa
-sobre la teor\'ia en lugar de sobre un acoplamiento a\'un no derivado.
+\textbf{Future perspective:} Extending DVCH to quantum scales to derive
+formally the coupling between the local modification of $\rho_\Lambda$
+predicted by the closure and the propagation of a laboratory particle
+(the parameter $\zeta$ of Sec.~\ref{subsec:double_slit_test}), so that the
+bound $|\zeta|<2.3\times10^{-7}$ can become a direct constraint on the
+theory rather than on an underived coupling.
 
 \ifsnclass
 \bibliographystyle{sn-mathphys-num}
