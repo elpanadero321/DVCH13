@@ -147,7 +147,7 @@ def main():
     z_scan = np.linspace(0, 5, 200)
 
     n_values = np.linspace(0.05, 0.45, 16)
-    beta_values = np.logspace(-6, -1, 17)
+    beta_values = np.concatenate(([0.0], np.logspace(-6, np.log10(2.0), 18)))
 
     results = []
     viable_count = 0
@@ -186,7 +186,7 @@ def main():
         "metric": ["grid_size", "viable_points", "viable_fraction",
                     "n_range", "beta_range", "median_zt", "largest_Qtilde"],
         "value": [total, viable_count, f"{viable_count/total:.3f}",
-                  f"0.05-0.45", f"1e-6 to 1e-1",
+                  f"0.05-0.45", f"0 to 2",
                   f"{viable_df['z_t'].median():.3f}" if len(viable_df) > 0 else "N/A",
                   f"{viable_df['Qtilde_max'].max():.2e}" if len(viable_df) > 0 else "N/A"],
     })
@@ -212,12 +212,13 @@ def make_figure(df, n_values, beta_values, viable_count, total):
             if len(row) > 0:
                 grid[i, j] = 1 if row["viable"].values[0] else 0
 
+    log_beta = np.log10(np.where(beta_values > 0.0, beta_values, 1.0e-7))
     cmap = ListedColormap(['#FF6B6B', '#4ECDC4'])
     im = ax.imshow(grid, aspect='auto', cmap=cmap, vmin=0, vmax=1,
-                   extent=[n_values[0], n_values[-1], np.log10(beta_values[0]),
-                           np.log10(beta_values[-1])], origin='lower')
+                   extent=[n_values[0], n_values[-1], log_beta[0],
+                           log_beta[-1]], origin='lower')
     ax.set_xlabel('n')
-    ax.set_ylabel(r'$\log_{10}\beta$')
+    ax.set_ylabel(r'$\log_{10}\beta$ ($\beta=0$ at floor)')
     ax.set_title(f'Viability Map ({viable_count}/{total} viable)')
     # Add colorbar legend
     from matplotlib.patches import Patch
@@ -229,8 +230,10 @@ def make_figure(df, n_values, beta_values, viable_count, total):
     ax2 = axes[1]
     viable_df = df[df["viable"]]
     if len(viable_df) > 0:
-        sc = ax2.scatter(viable_df["n"], np.log10(viable_df["beta"]),
-                        c=viable_df["z_t"], cmap='viridis', s=30, edgecolors='black', lw=0.3)
+        pos_beta = viable_df["beta"] > 0.0
+        sc = ax2.scatter(viable_df["n"][pos_beta],
+                         np.log10(viable_df["beta"][pos_beta]),
+                        c=viable_df["z_t"][pos_beta], cmap='viridis', s=30, edgecolors='black', lw=0.3)
         plt.colorbar(sc, ax=ax2, label=r'$z_t$')
     ax2.set_xlabel('n')
     ax2.set_ylabel(r'$\log_{10}\beta$')

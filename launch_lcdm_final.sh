@@ -3,6 +3,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source ./env.sh >/dev/null
 
+echo "This launcher targets archived DESI DR1 chains and cannot be used with the active DESI DR2 likelihood." >&2
+echo "Use launch_uvhde_joint_mcmc.sh to start both models in a fresh DR2 output directory." >&2
+exit 2
+
 export OMP_NUM_THREADS="${UVHDE_OMP_THREADS:-2}"
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1

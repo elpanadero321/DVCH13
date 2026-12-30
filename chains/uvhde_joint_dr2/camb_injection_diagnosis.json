@@ -1,0 +1,135 @@
+{
+  "D1_effective_parameters": {
+    "H0": 67.874716,
+    "h": 0.67874716,
+    "omega_b": 0.022346496,
+    "Omega_b": 0.04850576777432847,
+    "omega_c": 0.11973645,
+    "Omega_c": 0.2599024221883597,
+    "omega_nu": 0.0006448993754203254,
+    "Omega_nu": 0.0013998319621093065,
+    "Omega_m": 0.30980802192479745,
+    "Omega_r": 7.844264520652944e-05,
+    "Omega_de": 0.6901135354299961,
+    "T_CMB_K": 2.7255,
+    "N_eff": 3.046,
+    "sum_mnu_eV": 0.06
+  },
+  "D2_profile": {
+    "max_abs_CAMB_minus_model": 7.199715585826105e-06,
+    "z_at_max": 7493.534597735741,
+    "sign_at_max": -1,
+    "ratios_selected": {
+      "0.0": 0.0,
+      "0.4": -2.0859690430530264e-06,
+      "0.5": -2.0391069484038127e-06,
+      "1.0": -4.2211675704839635e-06,
+      "10.0": -1.3972960871688755e-06,
+      "100.0": -8.418396942877493e-07,
+      "1000.0": -3.393189881961689e-06,
+      "1089.921463429195": -4.410961662482116e-06,
+      "10000.0": -8.606460099036539e-07
+    }
+  },
+  "D3_three_bands": {
+    "CAMB_vs_model_selected": {
+      "0.0": 0.0,
+      "0.4": -2.0859690430530264e-06,
+      "1.0": -4.2211675704839635e-06,
+      "10.0": -1.3972960871688755e-06,
+      "100.0": -8.418396942877493e-07,
+      "1000.0": -3.393189881961689e-06
+    },
+    "CAMB_vs_LCDM_selected": {
+      "0.0": 0.0,
+      "0.4": 0.01753670279626185,
+      "1.0": -0.0038312468096857177,
+      "10.0": -0.0008126010338953549,
+      "100.0": 0.0008447863726774862,
+      "1000.0": 0.014182001518211251
+    }
+  },
+  "D4_component_densities": {
+    "z_selected": [
+      0.0,
+      0.4,
+      1.0,
+      100.0,
+      1000.0
+    ],
+    "rows": [
+      {
+        "z": 0.0,
+        "rho_m_camb_relative": 0.0,
+        "rho_m_model_relative": 0.30980802192479745,
+        "rho_m_relative_difference": -1.0,
+        "rho_r_camb_relative": 1.0,
+        "rho_r_model_relative": 7.844264520652944e-05,
+        "rho_r_relative_difference": 12747.167751955942,
+        "rho_de_camb_relative": 0.0,
+        "rho_de_model_relative": 0.6901135354299961,
+        "rho_de_relative_difference": -1.0
+      },
+      {
+        "z": 0.4,
+        "rho_m_camb_relative": 0.8949888140796595,
+        "rho_m_model_relative": 0.532972946537271,
+        "rho_m_relative_difference": 0.6792387303978713,
+        "rho_r_camb_relative": 0.004632437373220961,
+        "rho_r_model_relative": 0.00018892645350568162,
+        "rho_r_relative_difference": 23.519792158601277,
+        "rho_de_camb_relative": 0.10037874854711942,
+        "rho_de_model_relative": 0.7446196738417749,
+        "rho_de_relative_difference": -0.8651946059533622
+      },
+      {
+        "z": 1.0,
+        "rho_m_camb_relative": 0.3084081899626881,
+        "rho_m_model_relative": 0.7879103313417191,
+        "rho_m_relative_difference": -0.6085745069016864,
+        "rho_r_camb_relative": 0.001478274607315836,
+        "rho_r_model_relative": 0.000398993997586029,
+        "rho_r_relative_difference": 2.70500462728665,
+        "rho_de_camb_relative": 0.6901135354299961,
+        "rho_de_model_relative": 0.6658729220939498,
+        "rho_de_relative_difference": 0.03640426353397519
+      },
+      {
+        "z": 100.0,
+        "rho_m_camb_relative": 0.9737877429271382,
+        "rho_m_model_relative": 0.9734156637045761,
+        "rho_m_relative_difference": 0.0003822408416420675,
+        "rho_r_camb_relative": 0.004422170949949581,
+        "rho_r_model_relative": 0.024893116731703375,
+        "rho_r_relative_difference": -0.8223536651673033,
+        "rho_de_camb_relative": 0.02179008612291218,
+        "rho_de_model_relative": 0.00042512059087629084,
+        "rho_de_relative_difference": 50.25624726385706
+      },
+      {
+        "z": 1000.0,
+        "rho_m_camb_relative": 0.9932690330597829,
+        "rho_m_model_relative": 0.7756360137596437,
+        "rho_m_relative_difference": 0.280586532135394,
+        "rho_r_camb_relative": 0.004508365769602987,
+        "rho_r_model_relative": 0.19658556030603694,
+        "rho_r_relative_difference": -0.9770666484222721,
+        "rho_de_camb_relative": 0.002222601170614016,
+        "rho_de_model_relative": 3.448638656152717e-06,
+        "rho_de_relative_difference": 643.486532866722
+      }
+    ]
+  },
+  "D5_table_regeneration": {
+    "table_recomputed_from_bestfit": true,
+    "max_w_difference_from_stored_table": 0.0,
+    "stored_table_is_static": false
+  },
+  "D6_internal_distances": {
+    "CC_source": "results.h_of_z(cc_z)",
+    "BAO_source": "results.h_of_z and comoving_radial_distance",
+    "SNe_source": "results.comoving_radial_distance",
+    "Planck_source": "CAMB spectra from set_dark_energy_w_a",
+    "all_use_CAMB_results": true
+  }
+}

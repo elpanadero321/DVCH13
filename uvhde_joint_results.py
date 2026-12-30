@@ -17,19 +17,30 @@ from emcee.autocorr import AutocorrError, integrated_time
 from getdist import loadMCSamples, plots
 import numpy as np
 import pandas as pd
-from scipy.integrate import quad
 from scipy.optimize import brentq
 import yaml
 
 import dvch_vs_lcdm_real as late_data
-from uvhde_cosmology import UVHDEPlanckCosmology
+from realdata import desi_dr2
 from uvhde_joint_likelihood import (
     H0_FIDUCIAL,
     OMEGA_R0_FIDUCIAL,
-    C_KMS,
+    UVHDEJointLikelihood,
 )
 
-SUMMARY_PARAMS = ("H0", "Om", "sigma8", "S8", "rd", "Msn")
+SUMMARY_PARAMS = (
+    "H0",
+    "Om",
+    "sigma8",
+    "S8",
+    "rd",
+    "Msn",
+    "ombh2",
+    "omch2",
+    "tau",
+    "ln10As",
+    "ns",
+)
 NON_PARAM = {"weight", "minuslogpost", "minuslogprior", "chi2"}
 IGNORE_FRACTION = 0.30
 MIN_ESS = 100.0
@@ -192,26 +203,15 @@ def bestfit_row(run_dir: Path, model: str) -> pd.Series:
 
 
 def radiation_at(H0: float) -> float:
+    """Legacy radiation approximation retained for historical diagnostics."""
     return OMEGA_R0_FIDUCIAL * (H0_FIDUCIAL / H0) ** 2
 
 
 def lcdm_e2(z, omega_m: float, H0: float) -> np.ndarray:
+    """Legacy LCDM expansion helper; the joint likelihood uses full CAMB densities."""
     omega_r = radiation_at(H0)
     x = 1.0 + np.asarray(z, dtype=float)
     return omega_r * x**4 + omega_m * x**3 + 1.0 - omega_m - omega_r
-
-
-def distance_grid(model: str, H0: float, omega_m: float, z_grid: np.ndarray) -> np.ndarray:
-    if model == "uvhde":
-        cosmo = UVHDEPlanckCosmology(H0, omega_m, radiation_at(H0))
-        e2 = cosmo.E2_classical(z_grid)
-    else:
-        e2 = lcdm_e2(z_grid, omega_m, H0)
-    inverse_e = 1.0 / np.sqrt(e2)
-    integral = np.concatenate(
-        [[0.0], np.cumsum(0.5 * (inverse_e[1:] + inverse_e[:-1]) * np.diff(z_grid))]
-    )
-    return C_KMS / H0 * integral
 
 
 def make_theory_figure(run_dir: Path, summaries: pd.DataFrame) -> None:
@@ -219,110 +219,110 @@ def make_theory_figure(run_dir: Path, summaries: pd.DataFrame) -> None:
         model: summaries[summaries.model == model].set_index("parameter")["median"]
         for model in ("uvhde", "lcdm")
     }
-    cosmologies = {}
+    likelihoods = {}
+    camb_results = {}
+    sound_horizons = {}
     for model in ("uvhde", "lcdm"):
         values = medians[model]
-        if model == "uvhde":
-            cosmologies[model] = UVHDEPlanckCosmology(
-                float(values.H0),
-                float(values.Om),
-                radiation_at(float(values.H0)),
-                rd=float(values.rd),
-            )
+        likelihood = UVHDEJointLikelihood(model)
+        likelihood.initialize()
+        params = likelihood.params_for(
+            float(values.H0),
+            float(values.ombh2),
+            float(values.omch2),
+            float(values.tau),
+            float(values.ln10As),
+            float(values.ns),
+        )
+        likelihoods[model] = likelihood
+        camb_results[model] = likelihood._camb.get_results(params)
+        sound_horizons[model] = float(
+            camb_results[model].get_derived_params()["rdrag"]
+        )
 
     z = np.linspace(0.0, 2.5, 600)
     fig, axes = plt.subplots(2, 2, figsize=(13, 9))
-    uv = cosmologies["uvhde"]
-    axes[0, 0].plot(z, uv.w_eff(z), color="C3", lw=2, label="UV-HDE (mediana posterior)")
+    uv_background = likelihoods["uvhde"]._reference_background
+    if uv_background is None:
+        raise RuntimeError("UV-HDE posterior-median background was not retained")
+    z_table = 1.0 / np.asarray(uv_background["a"]) - 1.0
+    w_table = np.asarray(uv_background["w"])
+    w = np.interp(z, z_table[::-1], w_table[::-1])
+    axes[0, 0].plot(z, w, color="C3", lw=2, label="UV-HDE (mediana posterior)")
     axes[0, 0].axhline(-1.0, color="C0", ls="--", label=r"$\Lambda$CDM / $w=-1$")
-    axes[0, 0].axvline(0.4014, color="k", ls=":", label=r"cruce fiducial $z=0.4014$")
-    try:
-        cross = brentq(lambda value: float(uv.w_eff(value)) + 1.0, 0.0, 2.0)
+    crossing_indices = np.flatnonzero((w[:-1] + 1.0) * (w[1:] + 1.0) < 0.0)
+    if crossing_indices.size:
+        index = int(crossing_indices[0])
+        cross = brentq(
+            lambda value: float(np.interp(value, z, w)) + 1.0,
+            float(z[index]),
+            float(z[index + 1]),
+        )
         axes[0, 0].plot([cross], [-1.0], "o", color="C3")
-    except ValueError:
-        pass
     axes[0, 0].set(xlabel="z", ylabel=r"$w_{\rm eff}(z)$", title="Ecuación de estado")
     axes[0, 0].legend(fontsize=8)
     axes[0, 0].grid(alpha=0.25)
 
     for model, color, label in (("uvhde", "C3", "UV-HDE"), ("lcdm", "C0", r"$\Lambda$CDM")):
-        values = medians[model]
-        if model == "uvhde":
-            om = uv.Om_diagnostic(z)
-        else:
-            om = np.array(
-                [
-                    float(values.Om)
-                    if zi == 0.0
-                    else (lcdm_e2(zi, float(values.Om), float(values.H0)) - 1.0)
-                    / ((1.0 + zi) ** 3 - 1.0)
-                    for zi in z
-                ]
-            )
-        axes[0, 1].plot(z, om, color=color, lw=2, label=label)
-    axes[0, 1].set(xlabel="z", ylabel=r"$Om(z)$", title="Diagnóstico Sahni–Shafieloo–Starobinsky")
+        h_z = np.asarray(camb_results[model].h_of_z(z), dtype=float) * 299792.458
+        axes[0, 1].plot(z, h_z, color=color, lw=2, label=label)
+    axes[0, 1].set(xlabel="z", ylabel=r"$H(z)$ [km/s/Mpc]", title="Expansión cósmica")
     axes[0, 1].legend()
     axes[0, 1].grid(alpha=0.25)
 
-    residual_rows = []
-    for tracer, zi, obs_list, _corr in late_data.desi_data:
-        if len(obs_list) != 1 or obs_list[0][0] != "DV_rd":
-            continue
-        _, observed, sigma = obs_list[0]
-        row = {"tracer": tracer, "z": zi, "observed": observed, "sigma": sigma}
-        for model, color, offset in (("uvhde", "C3", -0.012), ("lcdm", "C0", 0.012)):
-            values = medians[model]
-            h0, om0, rd = float(values.H0), float(values.Om), float(values.rd)
-            if model == "uvhde":
-                prediction = uv.D_V(zi) / rd
-            else:
-                dm = C_KMS / h0 * quad(
-                    lambda zp: 1.0 / np.sqrt(lcdm_e2(zp, om0, h0)), 0.0, zi
-                )[0]
-                dh = C_KMS / (h0 * np.sqrt(lcdm_e2(zi, om0, h0)))
-                prediction = (zi * dm**2 * dh) ** (1.0 / 3.0) / rd
-            residual = (observed - prediction) / sigma
-            row[f"{model}_prediction"] = prediction
-            row[f"{model}_residual_sigma"] = residual
-            label = "UV-HDE" if model == "uvhde" else "ΛCDM"
-            axes[1, 0].plot(zi + offset, residual, "o", color=color, label=f"{label} {tracer}")
-        residual_rows.append(row)
+    bao_data = desi_dr2.load_desi_dr2()
+    residual_frames = []
+    mode = np.arange(1, len(bao_data.values) + 1)
+    for model, color, label in (("uvhde", "C3", "UV-HDE"), ("lcdm", "C0", r"$\Lambda$CDM")):
+        theory = desi_dr2.predict_desi_dr2(
+            bao_data, camb_results[model], sound_horizons[model]
+        )
+        whitened_residual = np.linalg.solve(
+            bao_data.covariance_cholesky, bao_data.values - theory
+        )
+        axes[1, 0].plot(mode, whitened_residual, "o-", color=color, label=label)
+        residual_frames.append(
+            pd.DataFrame(
+                {
+                    "model": model,
+                    "whitened_mode": mode,
+                    "observed_minus_theory": whitened_residual,
+                }
+            )
+        )
     axes[1, 0].axhline(0.0, color="k", lw=1)
     axes[1, 0].axhspan(-1.0, 1.0, color="grey", alpha=0.12, label=r"$\pm1\sigma$")
     axes[1, 0].set(
-        xlabel="z",
-        ylabel=r"$(D_V/r_d\vert_{\rm obs}-D_V/r_d\vert_{\rm modelo})/\sigma$",
-        title="Residuos BAO isotrópicos (BGS y QSO)",
+        xlabel="Modo blanqueado (covarianza completa)",
+        ylabel="Residual observado − modelo",
+        title="Residuos correlacionados DESI DR2",
     )
-    handles, labels = axes[1, 0].get_legend_handles_labels()
-    unique = dict(zip(labels, handles))
-    axes[1, 0].legend(unique.values(), unique.keys(), fontsize=7)
+    axes[1, 0].legend(fontsize=8)
     axes[1, 0].grid(alpha=0.25)
-    pd.DataFrame(residual_rows).to_csv(run_dir / "bao_dv_residuals.csv", index=False)
+    pd.concat(residual_frames, ignore_index=True).to_csv(
+        run_dir / "bao_dr2_whitened_residuals.csv", index=False
+    )
 
     z_hd, z_hel, mb, _dmb, cov, _cinv = late_data.load_pantheon()
-    grid = np.arange(0.0, 2.61, 0.005)
-    residuals = {}
+    bins = pd.qcut(z_hd, 30, labels=False, duplicates="drop")
+    variance = np.diag(cov)
     for model in ("uvhde", "lcdm"):
         values = medians[model]
-        h0 = float(values.H0)
-        dm_grid = distance_grid(model, h0, float(values.Om), grid)
-        dm = np.interp(z_hd, grid, dm_grid)
+        dm = np.asarray(
+            camb_results[model].comoving_radial_distance(z_hd), dtype=float
+        )
         dl = (1.0 + z_hel) * dm
         m_sn = float(medians[model].Msn)
         mu = 5.0 * np.log10(dl) + 25.0 + m_sn
-        residuals[model] = mb - mu
-
-    bins = pd.qcut(z_hd, 30, labels=False, duplicates="drop")
-    variance = np.diag(cov)
-    for model, color, offset in (("uvhde", "C3", -0.006), ("lcdm", "C0", 0.006)):
+        residual = mb - mu
         centers, means, errors = [], [], []
         for bin_index in np.unique(bins):
             mask = bins == bin_index
             weights = 1.0 / variance[mask]
             centers.append(float(np.mean(z_hd[mask])))
-            means.append(float(np.sum(weights * residuals[model][mask]) / np.sum(weights)))
+            means.append(float(np.sum(weights * residual[mask]) / np.sum(weights)))
             errors.append(float(np.sqrt(1.0 / np.sum(weights))))
+        offset = -0.006 if model == "uvhde" else 0.006
         axes[1, 1].errorbar(
             np.asarray(centers) + offset,
             means,
@@ -330,7 +330,7 @@ def make_theory_figure(run_dir: Path, summaries: pd.DataFrame) -> None:
             fmt="o",
             ms=3,
             lw=0.8,
-            color=color,
+            color="C3" if model == "uvhde" else "C0",
             label="UV-HDE" if model == "uvhde" else "ΛCDM",
         )
     axes[1, 1].axhline(0.0, color="k", lw=1)
@@ -353,25 +353,18 @@ def make_theory_figure(run_dir: Path, summaries: pd.DataFrame) -> None:
 def write_report(run_dir: Path, summary: pd.DataFrame, criteria: pd.DataFrame, convergence: dict) -> None:
     delta = criteria.iloc[0]
     direction = "UV-HDE" if delta.delta_chi2 < 0.0 else "ΛCDM"
-    strength = (
-        "débil/indicativa"
-        if abs(delta.delta_BIC) < 2.0
-        else "positiva"
-        if abs(delta.delta_BIC) < 6.0
-        else "fuerte"
-        if abs(delta.delta_BIC) < 10.0
-        else "muy fuerte"
-    )
     lines = [
-        "# Informe científico final: UV-HDE vs ΛCDM",
+        "# Comparación UV-HDE vs ΛCDM: DESI DR2",
         "",
         "## Datos y método",
         "",
         "- Planck 2018 TT/TE/EE, low-l, lowE y lensing mediante clik.",
-        "- DESI DR1: 12 observables BAO con correlaciones DM–DH.",
+        "- DESI DR2 ALL_GCcomb: 13 observables BAO con la covarianza oficial completa.",
         "- Pantheon+: 1580 SNe con covarianza STAT+SYS completa.",
         "- 31 cronómetros cósmicos.",
-        "- Una sola evaluación CAMB por punto; PPF para el cruce w=-1.",
+        "- Neutrinos fijos en ambos modelos: mnu=0.06 eV, N_eff=3.046 y una especie masiva.",
+        "- El fondo UV-HDE resuelve por separado bariones/CDM, fotones y densidades neutrínicas de CAMB.",
+        "- Una evaluación CAMB por punto; PPF para el cruce w=-1.",
         "- UV-HDE no tiene parámetros cosmológicos adicionales frente a ΛCDM.",
         "- Burn-in independiente del 30%; cuatro cadenas por modelo.",
         "",
@@ -410,20 +403,22 @@ def write_report(run_dir: Path, summary: pd.DataFrame, criteria: pd.DataFrame, c
         f"- ΔBIC = {delta.delta_BIC:+.6f}",
         "- Δk = 0; por eso las penalizaciones AIC y BIC se cancelan en la diferencia.",
         "",
-        f"Con este conjunto de datos y estos priors, el mínimo favorece a **{direction}** "
-        f"con evidencia **{strength}** según |ΔBIC|. Este resultado no se extrapola a otros "
-        "datasets ni sustituye las comprobaciones de robustez de la likelihood.",
+        f"El mínimo nominal favorece a **{direction}** en este conjunto de datos. "
+        "La igualdad ΔAIC=ΔBIC=Δχ² se debe a Δk=0 y no equivale a una razón de evidencia "
+        "bayesiana. Como n=1/3 y β=1 se eligieron tras explorar esos parámetros, "
+        "la selección a posteriori tampoco queda penalizada aquí; no se debe interpretar "
+        "este resultado como evidencia definitiva del modelo.",
         "",
         "## Figuras",
         "",
         "- `figures/uvhde_vs_lcdm_corner.png`: H0, Ωm y S8 con GetDist.",
-        "- `figures/uvhde_theory_vs_data.png`: w_eff, Om(z), residuos BAO y Pantheon+.",
+        "- `figures/uvhde_theory_vs_data.png`: w_eff, H(z), residuos blanqueados BAO y Pantheon+.",
         "",
         "## Archivos numéricos",
         "",
         "- `posterior_summary.csv`, `convergence_uvhde.csv`, `convergence_lcdm.csv`.",
         "- `global_model_comparison.csv`, `bestfit_key_parameters.csv`.",
-        "- `bao_dv_residuals.csv`.",
+        "- `bao_dr2_whitened_residuals.csv`.",
     ]
     (run_dir / "SCIENTIFIC_REPORT.md").write_text("\n".join(lines) + "\n")
 
@@ -433,6 +428,12 @@ def main() -> None:
     parser.add_argument("--run-dir", type=Path, required=True)
     args = parser.parse_args()
     run_dir = args.run_dir.resolve()
+    archived_dr1_run = (Path(__file__).resolve().parent / "chains" / "uvhde_joint_full").resolve()
+    if run_dir == archived_dr1_run:
+        raise RuntimeError(
+            "This report generator uses DESI DR2; the requested directory contains "
+            "archived DESI DR1 results."
+        )
 
     convergence = {}
     summaries = []

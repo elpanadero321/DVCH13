@@ -62,4 +62,4 @@ sampler:
     Rminus1_cl_stop: 0.1
     output_every: 60s
     measure_speeds: false
-output: chains/uvhde_joint_full/uvhde
+output: chains/uvhde_joint_dr2/uvhde

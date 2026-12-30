@@ -24,8 +24,12 @@
     "delta_BIC": -8.246999999999389
   },
   "convergence": {
-    "uvhde_Rminus1": 0.045197589730795316,
-    "lcdm_Rminus1": 0.09432990225301105,
+    "uvhde_converged": false,
+    "uvhde_Rminus1_last": 0.041948799227446786,
+    "lcdm_converged": true,
+    "lcdm_Rminus1_last": 0.047580337493058886,
+    "lcdm_Rminus1_means": 0.04758,
+    "lcdm_Rminus1_bounds": 0.090425,
     "burn_in_fraction": 0.3
   }
 }

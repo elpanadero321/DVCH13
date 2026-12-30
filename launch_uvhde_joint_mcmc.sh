@@ -13,7 +13,7 @@ export UVHDE_MAX_SAMPLES="${UVHDE_MAX_SAMPLES:-1000000}"
 export UVHDE_RESUME="${UVHDE_RESUME:-true}"
 export UVHDE_COVMAT="${UVHDE_COVMAT:-$PWD/dvch_prod_wide.covmat}"
 
-RUN_DIR="$PWD/chains/uvhde_joint_full"
+RUN_DIR="$PWD/chains/uvhde_joint_dr2"
 mkdir -p "$RUN_DIR"
 
 python3 uvhde_joint_preflight.py --model both

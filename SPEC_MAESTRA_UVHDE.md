@@ -1,18 +1,18 @@
-# Especificación Maestra Definitiva: UV-HDE + Límite de Planck
+# Especificación técnica UV-HDE + límite de Planck
 
 Esta es la referencia reproducible del modelo cosmológico UV-HDE con saturación de Planck. Reúne las reglas de implementación, las ecuaciones cerradas, el código fuente, los criterios de validación y los resultados locales obtenidos al ejecutar el repositorio.
 
-> **Alcance de los resultados:** las pruebas numéricas locales verifican la implementación y sus predicciones fiduciales. El ajuste tardío guardado ofrece evidencia estadística positiva pero modesta. Las cadenas conjuntas Planck + CC + BAO + Pantheon+ y las minimizaciones de UV-HDE y ΛCDM están terminadas y analizadas; el muestreo se detuvo explícitamente antes del umbral estricto `R-1 < 0.01`. El informe definitivo y los diagnósticos de convergencia están en `chains/uvhde_joint_full/FINAL_COMPARISON.md`.
+> **Estado actual:** la likelihood conjunta ahora usa DESI DR2 (13 observables y su covarianza oficial) y el fondo neutrínico de CAMB, validado hasta `z=10^4`. Solo se han ejecutado pruebas y evaluaciones fiduciales; todavía no hay nuevas minimizaciones, cadenas ni evidencias. Los resultados de `chains/uvhde_joint_full/FINAL_COMPARISON.md` son históricos (DESI DR1 y fondo anterior), no resultados del código corregido.
 
 ---
 
 ## 1. Arquitectura y reglas estrictas
 
-1. **Cero parámetros cosmológicos libres adicionales (`Delta k = 0`).** Las entradas cosmológicas son `(H0, Omega_m0, Omega_r0)` y
+1. **Especialización fija para la comparación (`Delta k = 0`).** Las entradas cosmológicas son `(H0, Omega_m0, Omega_r0)` y
    \[
    \Omega_{\mathrm{DE},0}=1-\Omega_{m0}-\Omega_{r0}.
    \]
-   Los exponentes `n = 1/3` y `beta = 1` están fijados analíticamente; no se muestrean.
+   En la comparación conjunta se fijan `n = 1/3`, `beta = 1` y `Q = 0`; no se muestrean. Estos valores se eligieron después de explorar el espacio de parámetros y no tienen una derivación microfísica en este trabajo. La penalización `Delta k = 0` no corrige esa selección posterior.
 2. **Conservación independiente (`Q = 0`).**
    \[
    \rho_m(z)=\rho_{m0}(1+z)^3,\qquad \rho_r(z)=\rho_{r0}(1+z)^4.
@@ -670,7 +670,7 @@ Delta BIC  = 1442.94 - 1446.08 = -3.14
 Delta k    = 0
 ```
 
-**Interpretación:** los datos tardíos guardados favorecen a UV-HDE de manera positiva pero modesta. El ajuste conjunto completo CMB + CC + BAO + Pantheon+ ya fue ejecutado y minimizado para ambos modelos; el resultado definitivo (`Delta chi2 = -8.247000`, `Delta AIC = Delta BIC = -8.247000` con `Delta k = 0`) y el estado de convergencia se documentan en `chains/uvhde_joint_full/FINAL_COMPARISON.md`.
+**Interpretación:** este ajuste tardío es un resultado histórico. La comparación conjunta archivada en `chains/uvhde_joint_full/FINAL_COMPARISON.md` también usa DESI DR1 y el fondo anterior; su `Delta chi2 = -8.247000` no es un resultado del pipeline corregido ni una evidencia definitiva a favor de UV-HDE. La nueva likelihood DR2 todavía no se ha minimizado.
 
 ---
 
@@ -701,26 +701,17 @@ Delta k    = 0
    - posteriores reproducidos desde las cadenas finales;
    - checkpoints originales preservados.
 
-## 7. Estado final de esta integración
-
-- `uvhde_cosmology.py` ya coincidía con el motor suministrado y se mantuvo intacto.
-- `run_verification.py` ya contenía los cuatro cálculos principales y se ejecutó correctamente.
-- Las pruebas automatizadas existentes validaron los valores fiduciales, distancias, crecimiento y cierre de perturbaciones.
-- No se modificaron checkpoints, el ajuste tardío ni su CSV de resultados.
-- El MCMC completo y sus criterios de convergencia quedan explícitamente separados de las verificaciones locales ya superadas.
-- Cierre conjunto del 16-12-2026: 4 cadenas por modelo, minimizaciones terminadas de UV-HDE y ΛCDM, comparación final e imágenes en `chains/uvhde_joint_full/`; ver `FINAL_COMPARISON.md`.
-
 ---
 
-## 8. Pipeline conjunto CMB + DESI + Pantheon+ + CC
+## 7. Pipeline conjunto CMB + DESI + Pantheon+ + CC
 
-### 8.1 Por qué se creó una corrida nueva
+### 7.1 Alcance de la comparación conjunta
 
 El archivo histórico `uvhde_mcmc_checkpoint.h5` contiene una cadena `emcee` tardía de dos parámetros `(H0, Om)`, detenida en la iteración 900 de un backend preparado para 6000. No contiene likelihood de Planck ni Pantheon+. Por tanto, no se usa como evidencia de un ajuste CMB completo ni se sobrescribe.
 
 El script histórico `dvch_full_mcmc_pipeline.py` tampoco es la solución global: contiene solamente CC y un subconjunto BAO, no incluye Pantheon+ y tiene referencias LCDM indefinidas. La nueva implementación evita esas deficiencias.
 
-### 8.2 Implementación reproducible
+### 7.2 Implementación reproducible
 
 - `uvhde_joint_likelihood.py`: una sola evaluación CAMB por punto devuelve espectros CMB, distancias tardías, `r_d=rdrag`, `sigma8`, `S8` y los `chi2` separados.
 - `run_uvhde_joint_mcmc.py` + `uvhde_joint.yaml`: configuración Cobaya, priors oficiales de foregrounds, parámetros derivados y reanudación.
@@ -728,26 +719,25 @@ El script histórico `dvch_full_mcmc_pipeline.py` tampoco es la solución global
 - `uvhde_joint_monitor.py`: estado minuto a minuto y bloqueo de publicación si faltan criterios.
 - `uvhde_joint_results.py`: tabla `mean +/- 1sigma`, diagnósticos independientes, corner GetDist y curvas frente a datos.
 
-Datos usados simultáneamente: Planck 2018 TT/TE/EE + low-l + lowE + lensing, 12 observables DESI DR1 con correlaciones, 1580 Pantheon+ con covarianza STAT+SYS completa y 31 cronómetros cósmicos.
+Datos configurados para el nuevo análisis: Planck 2018 TT/TE/EE + low-l + lowE + lensing, 13 observables DESI DR2 ALL_GCcomb con la covarianza oficial, 1580 Pantheon+ con covarianza STAT+SYS completa y 31 cronómetros cósmicos.
 
-CAMB utiliza PPF para las perturbaciones del fluido oscuro y permite el cruce `w=-1`. La reproducción del fondo UV-HDE se valida contra la fórmula algebraica. Esta implementación Boltzmann no debe confundirse con una derivación independiente de las perturbaciones del Cuscuton: esa aproximación PPF se documenta como parte de la likelihood evaluada.
+CAMB usa `mnu=0.06 eV`, `N_eff=3.046` y una especie masiva en ambos modelos. El fondo UV-HDE separa bariones/CDM, fotones y densidades neutrínicas de CAMB; su diferencia máxima frente al fondo implementado es `1.47e-5` hasta `z=10^4`. PPF permite el cruce `w=-1`; esta aproximación no es una derivación independiente de las perturbaciones del Cuscuton.
 
-### 8.3 Validaciones superadas antes del muestreo largo
+### 7.3 Validaciones numéricas
 
 - Las cuatro likelihoods Planck pasaron sus autocomprobaciones `clik`.
 - Evaluación fiducial UV-HDE: `sigma8=0.81917832`, `S8=0.83966565`, `r_d=147.10279229 Mpc`.
 - Evaluación fiducial LCDM: `sigma8=0.81122936`, `S8=0.83151789`, `r_d=147.10271687 Mpc`.
-- Diferencia CAMB frente al `E²` exacto: menor que `4.0e-4` hasta `z=10` y `0.22%` hasta `z=1089.92`.
-- Smoke MPI de Cobaya completado; las columnas derivadas están presentes. Sus dos muestras no son posteriores ni se usan científicamente.
-- Tres pruebas unitarias nuevas pasaron, incluida una prueba sintética de `R-hat` y ESS.
+- Preflight UV-HDE: diferencia relativa máxima CAMB/fondo `1.47e-5` hasta `z=10^4`; UV-HDE y ΛCDM evaluaron los 13 observables DESI DR2.
+- Suite de pruebas: `37 passed, 1 skipped`. Las evaluaciones de un punto son smoke tests, no mínimos ni resultados de selección de modelos.
 
 El `chi2` de un único punto fiducial no se interpreta como selección de modelos. La comparación final usa mínimos obtenidos separadamente y posteriores finales con 30% de burn-in, tras detener el muestreo explícitamente antes del umbral estricto 0.01.
 
-### 8.4 Checkpoints y convergencia
+### 7.4 Checkpoints y convergencia
 
 La configuración fija `output_every: 60s`, cuatro cadenas MPI, aprendizaje de propuesta y `Rminus1_stop: 0.01`. El análisis descarta de forma independiente el 30% inicial, exige Cobaya convergido, `R-hat - 1 < 0.02` en la comprobación adicional y `ESS > 100` para cada parámetro variable.
 
-En el cierre del 16-12-2026 el muestreo se detuvo explícitamente antes del umbral estricto 0.01. Las cadenas finales y los diagnósticos R-1 se reportan sin ocultarlos en `FINAL_COMPARISON.md` (R-1 global UV-HDE = 0.045198, ΛCDM = 0.094330; R-1 individuales < 0.005 en ambos modelos).
+Los diagnósticos de `chains/uvhde_joint_full/FINAL_COMPARISON.md` pertenecen al análisis histórico DR1. No hay todavía cadenas para la likelihood DR2; las nuevas salidas están aisladas en `chains/uvhde_joint_dr2/`.
 
 Desde WSL, en la raíz del proyecto:
 
@@ -770,14 +760,14 @@ bash launch_uvhde_joint_mcmc.sh --preflight-only
 Monitor manual:
 
 ```bash
-python3 uvhde_joint_monitor.py --run-dir chains/uvhde_joint_full --finalize-if-ready
+python3 uvhde_joint_monitor.py --run-dir chains/uvhde_joint_dr2 --finalize-if-ready
 ```
 
-Las salidas nuevas están en `chains/uvhde_joint_full/`; los checkpoints históricos permanecen separados. El cierre final se generó tras la minimización de ΛCDM y la comparación está en `FINAL_COMPARISON.md`.
+Las nuevas salidas se guardarán en `chains/uvhde_joint_dr2/`; las cadenas y el informe históricos de `chains/uvhde_joint_full/` no se reanudan ni se sobrescriben.
 
-### 8.5 Productos finales del cierre
+### 7.5 Productos reproducibles
 
-- `FINAL_COMPARISON.md`: informe definitivo con estado de ΛCDM, χ²_min desglosado por componente, Δχ²/ΔAIC/ΔBIC, parámetros best-fit y posteriores, y listado de imágenes.
+- `FINAL_COMPARISON.md`: informe con diagnósticos de ambas cadenas, χ²_min desglosado por componente, Δχ²/ΔAIC/ΔBIC, parámetros best-fit y posteriores.
 - `final_posterior_summary.csv`: `H0`, `Omega_m`, `sigma8`, `S8`, `r_d`, `ombh2`, `omch2`, `tau` y `ns`, con media, desviación `1sigma`, mediana y percentiles.
 - `final_bestfit_parameters.csv`: mejores ajustes de ambos modelos para los nueve parámetros cosmológicos.
 - `final_chi2_comparison.csv` y `final_model_comparison.json`: `chi2` por componentes, `Delta chi2`, `Delta AIC`, `Delta BIC` y convergencia global.

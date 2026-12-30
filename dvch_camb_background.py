@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Numerical UV-HDE + Planck Limit background provider for a CAMB/CLASS integration.
+"""Numerical fixed beta=1 conserved-fluid background provider for CAMB/CLASS.
 
-This module implements the homogeneous Friedmann closure for UV-HDE with
-exact algebraic solution for E^2(z). No dark interaction (Q=0), standard
-matter and radiation conservation.
+This module implements the homogeneous Friedmann closure historically named
+UV-HDE, with an exact algebraic solution for E^2(z). Matter and radiation
+are separately conserved (Q_int=0); the evolving dark-energy fluid has an
+effective w_DE(z).
 
-Model: UV-HDE + Límite de Planck (versión definitiva, Δk = 0).
-- Sin interacción oscura (Q = 0).
+Model: fixed beta=1 conserved-fluid branch (legacy UV-HDE label), plus the
+Planck-density saturation term.
+- Sin intercambio entre materia y energía oscura (Q_int = 0).
 - Cero parámetros libres extra frente a ΛCDM (n = 1/3, β = 1 fijados).
 - Solución algebraica exacta y cerrada para E^2(z).
 """
@@ -21,7 +23,7 @@ from uvhde_cosmology import UVHDEPlanckCosmology
 
 @dataclass(frozen=True)
 class UVHDEParameters:
-    """Parameters required by the homogeneous UV-HDE closure.
+    """Parameters for the fixed beta=1 conserved-fluid branch.
 
     Only Omega_m0 and H0 are free (same as LCDM).
     Omega_r0 is fixed to Planck 2018 value.

@@ -1,0 +1,69 @@
+{
+  "precision_A": "CAMB defaults",
+  "precision_B": {
+    "AccuracyBoost": 2,
+    "lSampleBoost": 2,
+    "lAccuracyBoost": 2,
+    "KmaxBoost": 2
+  },
+  "models": {
+    "uvhde": {
+      "bestfit_file": "/mnt/d/DVCH13-1/chains/uvhde_joint_dr2/uvhde_min.bestfit.txt",
+      "A": {
+        "chi2_planck": 2758.146653960735,
+        "chi2_cc": 15.214482952912617,
+        "chi2_bao": 10.155182411060046,
+        "chi2_sne": 1386.4164043922576,
+        "chi2_late": 1411.7860697562303,
+        "chi2_total": 4169.9327237169655
+      },
+      "B": {
+        "chi2_planck": 2758.247376771566,
+        "chi2_cc": 15.214482952912617,
+        "chi2_bao": 10.155183100697158,
+        "chi2_sne": 1386.4164043922576,
+        "chi2_late": 1411.7860704458674,
+        "chi2_total": 4170.033447217434
+      },
+      "B_minus_A": {
+        "chi2_planck": 0.10072281083103007,
+        "chi2_cc": 0.0,
+        "chi2_bao": 6.896371118614297e-07,
+        "chi2_sne": 0.0,
+        "chi2_late": 6.896370905451477e-07,
+        "chi2_total": 0.10072350046812062
+      },
+      "passes": true
+    },
+    "lcdm": {
+      "bestfit_file": "/mnt/d/DVCH13-1/chains/uvhde_joint_dr2/lcdm_min.bestfit.txt",
+      "A": {
+        "chi2_planck": 2762.3634143719414,
+        "chi2_cc": 14.771043688244829,
+        "chi2_bao": 12.591811634532148,
+        "chi2_sne": 1389.2674870772435,
+        "chi2_late": 1416.6303424000205,
+        "chi2_total": 4178.993756771962
+      },
+      "B": {
+        "chi2_planck": 2762.372744799592,
+        "chi2_cc": 14.771043688244829,
+        "chi2_bao": 12.591915541538947,
+        "chi2_sne": 1389.2674870772435,
+        "chi2_late": 1416.6304463070273,
+        "chi2_total": 4179.00319110662
+      },
+      "B_minus_A": {
+        "chi2_planck": 0.00933042765063874,
+        "chi2_cc": 0.0,
+        "chi2_bao": 0.00010390700679963061,
+        "chi2_sne": 0.0,
+        "chi2_late": 0.00010390700686002674,
+        "chi2_total": 0.009434334658180887
+      },
+      "passes": true
+    }
+  },
+  "criterion": "absolute component difference < 0.3",
+  "verdict": "CAMB_NOISE_PASSES"
+}

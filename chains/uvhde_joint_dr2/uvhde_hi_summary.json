@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 101,
+    "seconds": 1.3252434730529785,
+    "error": "LoggedError('Failed to load external function \\'uvhde_joint\\': \\'NameError(\"name \\'uvhde_joint_likelihood\\' is not defined\")\\'')",
+    "files": [],
+    "chi2_total": null,
+    "params": {}
+  },
+  {
+    "seed": 202,
+    "seconds": 0.12838101387023926,
+    "error": "LoggedError('Failed to load external function \\'uvhde_joint\\': \\'NameError(\"name \\'uvhde_joint_likelihood\\' is not defined\")\\'')",
+    "files": [],
+    "chi2_total": null,
+    "params": {}
+  },
+  {
+    "seed": 303,
+    "seconds": 0.13448333740234375,
+    "error": "LoggedError('Failed to load external function \\'uvhde_joint\\': \\'NameError(\"name \\'uvhde_joint_likelihood\\' is not defined\")\\'')",
+    "files": [],
+    "chi2_total": null,
+    "params": {}
+  }
+]

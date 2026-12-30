@@ -65,7 +65,7 @@ cd code/plc_3.0
 
 El pipeline usa un CAMB modificado que añade la física DVCH (interacción CDM-vacío). El parche consiste en:
 
-1. **`fortran/DVCHModel.f90`** — nuevo módulo (incluido en este paquete).
+1. **`camb_patch/DVCHModel.f90`** — módulo incluido en este paquete, para copiar al directorio `fortran/` del clon de CAMB.
 2. **`fortran/equations.f90`** — añade la llamada a `DVCHInteraction` en la ecuación de movimiento del CDM.
 3. **`fortran/model.f90`** — añade los parámetros `DVCH_flag`, `DVCH_n`, `DVCH_beta`.
 4. **`fortran/Makefile_main`** — añade `DVCHModel` a `SOURCEFILES`.
@@ -124,7 +124,7 @@ export LD_LIBRARY_PATH="/ruta/a/plc_3.0/lib:${LD_LIBRARY_PATH:-}"
 source env.sh
 cd /ruta/al/paquete
 
-# 1. Pruebas unitarias locales (24 tests)
+# 1. Pruebas unitarias locales
 python -m pytest tests/test_dvch.py -v
 
 # 2. Smoke test de clik (verifica que los likelihoods cargan)
@@ -136,39 +136,34 @@ python dvch_planck_preflight.py
 
 ---
 
-## 7. Ejecutar la cadena MCMC de producción
+## 7. Estado del muestreo Planck
 
-```bash
-source env.sh
-cd /ruta/al/paquete
-
-# Configuración de la cadena (ajusta según tu hardware)
-export DVCH_MAX_SAMPLES=400      # muestras aceptadas por cadena
-export DVCH_BURN_IN=200          # burn-in por cadena
-export DVCH_LEARN_PROPOSAL=false
-export DVCH_RMINUS1_STOP=0.01
-export DVCH_COVMAT=dvch_prod_wide.covmat
-export DVCH_CHAIN_OUTPUT=dvch_prod
-export DVCH_CHAIN_SEED=42
-
-# Lanzar 4 cadenas MPI
-mpirun -np 4 python3 run_dvch_cobaya_full_highl.py
-```
-
-> **Nota sobre el covmat:** `dvch_prod_wide.covmat` es una matriz de covarianza inicial (26×26) ensanchada por factor 5. Si tu máquina tiene más cores, puedes aumentar `-np` (pero cada cadena usa ~2 cores por OpenMP de CAMB).
+El ejecutable `run_dvch_cobaya_full_highl.py` requiere
+`dvch_cobaya_short.yaml`, y `launch_wideprior.sh` requiere
+`dvch_cobaya_wideprior.yaml`. Esos archivos de configuración no están en el
+repositorio; por tanto, el muestreo Planck no se puede iniciar de forma
+reproducible desde este checkout. No ejecutes el lanzador ni presentes
+resultados de convergencia hasta disponer de la configuración correcta.
+Los resultados conjuntos UV-HDE y $\Lambda$CDM guardados, con sus
+limitaciones, están en
+`chains/uvhde_joint_full/FINAL_COMPARISON.md` (archivo histórico DESI DR1; no
+representa el fondo neutrínico corregido ni una comparación DESI DR2).
 
 ---
 
 ## 8. Calcular convergencia (R-hat / ESS)
 
-Después de que las cadenas terminen:
+Para cadenas existentes, pasa al diagnóstico todos los archivos generados
+por Cobaya (se requieren al menos dos):
 
 ```bash
-python3 dvch_planck_chain_diagnostics.py \
-    dvch_prod.1.txt dvch_prod.2.txt dvch_prod.3.txt dvch_prod.4.txt
+python3 dvch_planck_chain_diagnostics.py CHAIN_A.txt CHAIN_B.txt [CHAIN_C.txt ...]
 ```
 
-Esto produce `dvch_planck_chain_diagnostics.csv` con R-hat (Gelman-Rubin) y ESS por parámetro.
+Esto escribe `dvch_planck_chain_diagnostics.csv` con R-hat (Gelman-Rubin) y
+ESS por parámetro. Usa como criterio de referencia R-hat < 1.01 y ESS > 100
+para todos los parámetros; el script informa los diagnósticos, no certifica
+por sí solo la convergencia.
 
 **Criterio de convergencia:** R-hat < 1.01 y ESS > 100 para todos los parámetros.
 
@@ -185,18 +180,16 @@ DVCH13-1/
 │   └── README_patch.md        # instrucciones de parcheo
 ├── run_dvch_cobaya_full_highl.py   # runner principal MCMC
 ├── dvch_cobaya_planck.py      # adaptador CAMB-DVCH/Planck
-├── dvch_cobaya_short.yaml     # config base Cobaya
 ├── dvch_planck_chain_diagnostics.py  # R-hat/ESS
 ├── dvch_planck_clik_smoke.py  # smoke test clik
 ├── dvch_planck_preflight.py   # preflight
-├── dvch_prod_wide.covmat      # covmat inicial ensanchada
 ├── dvch_background_table.csv  # tablas de background
 ├── dvch_boltzmann_backend.py  # backend Boltzmann
 ├── dvch_perturbations.py      # perturbaciones
 ├── dvch_camb_background.py    # background CAMB
 ├── dvch_full_mcmc_pipeline.py # pipeline MCMC completo
 ├── dvch_mcmc_convergence.py   # convergencia MCMC
-├── tests/test_dvch.py         # 24 tests unitarios
+├── tests/test_dvch.py         # pruebas unitarias
 └── DVCH.tex                   # reporte LaTeX
 ```
 
@@ -217,7 +210,5 @@ DVCH13-1/
 
 ## 11. Notas sobre reproducibilidad
 
-- **Nunca inventar priors, espectros, posteriores o convergencia.** Todo debe respaldarse con ejecución real.
-- Los priors nuisance oficiales están en `run_dvch_cobaya_full_highl.py` (`OFFICIAL_PRIORS`).
-- Los valores de self-check oficiales: High-ℓ plik = -1172.47, Low-ℓ TT commander = -11.6257, Low-ℓ EE simall = -197.99, Lensing = -4.42, A_planck = 1.000442.
-- La convergencia estadística (R-hat < 1.01) debe demostrarse con cadenas reales, no asumirse.
+- Los priors nuisance oficiales se definen en `run_dvch_cobaya_full_highl.py`, en `OFFICIAL_PRIORS_NORM` y `OFFICIAL_PRIORS_UNIFORM`.
+- Los valores de likelihood y la convergencia deben comprobarse con los archivos y diagnósticos de la corrida correspondiente; no se deben inferir de una configuración.

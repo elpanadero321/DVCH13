@@ -14,7 +14,7 @@ import dvch_vs_lcdm_real as late_data
 from uvhde_joint_likelihood import C_KMS, UVHDEJointLikelihood
 
 ROOT = Path(__file__).resolve().parent
-OUTDIR = ROOT / "chains" / "uvhde_joint_full"
+OUTDIR = ROOT / "chains" / "uvhde_joint_dr2"
 FIDUCIAL = {
     "H0": 67.36,
     "ombh2": 0.02237,
@@ -54,15 +54,14 @@ def run_one(model: str) -> dict:
         "derived": {name: float(value) for name, value in derived.items()},
         "planck_components": len(likelihood._components),
         "pantheon_points": int(len(likelihood._sne[0])),
-        "bao_observables": int(sum(len(row[2]) for row in late_data.desi_data)),
+        "bao_observables": int(len(likelihood._desi_dr2.values)),
         "cc_points": int(len(late_data.cc_data)),
     }
 
     if model == "uvhde":
-        cosmo = likelihood._reference_cosmo
-        if cosmo is None or likelihood._reference_density_fractions is None:
+        background = likelihood._reference_background
+        if background is None:
             raise RuntimeError("UV-HDE reference background was not retained")
-        omega_m, omega_r = likelihood._reference_density_fractions
         params = likelihood.params_for(
             FIDUCIAL["H0"],
             FIDUCIAL["ombh2"],
@@ -72,32 +71,56 @@ def run_one(model: str) -> dict:
             FIDUCIAL["ns"],
         )
         results = likelihood._camb.get_results(params)
-        z = np.array([0.0, 0.1, 0.5, 1.0, 2.0, 10.0, 100.0, 1089.92])
+        z = np.unique(
+            np.concatenate((np.linspace(0.0, 10.0, 101), np.geomspace(10.0, 1.0e4, 200)))
+        )
         e2_camb = (
             np.asarray(results.h_of_z(z), dtype=float) * C_KMS / FIDUCIAL["H0"]
         ) ** 2
-        e2_exact = cosmo.E2_classical(z)
+        z_table = 1.0 / np.asarray(background["a"]) - 1.0
+        e2_exact = np.interp(
+            z, z_table[::-1], np.asarray(background["e2"])[::-1]
+        )
         relative = e2_camb / e2_exact - 1.0
         report["background_check"] = {
-            "Omega_m0": omega_m,
-            "Omega_r0": omega_r,
-            "z": z.tolist(),
-            "E2_camb": e2_camb.tolist(),
-            "E2_exact": e2_exact.tolist(),
-            "relative_difference": relative.tolist(),
+            "Omega_cb0": float(background["omega_cb0"]),
+            "Omega_r0": float(background["omega_r0"]),
+            "Omega_de0": float(background["omega_de0"]),
+            "mnu_eV": 0.06,
+            "n_eff": 3.046,
+            "num_massive_neutrinos": 1,
             "max_abs_z_le_10": float(np.max(np.abs(relative[z <= 10.0]))),
             "max_abs_all": float(np.max(np.abs(relative))),
         }
-        report["w_cross_fiducial_density"] = float(
-            brentq(lambda value: float(cosmo.w_eff(value)) + 1.0, 0.0, 2.0)
+        z_background = z_table[::-1]
+        w_background = np.asarray(background["w"])[::-1]
+        crossing_indices = np.flatnonzero(
+            (w_background[:-1] + 1.0) * (w_background[1:] + 1.0) < 0.0
         )
-        print("UV-HDE CAMB vs exact E^2:")
-        for zi, rel in zip(z, relative):
-            print(f"  z={zi:8.2f}  relative difference={rel:+.6e}")
+        low_redshift_crossings = [
+            index
+            for index in crossing_indices
+            if z_background[index + 1] <= 2.0
+        ]
+        report["w_cross_fiducial_density"] = (
+            float(
+                brentq(
+                    lambda value: float(np.interp(value, z_background, w_background)) + 1.0,
+                    z_background[low_redshift_crossings[0]],
+                    z_background[low_redshift_crossings[0] + 1],
+                )
+            )
+            if low_redshift_crossings
+            else None
+        )
+        print(
+            "UV-HDE CAMB vs component-based E^2: "
+            f"max |relative difference|={report['background_check']['max_abs_all']:.6e}"
+        )
         if report["background_check"]["max_abs_z_le_10"] > 1.0e-3:
-            raise RuntimeError("CAMB and exact UV-HDE differ by more than 0.1% at z<=10")
-        if report["background_check"]["max_abs_all"] > 5.0e-3:
-            raise RuntimeError("CAMB and exact UV-HDE differ by more than 0.5%")
+            raise RuntimeError("CAMB and component-based UV-HDE differ by more than 0.1% at z<=10")
+        if report["background_check"]["max_abs_all"] > 1.0e-3:
+            raise RuntimeError("CAMB and component-based UV-HDE differ by more than 0.1%")
 
     print(f"\n[{model}] joint smoke test")
     print(f"  logp = {logp:.8f}")

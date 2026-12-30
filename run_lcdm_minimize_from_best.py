@@ -61,7 +61,7 @@ def main() -> None:
         "minimize": {
             "ignore_prior": True,
             "covmat": str(COVMAT),
-            "max_evals": "2000d",
+            "max_evals": int(os.environ.get("UVHDE_MINIMIZE_MAX_EVALS", "100000")),
         }
     }
     for name, start in best_data["sampled"].items():

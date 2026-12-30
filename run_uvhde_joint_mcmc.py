@@ -1,12 +1,13 @@
 """Run resumable four-chain UV-HDE/LCDM joint Cobaya sampling.
 
-Planck TT/TE/EE + low-l + lowE + lensing, DESI DR1, Pantheon+ and CC are
+Planck TT/TE/EE + low-l + lowE + lensing, DESI DR2, Pantheon+ and CC are
 always evaluated together. New output prefixes are mandatory by default so
 that historical checkpoints cannot be overwritten accidentally.
 """
 from __future__ import annotations
 
 import inspect
+import argparse
 import os
 from pathlib import Path
 import sys
@@ -84,12 +85,28 @@ def build_info() -> dict:
 
     sampler = os.environ.get("UVHDE_SAMPLER", "mcmc").lower()
     if sampler == "minimize":
+        try:
+            max_evals = int(os.environ.get("UVHDE_MINIMIZE_MAX_EVALS", "100000"))
+            best_of = int(os.environ.get("UVHDE_BEST_OF", "5"))
+        except ValueError as error:
+            raise SystemExit("UVHDE_MINIMIZE_MAX_EVALS and UVHDE_BEST_OF must be positive integers") from error
+        if max_evals <= 0:
+            raise SystemExit("UVHDE_MINIMIZE_MAX_EVALS must be a positive integer")
+        if best_of <= 0:
+            raise SystemExit("UVHDE_BEST_OF must be a positive integer")
         info["sampler"] = {
             "minimize": {
                 "ignore_prior": os.environ.get(
                     "UVHDE_IGNORE_PRIOR", "true"
                 ).lower()
-                == "true"
+                == "true",
+                "max_evals": max_evals,
+                "best_of": best_of,
+                "override_bobyqa": {
+                    "seek_global_minimum": True,
+                    "objfun_has_noise": True,
+                    "rhoend": 1.0e-4,
+                },
             }
         }
     elif sampler == "mcmc":
@@ -119,14 +136,42 @@ def build_info() -> dict:
     }
     if output_path in protected:
         raise SystemExit("Refusing to overwrite a protected historical checkpoint")
+    archived_dr1_run = (ROOT / "chains" / "uvhde_joint_full").resolve()
+    resolved_output = output_path.resolve()
+    if resolved_output == archived_dr1_run or archived_dr1_run in resolved_output.parents:
+        raise SystemExit(
+            "The active likelihood uses DESI DR2; refusing to resume or overwrite "
+            "the archived DESI DR1 chains."
+        )
     info["output"] = output
     return info
 
 
 def main() -> None:
-    debug = "--debug" in sys.argv
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--max-evals",
+        type=int,
+        default=int(os.environ.get("UVHDE_MINIMIZE_MAX_EVALS", "100000")),
+    )
+    parser.add_argument(
+        "--best-of",
+        type=int,
+        default=int(os.environ.get("UVHDE_BEST_OF", "5")),
+    )
+    parser.add_argument("--debug", action="store_true")
+    args = parser.parse_args()
+    if args.max_evals <= 0:
+        raise SystemExit("--max-evals must be a positive integer")
+    if args.best_of <= 0:
+        raise SystemExit("--best-of must be a positive integer")
+    os.environ["UVHDE_MINIMIZE_MAX_EVALS"] = str(args.max_evals)
+    os.environ["UVHDE_BEST_OF"] = str(args.best_of)
     resume = os.environ.get("UVHDE_RESUME", "true").lower() == "true"
-    run(build_info(), debug=debug, resume=resume, force=not resume)
+    info = build_info()
+    if "sampler" in info and "minimize" in info["sampler"]:
+        print("Effective minimize config:", info["sampler"]["minimize"])
+    run(info, debug=args.debug, resume=resume, force=not resume)
 
 
 if __name__ == "__main__":

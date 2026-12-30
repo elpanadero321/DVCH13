@@ -208,8 +208,8 @@ class UVHDENumericalTests(unittest.TestCase):
         self.assertTrue(np.all(np.isfinite(table)))
         self.assertTrue(np.all(table[:, 1] > 0.0))
 
-    def test_uvhde_dark_interaction_is_zero(self):
-        """Verify Q=0 (no dark interaction) - matter follows standard conservation"""
+    def test_uvhde_matter_energy_exchange_is_zero(self):
+        """Verify Q_int=0; matter is conserved while dark energy evolves."""
         cosmo = self.uvhde_cosmo.UVHDEPlanckCosmology(H0=67.36, Omega_m0=0.3153, Omega_r0=9.18e-5)
         # In UV-HDE, matter density follows standard conservation: rho_m(z) = rho_m0 * (1+z)^3
         # This means Omega_m(z) * E^2(z) = Omega_m0 * (1+z)^3 exactly

@@ -6,9 +6,9 @@ alongside the comparison.
 """
 from __future__ import annotations
 
-from datetime import datetime
 import json
 from pathlib import Path
+import re
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from getdist import loadMCSamples, plots
 
-ROOT = Path("/mnt/d/DVCH13-1")
+ROOT = Path(__file__).resolve().parent
 RUN = ROOT / "chains" / "uvhde_joint_full"
 BURN_IN = 0.30
 KEY_PARAMS = [
@@ -83,24 +83,45 @@ def load_summary(prefix: Path, model: str) -> tuple[dict, pd.DataFrame]:
     return samples, pd.DataFrame(rows)
 
 
-def format_mtime(path: Path) -> str:
-    return datetime.fromtimestamp(path.stat().st_mtime).strftime("%d-%m-%Y %H:%M:%S")
-
-
-def format_mtime_image(path: Path) -> str:
-    return datetime.fromtimestamp(path.stat().st_mtime).strftime("%d-%m-%Y a las %H:%M:%S")
-
-
-def display_path(path: Path) -> str:
-    rel = path.relative_to(RUN).as_posix().replace("/", "\\")
-    return f"D:\\DVCH13-1\\chains\\uvhde_joint_full\\{rel}"
-
-
 def signed(value: float) -> str:
     return f"{value:+.6f}".replace("-", "−")
 
 
+def accepted_counts(prefix: Path) -> list[int]:
+    counts = []
+    for chain_number in range(1, 5):
+        path = Path(f"{prefix}.{chain_number}.txt")
+        with path.open(encoding="utf-8") as handle:
+            counts.append(
+                sum(1 for line in handle if line.strip() and not line.lstrip().startswith("#"))
+            )
+    return counts
+
+
+def checkpoint_status(model: str) -> tuple[bool, float]:
+    text = (RUN / f"{model}.checkpoint").read_text(encoding="utf-8")
+    converged = re.search(r"^\s+converged:\s*(true|false)\s*$", text, re.MULTILINE)
+    rminus1 = re.search(r"^\s+Rminus1_last:\s*([0-9.eE+-]+)\s*$", text, re.MULTILINE)
+    if converged is None or rminus1 is None:
+        raise ValueError(f"Missing convergence fields in {model}.checkpoint")
+    return converged.group(1) == "true", float(rminus1.group(1))
+
+
+def last_log_value(model: str, diagnostic: str) -> float:
+    text = (RUN / f"{model}.resume.log").read_text(encoding="utf-8", errors="replace")
+    matches = re.findall(
+        rf"Convergence of {re.escape(diagnostic)}: R-1 = ([0-9.]+)", text
+    )
+    if not matches:
+        raise ValueError(f"Missing {diagnostic} convergence diagnostic in {model}.resume.log")
+    return float(matches[-1])
+
+
 def main() -> None:
+    raise SystemExit(
+        "This legacy report builder writes to archived DESI DR1 outputs. "
+        "Use uvhde_joint_results.py with the new chains/uvhde_joint_dr2 directory."
+    )
     uv_samples, uv_summary = load_summary(RUN / "uvhde", "uvhde")
     lcdm_samples, lcdm_summary = load_summary(RUN / "lcdm", "lcdm")
     summary = pd.concat([uv_summary, lcdm_summary], ignore_index=True)
@@ -131,9 +152,15 @@ def main() -> None:
     }
     delta["delta_AIC"] = delta["delta_chi2"]
     delta["delta_BIC"] = delta["delta_chi2"]
+    uv_converged, uv_rminus1 = checkpoint_status("uvhde")
+    lcdm_converged, lcdm_rminus1 = checkpoint_status("lcdm")
     convergence = {
-        "uvhde_Rminus1": 0.045197589730795316,
-        "lcdm_Rminus1": 0.09432990225301105,
+        "uvhde_converged": uv_converged,
+        "uvhde_Rminus1_last": uv_rminus1,
+        "lcdm_converged": lcdm_converged,
+        "lcdm_Rminus1_last": lcdm_rminus1,
+        "lcdm_Rminus1_means": last_log_value("lcdm", "means"),
+        "lcdm_Rminus1_bounds": last_log_value("lcdm", "bounds"),
         "burn_in_fraction": BURN_IN,
     }
     chi2.to_csv(RUN / "final_chi2_comparison.csv")
@@ -148,12 +175,6 @@ def main() -> None:
         )
         + "\n"
     )
-
-    lcdm_stats = json.loads((RUN / "lcdm_final_stats.json").read_text())
-    lcdm_rminus1 = {
-        entry["parameter"]: float(entry["Rminus1"])
-        for entry in lcdm_stats["rminus1_cosmological"]
-    }
 
     figure_dir = RUN / "figures"
     figure_dir.mkdir(exist_ok=True)
@@ -179,50 +200,41 @@ def main() -> None:
     plotter.export(str(figure_dir / "uvhde_vs_lcdm_corner_extended.png"))
     plt.close("all")
 
-    chain_parts = ", ".join(
-        f"`{Path(chain).stem}`={count:,}"
-        for chain, count in zip(lcdm_stats["chains"], lcdm_stats["accepted_per_chain"])
-    )
+    uv_counts = accepted_counts(RUN / "uvhde")
+    lcdm_counts = accepted_counts(RUN / "lcdm")
+    uv_count_text = ", ".join(f"{count:,}" for count in uv_counts)
+    lcdm_count_text = ", ".join(f"{count:,}" for count in lcdm_counts)
     lines = [
-        "# Comparación final UV-HDE vs ΛCDM (cierre 16-12-2026)",
+        "# Comparación UV-HDE y ΛCDM",
         "",
-        "Informe definitivo del análisis conjunto Planck + CC + BAO + Pantheon+. "
-        "Sustituye a los resultados provisionales de noviembre.",
+        "Comparación de las minimizaciones y cadenas del análisis conjunto "
+        "Planck + cronómetros cósmicos (CC) + DESI DR1 BAO + Pantheon+.",
         "",
-        "## Configuración y minimización",
+        "## Conjunto de datos y métodos",
         "",
-        "- Datos: Planck 2018 TT/TE/EE + low-l + lowE + lensing, 31 CC, DESI DR1 BAO "
-        "(12 observables) y Pantheon+ (1580), con CAMB en PPF y nuisance oficiales.",
-        "- Muestreo: 4 cadenas por modelo; posteriores calculadas con 30% de burn-in.",
-        f"- `minimize` UV-HDE: finalizado el {format_mtime(RUN / 'uvhde_min.bestfit.txt')} "
-        "(`uvhde_min.bestfit.txt`).",
-        f"- `minimize` ΛCDM: finalizado correctamente el "
-        f"{format_mtime(RUN / 'lcdm_min.bestfit.txt')} (`lcdm_min.bestfit` y "
-        f"`lcdm_min.bestfit.txt`). χ²_min,total = {chi2.loc['lcdm', 'chi2_total']:.6f}, "
-        f"menor que el mejor sample MCMC previo "
-        f"({lcdm_stats['best_sample']['chi2_total']:.4f}).",
+        "- Planck 2018 TT/TE/EE, low-ℓ, lowE y lensing; 31 CC; DESI DR1 BAO "
+        "(12 observables); Pantheon+ (1580 supernovas).",
+        "- Cuatro cadenas por modelo; los resúmenes posteriores usan 30% de burn-in.",
         "",
-        "## 1. Estado final de ΛCDM",
+        "## Diagnósticos de las cadenas",
         "",
-        f"- Muestras aceptadas finales: **{lcdm_stats['accepted_total']:,}** en total "
-        f"(4 cadenas: {chain_parts}).",
-        f"- R−1 global: **{convergence['lcdm_Rminus1']:.6f}**.",
-        "- R−1 individual de parámetros cosmológicos (Rhat = 1 + R−1):",
+        f"- UV-HDE: {sum(uv_counts):,} muestras aceptadas "
+        f"({uv_count_text} por cadena); último R−1 global guardado "
+        f"{convergence['uvhde_Rminus1_last']:.6f}. "
+        f"Estado del checkpoint: {'convergido' if uv_converged else 'no convergido'}.",
+        f"- ΛCDM: {sum(lcdm_counts):,} muestras aceptadas "
+        f"({lcdm_count_text} por cadena); convergencia configurada "
+        f"{'alcanzada' if lcdm_converged else 'no alcanzada'} "
+        f"(R−1 de medias {convergence['lcdm_Rminus1_means']:.6f}; "
+        f"R−1 de límites {convergence['lcdm_Rminus1_bounds']:.6f}).",
+        "- Ninguna cadena alcanza el criterio más estricto R−1 < 0.01; "
+        "interprete las incertidumbres posteriores con cautela.",
         "",
-        "| Parámetro | R−1 | Rhat |",
-        "|---|---:|---:|",
     ]
-    for name in ["H0", "Om", "sigma8", "S8", "rd"]:
-        value = lcdm_rminus1[name]
-        lines.append(f"| {PARAM_LABELS.get(name, name)} | {value:.6f} | {1.0 + value:.6f} |")
     lines += [
+        "## Comparación de las minimizaciones",
         "",
-        "El muestreo se detuvo explícitamente antes del umbral estricto 0.01; los "
-        "diagnósticos se reportan sin ocultarlos.",
-        "",
-        "## 2. Tabla comparativa definitiva (UV-HDE minimizado vs ΛCDM minimizado)",
-        "",
-        "### χ²_min exacto desglosado",
+        "### χ² mínimo por conjunto de datos",
         "",
         "| Modelo | χ² Planck | χ² CC | χ² BAO | χ² Pantheon+ | χ² Tardío | χ² Total |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -242,6 +254,13 @@ def main() -> None:
         f"- ΔAIC = **{signed(delta['delta_AIC'])}**",
         f"- ΔBIC = **{signed(delta['delta_BIC'])}**",
         "",
+        "La igualdad de ΔAIC, ΔBIC y Δχ² se debe a Δk = 0 para esta "
+        "especialización fija. UV-HDE presenta un mejor ajuste mínimo nominal "
+        "en estos datos, pero n = 1/3 y β = 1 se fijaron tras explorar esos "
+        "parámetros; esta selección posterior no está penalizada por Δk = 0. "
+        "La comparación no constituye evidencia bayesiana ni un veredicto "
+        "definitivo a favor del modelo.",
+        "",
         "### Parámetros: best-fit y media ± 1σ",
         "",
         "| Parámetro | UV-HDE best-fit | ΛCDM best-fit | UV-HDE media ± 1σ | ΛCDM media ± 1σ |",
@@ -256,32 +275,9 @@ def main() -> None:
             f"{uv_row['std_1sigma']:.6f} | {lcdm_row['mean']:.6f} ± "
             f"{lcdm_row['std_1sigma']:.6f} |"
         )
-    corner_path = figure_dir / "uvhde_vs_lcdm_corner.png"
-    extended_path = figure_dir / "uvhde_vs_lcdm_corner_extended.png"
-    lines += [
-        "",
-        "## 3. Imágenes nuevas del cierre",
-        "",
-        f"- `{display_path(corner_path)}` — modificada el {format_mtime_image(corner_path)} "
-        "(corner superpuesto final H0, Ωm, S8).",
-        f"- `{display_path(extended_path)}` — modificada el {format_mtime_image(extended_path)} "
-        "(corner extendido H0, Ωm, sigma8, S8, r_d).",
-        f"- `{display_path(RUN / 'FINAL_COMPARISON.pdf')}` — informe consolidado en PDF "
-        f"compilado desde `FINAL_COMPARISON.tex` el "
-        f"{format_mtime_image(RUN / 'FINAL_COMPARISON.pdf')}.",
-        "",
-        "No se regeneraron gráficas finales de residuos/evolución "
-        "en este cierre. Las imágenes antiguas de `figures/` no forman parte de este informe.",
-        "",
-        "## Archivos fuente",
-        "",
-        "- `final_chi2_comparison.csv`, `final_model_comparison.json`",
-        "- `final_posterior_summary.csv`, `final_bestfit_parameters.csv`",
-        "- `convergence_uvhde_final.csv`, `convergence_lcdm_final.csv`",
-        "- `uvhde_final_stats.json`, `lcdm_final_stats.json`",
-        "- `uvhde_min.bestfit.txt`, `lcdm_min.bestfit.txt`",
-    ]
-    (RUN / "FINAL_COMPARISON.md").write_text("\n".join(lines) + "\n")
+    (RUN / "FINAL_COMPARISON.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8"
+    )
     print(chi2.to_string())
     print(delta)
     print(summary.to_string(index=False))

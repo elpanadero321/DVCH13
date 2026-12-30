@@ -1,0 +1,11 @@
+{
+  "status": "stopped_before_completion",
+  "model": "uvhde",
+  "max_evals": 100000,
+  "best_of": 5,
+  "mpiranks": 5,
+  "output_prefix": "uvhde_hiBudget",
+  "result": "No final best-fit was produced. Cobaya partial/intermediate files remain isolated under the _hiBudget prefix.",
+  "convergence_acceptance": "not evaluated",
+  "lcdm_not_started": true
+}

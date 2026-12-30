@@ -1,33 +1,26 @@
-# Comparación final UV-HDE vs ΛCDM (cierre 16-12-2026)
+# Comparación UV-HDE y ΛCDM
 
-Informe definitivo del análisis conjunto Planck + CC + BAO + Pantheon+. Sustituye a los resultados provisionales de noviembre.
+> **Estado:** comparación histórica con DESI DR1 y la implementación de fondo
+> anterior. No se ha vuelto a ajustar con la prescripción que incorpora las
+> densidades de fotones y neutrinos de CAMB; los valores de abajo no son
+> resultados de la implementación corregida.
 
-## Configuración y minimización
+Comparación de las minimizaciones y cadenas del análisis conjunto Planck + cronómetros cósmicos (CC) + DESI DR1 BAO + Pantheon+.
 
-- Datos: Planck 2018 TT/TE/EE + low-l + lowE + lensing, 31 CC, DESI DR1 BAO (12 observables) y Pantheon+ (1580), con CAMB en PPF y nuisance oficiales.
-- Muestreo: 4 cadenas por modelo; posteriores calculadas con 30% de burn-in.
-- `minimize` UV-HDE: finalizado el 12-12-2026 19:15:11 (`uvhde_min.bestfit.txt`).
-- `minimize` ΛCDM: finalizado correctamente el 16-12-2026 06:39:04 (`lcdm_min.bestfit` y `lcdm_min.bestfit.txt`). χ²_min,total = 4180.649610, menor que el mejor sample MCMC previo (4188.9038).
+## Conjunto de datos y métodos
 
-## 1. Estado final de ΛCDM
+- Planck 2018 TT/TE/EE, low-ℓ, lowE y lensing; 31 CC; DESI DR1 BAO (12 observables); Pantheon+ (1580 supernovas).
+- Cuatro cadenas por modelo; los resúmenes posteriores usan 30% de burn-in.
 
-- Muestras aceptadas finales: **62,456** en total (4 cadenas: `lcdm.1`=15,739, `lcdm.2`=15,552, `lcdm.3`=15,707, `lcdm.4`=15,458).
-- R−1 global: **0.094330**.
-- R−1 individual de parámetros cosmológicos (Rhat = 1 + R−1):
+## Diagnósticos de las cadenas
 
-| Parámetro | R−1 | Rhat |
-|---|---:|---:|
-| H0 | 0.002925 | 1.002925 |
-| Ωm | 0.002933 | 1.002933 |
-| sigma8 | 0.001927 | 1.001927 |
-| S8 | 0.003927 | 1.003927 |
-| r_d | 0.000634 | 1.000634 |
+- UV-HDE: 145,549 muestras aceptadas (36,634, 36,338, 36,123, 36,454 por cadena); último R−1 global guardado 0.041949. Estado del checkpoint: no convergido.
+- ΛCDM: 147,205 muestras aceptadas (36,720, 36,813, 36,899, 36,773 por cadena); convergencia configurada alcanzada (R−1 de medias 0.047580; R−1 de límites 0.090425).
+- Ninguna cadena alcanza el criterio más estricto R−1 < 0.01; interprete las incertidumbres posteriores con cautela.
 
-El muestreo se detuvo explícitamente antes del umbral estricto 0.01; los diagnósticos se reportan sin ocultarlos.
+## Comparación de las minimizaciones
 
-## 2. Tabla comparativa definitiva (UV-HDE minimizado vs ΛCDM minimizado)
-
-### χ²_min exacto desglosado
+### χ² mínimo por conjunto de datos
 
 | Modelo | χ² Planck | χ² CC | χ² BAO | χ² Pantheon+ | χ² Tardío | χ² Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -40,32 +33,18 @@ Con Δ = UV-HDE − ΛCDM y Δk = 0:
 - ΔAIC = **−8.247000**
 - ΔBIC = **−8.247000**
 
+La igualdad de ΔAIC, ΔBIC y Δχ² se debe a Δk = 0 para esta especialización fija. UV-HDE presenta un mejor ajuste mínimo nominal en estos datos, pero n = 1/3 y β = 1 se fijaron tras explorar esos parámetros; esta selección posterior no está penalizada por Δk = 0. La comparación no constituye evidencia bayesiana ni un veredicto definitivo a favor del modelo.
+
 ### Parámetros: best-fit y media ± 1σ
 
 | Parámetro | UV-HDE best-fit | ΛCDM best-fit | UV-HDE media ± 1σ | ΛCDM media ± 1σ |
 |---|---:|---:|---:|---:|
-| H0 | 68.080688 | 67.744064 | 67.978489 ± 0.334224 | 68.036705 ± 0.385984 |
-| Ωm | 0.306806 | 0.309694 | 0.308544 ± 0.004590 | 0.305914 ± 0.005022 |
-| sigma8 | 0.819139 | 0.811170 | 0.817073 ± 0.006046 | 0.809015 ± 0.005869 |
-| S8 | 0.828379 | 0.824171 | 0.828616 ± 0.009841 | 0.816932 ± 0.009730 |
-| r_d | 147.292740 | 147.303990 | 147.190808 ± 0.215475 | 147.384970 ± 0.216078 |
-| ombh2 | 0.022399 | 0.022410 | 0.022408 ± 0.000134 | 0.022484 ± 0.000136 |
-| omch2 | 0.119160 | 0.119072 | 0.119511 ± 0.000846 | 0.118457 ± 0.000841 |
-| tau | 0.054695 | 0.054804 | 0.053044 ± 0.006917 | 0.058321 ± 0.007134 |
-| n_s | 0.967056 | 0.967624 | 0.966594 ± 0.003710 | 0.969073 ± 0.003586 |
-
-## 3. Imágenes nuevas del cierre
-
-- `D:\DVCH13-1\chains\uvhde_joint_full\figures\uvhde_vs_lcdm_corner.png` — modificada el 16-12-2026 a las 06:47:28 (corner superpuesto final H0, Ωm, S8).
-- `D:\DVCH13-1\chains\uvhde_joint_full\figures\uvhde_vs_lcdm_corner_extended.png` — modificada el 16-12-2026 a las 06:47:40 (corner extendido H0, Ωm, sigma8, S8, r_d).
-- `D:\DVCH13-1\chains\uvhde_joint_full\FINAL_COMPARISON.pdf` — informe consolidado en PDF, compilado desde `FINAL_COMPARISON.tex` el 16-12-2026 a las 21:01:22.
-
-No se regeneraron gráficas finales de residuos/evolución en este cierre. Las imágenes antiguas de `figures/` no forman parte de este informe.
-
-## Archivos fuente
-
-- `final_chi2_comparison.csv`, `final_model_comparison.json`
-- `final_posterior_summary.csv`, `final_bestfit_parameters.csv`
-- `convergence_uvhde_final.csv`, `convergence_lcdm_final.csv`
-- `uvhde_final_stats.json`, `lcdm_final_stats.json`
-- `uvhde_min.bestfit.txt`, `lcdm_min.bestfit.txt`
+| H0 | 68.080688 | 67.744064 | 67.974528 ± 0.334521 | 68.017626 ± 0.377669 |
+| Ωm | 0.306806 | 0.309694 | 0.308597 ± 0.004599 | 0.306159 ± 0.004939 |
+| sigma8 | 0.819139 | 0.811170 | 0.817133 ± 0.005973 | 0.809075 ± 0.005835 |
+| S8 | 0.828379 | 0.824171 | 0.828750 ± 0.009862 | 0.817320 ± 0.009539 |
+| rd | 147.292740 | 147.303990 | 147.189388 ± 0.215796 | 147.379204 ± 0.215124 |
+| ombh2 | 0.022399 | 0.022410 | 0.022407 ± 0.000134 | 0.022480 ± 0.000131 |
+| omch2 | 0.119160 | 0.119072 | 0.119520 ± 0.000848 | 0.118496 ± 0.000830 |
+| tau | 0.054695 | 0.054804 | 0.053035 ± 0.006877 | 0.058213 ± 0.007140 |
+| n_s | 0.967056 | 0.967624 | 0.966472 ± 0.003606 | 0.968990 ± 0.003670 |

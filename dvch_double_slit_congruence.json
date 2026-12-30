@@ -17,7 +17,7 @@
     "F_rho_SiN_n0.062": 78.34300735857293,
     "F_rho_SiN_n0.22": 3612926317783023.5,
     "curvature_factor_expansion_beta0p101": 0.9082652134423251,
-    "curvature_factor_kretschmann_beta0p101": 3.708643846560002e-08,
+    "curvature_factor_kretschmann_beta0p101": 4.4065333869476555e-30,
     "note": "F_rho >> 1 means the closure places the effective vacuum energy INSIDE solids, enhanced by 2-15 orders of magnitude"
   },
   "symmetric_blindness": {

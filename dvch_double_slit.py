@@ -137,11 +137,15 @@ def curvature_suppression(which):
         # I ~ H^2: a comoving laboratory still expands with H0
         ratio = (H0 / m_dvch) ** 2       # = beta
     elif which == "kretschmann":
-        # I ~ sqrt(K): Earth's own curvature dominates over H0 at the surface
+        # I ~ sqrt(K): Earth's own curvature dominates over H0 at the surface.
+        # The ratio the manuscript quotes is
+        #     I/M_DVCH^2 = beta * sqrt(K)/(H0/c)^2 ,
+        # with sqrt(K) in m^-2 and (H0/c)^2 in m^-2 (both from the same H0),
+        # i.e. the dimensionless comparison of the local curvature scale with
+        # the cosmological expansion scale.
         m_earth, r_earth = 5.972e24, 6.371e6
-        k = 48.0 * G**2 * m_earth**2 / (C**4 * r_earth**6)   # Schwarzschild K
-        i_lab = np.sqrt(k) * C            # convert m^-1 -> s^-1
-        ratio = (i_lab / m_dvch) ** 2
+        k = 48.0 * G**2 * m_earth**2 / (C**4 * r_earth**6)   # Schwarzschild K [m^-4]
+        ratio = BETA_CMB * np.sqrt(k) / (H0 / C) ** 2
     else:
         raise ValueError(which)
     return 1.0 / (1.0 + ratio), ratio
