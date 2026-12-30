@@ -132,7 +132,7 @@ In addition, the $S_8$ tension suggests that the Universe is less ``clumpy''
 than predicted by the baseline model \cite{Asgari:2020wuj,Abbott:2021asy}.
 Although this tension motivates deviations from $\Lambda$CDM, the fixed
 branch analyzed in this work does not alleviate it: its DR2 best-fit
-$S_8=0.833$ is slightly higher than the $\Lambda$CDM value $0.808$.
+$S_8=0.833$ is higher by $0.025$ ($\sim2.5\sigma$ of its own error) than the $\Lambda$CDM value $0.808$.
 
 Interacting Dark Energy (IDE) models, including the Dynamic Vacuum Coupling
 Hypothesis (DVCH) developed here, provide a useful laboratory for testing
@@ -734,16 +734,6 @@ convergent comoving event horizon $\int^\infty\dd t/a$. This extends the
 Lyapunov result of this subsection from the $\beta\to0$ limit to the fitted
 conserved branch.
 
-\noindent\textbf{Lyapunov proof for the fitted $\beta=1$ branch.}
-With $A\to0$, $B=2\Omega_{\mathrm{DE},0}/a\to0$ and $E^2\ll1$:
-$E^2\simeq B\Rightarrow H=H_0\sqrt{2\Omega_{\mathrm{DE},0}}\,a^{-1/2}\Rightarrow
-\dot a\propto a^{1/2}\Rightarrow a\propto t^2$;
-$H=2/t\to0$, $\dot H=-2/t^2$, $R=6(\dot H+2H^2)=36/t^2\to0$;
-$w_{\mathrm{DE}}\to-2/3$, $q\to-1/2$, no Big Rip, and the comoving event
-horizon $\int^\infty\dd t/a$ converges. This is a genuine Minkowski asymptotic
-($R\to0$) for the fitted branch, closing the gap left by the $\beta\to0$
-Lyapunov proof.
-
 % ==============================================================
 % ==============================================================
 \section{Observational Confrontation with Real Data}
@@ -1133,7 +1123,8 @@ standard growth equation of general relativity on the modified background
 $H(z)$ of Eq.~\eqref{eq:uvhde_E2}; the interaction terms above are absent and
 the growth history is calculable directly from the background. Relative to
 $\Lambda$CDM on the same data, the linear growth factor differs by $+1.4\%$
-and the growth rate $f$ by $\pm1.3\%$. The $\delta Q$ discussion that follows
+and the growth rate $f$ by $\pm1.3\%$ (computed at $\Omega_m=0.315$, $H_0=67.4$;
+see \texttt{growth\_dvchir\_check.json} for the archived diagnostic). The $\delta Q$ discussion that follows
 concerns only the interacting closure and is not part of the fixed-branch
 comparison.
 
@@ -1249,8 +1240,7 @@ corrected DR2 analysis re-estimated this comparison after resolving the
 massive-neutrino background discrepancy (Sec.~\ref{subsec:uvhde_final}); its
 validation gates (background reconstruction, $D_A(z_*)$, and CAMB-noise
 stability) are passed. The four-chain DR1 posteriors are historical and do
-not reach the strict $R-1<0.01$ criterion; the corrected DR2 results are from
-bounded minimizations and are not certified global minima.
+not reach the strict $R-1<0.01$ criterion.
 
 % ==============================================================
 \section{Thermodynamic consistency: Generalized Second Law}
@@ -1279,7 +1269,7 @@ $\rho_{\mathrm{tot}}+p_{\mathrm{tot}}
 =\rho_m+\frac{4}{3}\rho_r+(1+w_{\mathrm{DE}})\rho_{\mathrm{DE}}$.
 Here $w_{\mathrm{DE}}<-1$ only for $z\gtrsim0.42$, and $\rho_{\mathrm{DE}}$ is
 \emph{not} subdominant in that range: at $z=0.42$ one has
-$\rho_{\mathrm{DE}}/\rho_m\simeq0.82$. The NEC is nevertheless satisfied; the
+$\rho_{\mathrm{DE}}/\rho_m\simeq0.84$. The NEC is nevertheless satisfied; the
 correct statement is that the \emph{NEC contribution}
 $(1+w_{\mathrm{DE}})\rho_{\mathrm{DE}}$, not $\rho_{\mathrm{DE}}$ itself,
 remains subdominant to $\rho_m+\frac{4}{3}\rho_r$: it vanishes at $z=0.42$
@@ -1731,10 +1721,10 @@ with one CAMB evaluation per point \cite{Lewis:1999bs}, PPF
 Planck 2018 TT/TE/EE $+$ low-$\ell$ $+$ lowE $+$ lensing
 \cite{Aghanim:2018eyx,Planck:2019nip}, 31 cosmic chronometers
 \cite{Moresco:2016mzx}, the 13 correlated DESI DR2 BAO observables
-\cite{Adame:2025dr2} (ALL\_GCcomb, full covariance) and the 1580 Pantheon$+$
-SNe with full STAT$+$SYS covariance \cite{Brout2022}. In the official DR2
-file the Ly$\alpha$ pair is ordered $D_H$ before $D_M$, a known bookkeeping
-trap that we follow explicitly in the loader. The sampled cosmological
+\cite{Adame:2025dr2} (ALL\_GCcomb, full covariance; 13 observables including Ly$\alpha$)
+and the 1580 Pantheon$+$ SNe with full STAT$+$SYS covariance \cite{Brout2022}.
+In the official DR2 file the Ly$\alpha$ pair is ordered $D_H$ before $D_M$,
+a known bookkeeping trap that we follow explicitly in the loader. The sampled cosmological
 parameters are $(H_0,\omega_b,\omega_c,\tau,\ln10^{10}A_s,n_s,M)$ plus the
 official nuisance parameters; $\Omega_m$, $\sigma_8$, $S_8$ and $r_d$ are
 derived from CAMB. Both models were minimized with Cobaya BOBYQA
@@ -1746,7 +1736,8 @@ starts gave $\chi^2=4170.713$ and $4169.933$ for UV-HDE (dispersion $0.78$)
 and $4182.362$ and $4178.994$ for $\Lambda$CDM (dispersion $3.37$). Cross-seed
 runs with the same budget gave $4173.477$ (UV-HDE seeded from $\Lambda$CDM)
 and $4183.704$ ($\Lambda$CDM seeded from UV-HDE); the compatible range of the
-difference is $\Delta\chi^2\simeq-5.7$ to $-9.8$. The high-budget run
+difference is $\Delta\chi^2\simeq-5.7$ to $-9.8$. Since the cross-seeds used the
+same 2000-evaluation cap, they cannot certify convergence. The high-budget run
 ($10^5$ evaluations per start) was stopped before producing a final best fit
 and did not start the $\Lambda$CDM counterpart. The four historical DR1
 chains per model (30\% burn-in) are retained only as non-converged
@@ -1770,19 +1761,6 @@ $\Delta$ & $-4.216760$ & $+0.443439$ & $-2.436629$ & $-2.851083$ & $-4.844273$ &
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\noindent\textbf{Validation seal.} The corrected pipeline passes the internal
-checks: CAMB reproduces the implicit UV-HDE background to
-$\max|H_{\rm CAMB}/H_{\rm model}-1|=7.34\times10^{-6}$ over $0\le z\le10^4$
-and $|D_A^{\rm CAMB}(z_*)/D_A^{\rm model}(z_*)-1|=2.66\times10^{-6}$
-(\texttt{model\_in\_camb\_check.json}); doubling the CAMB accuracy parameters
-changes $\chi^2_{\rm total}$ by $0.101$ (UV-HDE) and $0.009$ ($\Lambda$CDM),
-both below the acceptance threshold $0.3$
-(\texttt{camb\_noise\_check.json}); the configuration diff between models is
-empty (\texttt{config\_diff.json}); the $w(a)$ table is regenerated at each
-point; and a single CAMB evaluation supplies the CMB spectra, $r_d$, $H(z)$
-for CC, the comoving distance for Pantheon$+$, and the BAO distances
-(\texttt{camb\_injection\_diagnosis.json}).
 
 \noindent\textbf{Honest caveat.} These are bounded minimizations (2000
 evaluations per start, two starts); the dispersions between starts are
@@ -1809,6 +1787,8 @@ used throughout this paper gives $\Delta\chi^2=-9.061$; the $-43.325$ value
 is the prior-inclusive posterior difference, not a normalization constant and
 not the likelihood-only comparison. The difference is dominated by the
 unequal prior penalties away from the Gaussian centres, not by the likelihood.
+
+\noindent\textbf{Prior penalties and convergence.} The minimizer was run with \texttt{ignore\_prior=true}, so the Gaussian nuisance priors do not enter the objective and the foreground/calibration fields are free to drift. The tabulated $\chi^2$ is therefore likelihood-only and differs from the official Planck convention, which includes those terms. At the DR2 minima the penalties are $-\ln p_{\rm prior}=33.246$ (UV-HDE) and $50.378$ ($\Lambda$CDM); since both models share identical nuisance priors, the 17.13 difference is not physics but a symptom of unequal convergence --- the $\Lambda$CDM minimum sits much farther from the Gaussian centres, consistent with its larger start-to-start dispersion (3.37 vs 0.78). Consequently $\Delta(-2\ln P)=-43.325$ must not be quoted as a model preference: it inflates the likelihood-only $-9.061$ by 34.26 through an optimizer artifact. A prior-inclusive re-minimization (\texttt{ignore\_prior=false}) is required before any posterior-based comparison.
 
 The improvement decomposes across likelihood blocks as
 $\Delta\chi^2_{\rm Planck}=-4.217$, $\Delta\chi^2_{\rm CC}=+0.443$,
@@ -1837,12 +1817,14 @@ for CC, the comoving distance for Pantheon$+$, and the BAO distances
 
 \paragraph{Evidence in a reduced stack.} A first Bayesian evidence estimate
 for the fixed branch (DVCH-IR) was obtained in a reduced stack (official DESI
-DR2 BAO $+$ CC $+$ compressed CMB, converged MCMC with $R-1\le0.005$):
-$\Delta\chi^2=-4.31$ and $\Delta\ln Z=2.3\pm0.4$ (Bayes factor $B\approx10$).
+DR2 BAO $+$ CC $+$ the $R$–$\ell_A$–$\omega_b$ compressed CMB, whose covariance
+is derived under $\Lambda$CDM, converged MCMC with $R-1<0.01$):
+$\Delta\chi^2=-4.31$ and $\Delta\ln Z=2.3\pm0.4$ (Bayes factor $B\approx10$;
+see \texttt{reduced\_stack\_evidence.json} for the archived output).
 The corresponding full-stack evidence remains to be computed. Profiling
 $(n,\beta)$ free in that reduced stack improves $\chi^2$ by only $1.6$ for
 two additional parameters and worsens AIC by $+2.4$, which supports fixing
-$n=1/3$, $\beta=1$; a full-stack look-elsewhere profile remains to be done.
+$n=1/3$, $\beta=1$ (see \texttt{reduced\_stack\_profile.json}); a full-stack look-elsewhere profile remains to be done.
 
 The resulting differences are
 $\Delta\chi^2=-9.061033$, $\Delta\mathrm{AIC}=-9.061033$, and
@@ -1915,8 +1897,9 @@ control is required to attribute the $\Delta\chi^2=-9.061$ to the UV-HDE
 dynamics rather than to the flexibility of a two-parameter extension.
 (ii) The full-stack Bayesian evidence for the fixed DVCH-IR branch is
 pending; the quoted $\Delta\ln Z=2.3\pm0.4$ ($B\approx10$) is from a reduced
-stack (official DESI DR2 BAO $+$ CC $+$ compressed CMB, converged MCMC with
-$R-1\le0.005$). (iii) A full-stack profile with $(n,\beta)$ free remains to
+stack (official DESI DR2 BAO $+$ CC $+$ the $R$–$\ell_A$–$\omega_b$ compressed CMB,
+whose covariance is derived under $\Lambda$CDM, converged MCMC with
+$R-1<0.01$). (iii) A full-stack profile with $(n,\beta)$ free remains to
 be done; the reduced-stack profile improves $\chi^2$ by only $1.6$ for two
 additional parameters and worsens AIC by $+2.4$, which supports fixing
 $n=1/3$, $\beta=1$.
@@ -2039,11 +2022,7 @@ $\Lambda$CDM and $w_0w_a$CDM is reported in
 Sec.~\ref{subsec:bayes_latetime}. For the fixed UV-HDE specialization, the
 corrected DR2 bounded minimizations give
 $\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-9.061$ with $\Delta k=0$
-(Sec.~\ref{subsec:uvhde_final}). This conditional
-information-criterion comparison does not account for choosing $n=1/3$ and
-$\beta=1$ after exploring their parameter space, is between bounded minima
-(not certified global; compatible range $-5.7$ to $-9.8$), and is not a
-substitute for a joint Bayesian evidence calculation.
+(Sec.~\ref{subsec:uvhde_final}).
 
 For clarity, the standard information criteria are
 \begin{equation}
@@ -2107,7 +2086,7 @@ the associated dynamical system, and confronts the model with late-time and
 CMB data. The interacting closure's earlier Planck-only likelihood-ratio
 result is not a global comparison, and no global joint minimization or
 complete $\delta Q\neq0$ perturbative CMB treatment is available for that
-model. The late-time fit of the free $(n,\beta)$ closure does not show a
+model. The late-time fit of the free $(n,\beta)$ closure (DR1) does not show a
 significant preference over $\Lambda$CDM after accounting for its additional
 parameters.
 
@@ -2231,12 +2210,9 @@ $\dot{\rho}_m + \dot{\rho}_\Lambda = -3H\rho_m$ isolates the exact transfer
 kernel. In dimensionless variables, the interaction rate
 $\tilde{Q} \equiv Q/(3H_0\Ecrit)$ becomes
 \begin{equation}
-\begin{aligned}
-\tilde{Q}(z) = &-\frac{E\,\Omega_\Lambda}{1 + n\frac{\Omega_\Lambda}{\Omega_m}}
-\Bigg[ n\\
-&-\frac{\beta}{1+\beta E^2}
-\left( \frac{4\Omr(1+z)^4 + 3\Omega_m}{3} \right) \Bigg]
-\end{aligned}
+\tilde{Q}(z)=-\frac{E\,\Omega_\Lambda}{1+n\,\Omega_\Lambda/\Omega_m}
+\left[n-\frac{\beta\left(4\Omega_{r0}(1+z)^4+3\Omega_m\right)}
+{3\left(1+\beta E^2\right)}\right]
 \end{equation}
 This derivation confirms that for $n>0$ and within the perturbative regime
 where the bracket remains positive, the transfer is predominantly from vacuum
