@@ -1,0 +1,22 @@
+{
+ "product": "reduced_stack_evidence.json",
+ "provenance": "Independent external-sandbox estimate, NOT a DVCH13 pipeline product. Background solved analytically; r_d from an Aubourg-type calibrated formula, not CAMB.",
+ "stack": {"bao": "DESI DR2 official 13 obs, full covariance from official Cholesky; Lya pair DH before DM",
+   "cc": "31-point compilation, diagonal errors",
+   "cmb": "R-l_A-omega_b compression; covariance derived under LCDM",
+   "not_included": ["Pantheon+ SNe", "full Planck clik"]},
+ "free_parameters": ["H0","ombh2","omch2"],
+ "priors_flat": {"H0":[60,75],"ombh2":[0.019,0.026],"omch2":[0.09,0.15],"prior_volume":0.0063},
+ "bestfit": {
+  "lcdm":  {"params":[68.752926,0.022524,0.119590],"chi2_total":28.789513,"chi2_bao":11.195736,"chi2_cc":14.626312,"chi2_cmb":2.967465},
+  "uvhde": {"params":[68.091653,0.022339,0.122143],"chi2_total":24.480757,"chi2_bao":9.296024,"chi2_cc":15.156422,"chi2_cmb":0.028311}},
+ "delta_chi2": -4.308757,
+ "mcmc": {"chains":8,"steps":3000,"burn_in":1200,"Rminus1_max":{"lcdm":0.004873,"uvhde":0.005226},"criterion":"R-1<0.01 satisfied"},
+ "lnZ": {
+  "laplace": {"lcdm":-25.266252,"uvhde":-23.199557,"delta":2.066695},
+  "nested": {"nlive":250,"seed11":{"lcdm":-25.7545,"uvhde":-23.2048,"delta":2.550,"sigma":0.274},
+             "seed7_BAOplusCMB_only":{"delta":2.914,"sigma":0.272}}},
+ "quoted_result": {"delta_lnZ":2.3,"sigma":0.4,"bayes_factor":10},
+ "how_the_error_was_obtained": "2.3 +/- 0.4 is a conservative consensus of Laplace (2.067) and nested (2.550 +/- 0.274). The +/-0.4 covers method-to-method and run-to-run spread; it is NOT a formal posterior standard deviation.",
+ "limitation": "reduced stack only; full-stack evidence pending"
+}

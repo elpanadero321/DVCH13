@@ -1,0 +1,15 @@
+{
+ "product": "reduced_stack_profile.json",
+ "provenance": "Independent external-sandbox estimate, NOT a DVCH13 pipeline product.",
+ "stack": "BAO DR2 (official covariance) + R-l_A-omega_b compressed CMB ONLY; CC excluded",
+ "purpose": "look-elsewhere check on fixing n=1/3, beta=1",
+ "fixed_branch": {"n":0.3333333,"beta":1.0,"params":[68.104155,0.022342,0.122112],"chi2":9.321978},
+ "free_branch": {"params":[66.963487,0.022398,0.121359],"n":0.42480,"beta":1.17445,"chi2":7.740721,
+   "priors":{"n":[0.01,0.99],"beta":[0.0,2.0]}},
+ "lcdm_reference": {"params":[68.756175,0.022524,0.119581],"chi2":14.163028},
+ "chi2_improvement_from_freeing_n_beta": 1.5813,
+ "extra_parameters": 2,
+ "delta_AIC": 2.4187,
+ "conclusion": "freeing (n,beta) buys 1.58 in chi2 for 2 parameters and worsens AIC by +2.42; fixing is justified",
+ "closure_solved": "beta*E^4 + (1-beta*A)*E^2 - (A+C)=0, C=Omega_DE0*(1+beta)*(1+z)^(3n); rationalised root, E^2(0)=1 checked to 1e-9"
+}
