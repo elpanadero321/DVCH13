@@ -891,7 +891,10 @@ Growth $\sigma_8/S_8$ & \texttt{dvch\_sigma8\_s8\_summary.csv} &
 Legacy DR1-chain posterior (not converged):
 $\sigma_{8,\mathrm{UV\text{-}HDE}}=0.817\pm0.006$,
 $S_{8,\mathrm{UV\text{-}HDE}}=0.829\pm0.010$; $\sigma_{8,\Lambda\mathrm{CDM}}=0.809\pm0.006$,
-$S_{8,\Lambda\mathrm{CDM}}=0.817\pm0.010$ &
+$S_{8,\Lambda\mathrm{CDM}}=0.817\pm0.010$ \\
+\textbf{DR2 best fit:} $\sigma_{8,\text{UV-HDE}}=0.819$,
+$S_{8,\text{UV-HDE}}=0.833$; $\sigma_{8,\Lambda\mathrm{CDM}}=0.805$,
+$S_{8,\Lambda\mathrm{CDM}}=0.808$ &
 Supersedes the earlier low-$z$ diagnostic $\sigma_{8}\simeq S_8\simeq0.745$ (historical). \\
 \textbf{SNe Pantheon$+$ (real)} & 1580 SNe ($z>0.01$, no calibrators), STAT$+$SYS cov.\ (\texttt{dvch\_vs\_lcdm\_real.py}) &
 Executed: $5.3\times10^4$ MCMC samples, $\ln Z$ by nested sampling &
@@ -1822,7 +1825,7 @@ is derived under $\Lambda$CDM, converged MCMC with $R-1<0.01$):
 $\Delta\chi^2=-4.31$ and $\Delta\ln Z=2.3\pm0.4$ (Bayes factor $B\approx10$;
 see \texttt{reduced\_stack\_evidence.json} for the archived output).
 The corresponding full-stack evidence remains to be computed. Profiling
-$(n,\beta)$ free in that reduced stack improves $\chi^2$ by only $1.6$ for
+$(n,\beta)$ free in the BAO+CMB subset of that stack (without CC) improves $\chi^2$ by only $1.6$ for
 two additional parameters and worsens AIC by $+2.4$, which supports fixing
 $n=1/3$, $\beta=1$ (see \texttt{reduced\_stack\_profile.json}); a full-stack look-elsewhere profile remains to be done.
 
@@ -1900,7 +1903,7 @@ pending; the quoted $\Delta\ln Z=2.3\pm0.4$ ($B\approx10$) is from a reduced
 stack (official DESI DR2 BAO $+$ CC $+$ the $R$–$\ell_A$–$\omega_b$ compressed CMB,
 whose covariance is derived under $\Lambda$CDM, converged MCMC with
 $R-1<0.01$). (iii) A full-stack profile with $(n,\beta)$ free remains to
-be done; the reduced-stack profile improves $\chi^2$ by only $1.6$ for two
+be done; the BAO+CMB subset profile (without CC) improves $\chi^2$ by only $1.6$ for two
 additional parameters and worsens AIC by $+2.4$, which supports fixing
 $n=1/3$, $\beta=1$.
 
