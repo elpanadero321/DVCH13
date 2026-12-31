@@ -55,6 +55,7 @@
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\cH}{\mathcal{H}}
+\newcommand{\EIR}{E^{2}_{\text{DVCH-IR}}}
 
 \makeatletter
 \newif\ifsnclass
@@ -891,7 +892,7 @@ Growth $\sigma_8/S_8$ & \texttt{dvch\_sigma8\_s8\_summary.csv} &
 Legacy DR1-chain posterior (not converged):
 $\sigma_{8,\mathrm{UV\text{-}HDE}}=0.817\pm0.006$,
 $S_{8,\mathrm{UV\text{-}HDE}}=0.829\pm0.010$; $\sigma_{8,\Lambda\mathrm{CDM}}=0.809\pm0.006$,
-$S_{8,\Lambda\mathrm{CDM}}=0.817\pm0.010$ \\
+$S_{8,\Lambda\mathrm{CDM}}=0.817\pm0.010$; \\
 \textbf{DR2 best fit:} $\sigma_{8,\text{UV-HDE}}=0.819$,
 $S_{8,\text{UV-HDE}}=0.833$; $\sigma_{8,\Lambda\mathrm{CDM}}=0.805$,
 $S_{8,\Lambda\mathrm{CDM}}=0.808$ &
@@ -913,6 +914,7 @@ $\chi^2_{\min,\mathrm{UV\text{-}HDE}}=4169.9327$, $\chi^2_{\min,\Lambda\mathrm{C
 $\Delta\chi^2=\Delta\mathrm{AIC}=\Delta\mathrm{BIC}=-9.0610$ with $\Delta k=0$.
 Bounded minima: dispersions $0.78$ (UV-HDE) and $3.37$ ($\Lambda$CDM),
 compatible range $\Delta\chi^2\simeq-5.7$ to $-9.8$; not certified global.
+This range is constructed by shifting the best-versus-best difference by each model's start-to-start dispersion: if $\Lambda$CDM improved by its full 3.37 the difference would be $-5.69$, and if UV-HDE improved by its full 0.78 it would be $-9.84$. It is a heuristic bracket, not a confidence interval.
 Historical DR1 chains (not converged): UV-HDE 145{,}549 samples, last saved
 $R-1=0.041949$, stop criterion not met; $\Lambda$CDM 147{,}205 samples,
 reached only the loose configured tolerance ($R-1=0.047580$ for means,
@@ -1125,8 +1127,8 @@ hence $\Gamma=0$ and $\delta Q=0$), Eq.~\eqref{eq:growth} reduces to the
 standard growth equation of general relativity on the modified background
 $H(z)$ of Eq.~\eqref{eq:uvhde_E2}; the interaction terms above are absent and
 the growth history is calculable directly from the background. Relative to
-$\Lambda$CDM on the same data, the linear growth factor differs by $+1.4\%$
-and the growth rate $f$ by $\pm1.3\%$ (computed at $\Omega_m=0.315$, $H_0=67.4$;
+$\Lambda$CDM at the same cosmological point (see Sec.~VII B), the linear growth factor differs by $+1.4\%$
+and the growth rate $f$ by $\pm1.3\%$ at $z=0$ (computed at $\Omega_m=0.315$, $H_0=67.4$;
 see \texttt{growth\_dvchir\_check.json} for the archived diagnostic). The $\delta Q$ discussion that follows
 concerns only the interacting closure and is not part of the fixed-branch
 comparison.
@@ -1657,10 +1659,10 @@ The numerically stable physical root of the algebraic Friedmann equation is
 \begin{equation}
 \boxed{
 \displaystyle
-E^2_{\mathrm{DVCH\text{-}IR}}(z)=
+\EIR(z)=
 \begin{cases}
-\dfrac{A(z)-1+D(z)}{2}, & A(z)\ge1,\\[1.2ex]
-\dfrac{2[A(z)+B(z)]}{1-A(z)+D(z)}, & A(z)<1 .
+\dfrac{A(z)-1+D(z)}{2}, & A(z)\ge1,\\[2ex]
+\dfrac{2\,[A(z)+B(z)]}{1-A(z)+D(z)}, & A(z)<1 .
 \end{cases}
 }
 \label{eq:uvhde_E2}
@@ -1687,7 +1689,7 @@ the single canonical no-ghost theorem discussed in
 Sec.~\ref{sec:quintessence_eff}; the evolution is shown in
 Fig.~\ref{fig:uvhde_wde}. The phenomenological Planck-density saturation term is
 \begin{equation}
-H^2(z)=H_0^2E^2_{\mathrm{DVCH\text{-}IR}}(z)\left[1-\epsilon_{\mathrm{Pl}}E^2_{\mathrm{DVCH\text{-}IR}}(z)\right],
+H^2(z)=H_0^2\,\EIR(z)\left[1-\epsilon_{\mathrm{Pl}}\,\EIR(z)\right],
 \label{eq:uvhde_H2}
 \end{equation}
 with
