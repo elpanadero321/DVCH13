@@ -1,0 +1,24 @@
+{
+  "model": "uvhde",
+  "dark_energy_model": "ppf",
+  "cs2": "assumed = 1",
+  "perturbation_prescription": "CAMB PPF with tabulated w(a)",
+  "bestfit_file": "/mnt/d/DVCH13-1/chains/uvhde_joint_dr2/uvhde_min.bestfit.txt",
+  "zstar": 1089.9152733025337,
+  "max_h_relative_difference_z_le_1e4": 7.33710476130689e-06,
+  "da_camb_Mpc": 12.724148193271638,
+  "da_model_Mpc": 12.724114307612775,
+  "da_relative_difference": 2.6631055054515684e-06,
+  "h_relative_by_z": {
+    "0.0": 0.0,
+    "1.0": -4.2211675704839635e-06,
+    "10.0": -3.205342087420071e-06,
+    "100.0": -4.333577343529349e-06,
+    "1000.0": -3.6377653696018086e-06,
+    "1089.921463429195": -3.6230511278878552e-06,
+    "10000.0": -8.606460099036539e-07
+  },
+  "h_check_passes": true,
+  "da_check_passes": true,
+  "verdict": "MODEL_PASSES_CAMB_BACKGROUND_AND_DA"
+}

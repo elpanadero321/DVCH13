@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\textwidth}{17cm}
+\setlength{\oddsidemargin}{-0.6cm}
+\setlength{\evensidemargin}{-0.6cm}
+\setlength{\textheight}{24cm}
+\setlength{\topmargin}{-1.5cm}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\texorpdfstring{\textbf{Comparación UV-HDE y $\Lambda$CDM}\\[0.3em]
+\large Análisis conjunto Planck + CC + BAO + Pantheon+}
+{Comparación UV-HDE y LambdaCDM: análisis conjunto Planck, CC, BAO y Pantheon+}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{Datos y métodos}
+
+\noindent\textbf{Estado de estos resultados.} Esta es una comparación
+histórica con DESI DR1 y la implementación de fondo anterior. No se ha vuelto
+a ajustar con la prescripción que incorpora las densidades de fotones y
+neutrinos de CAMB; los valores siguientes no son resultados de la
+implementación corregida.
+
+\noindent Los datos comprenden Planck 2018 TT/TE/EE, low-$\ell$, lowE y
+lensing; 31 cronómetros cósmicos (CC); 12 observables BAO de DESI DR1; y
+1580 supernovas Pantheon$+$. Se ejecutaron cuatro cadenas por modelo y los
+resúmenes posteriores usan un burn-in del 30\%. La comparación usa
+minimizaciones independientes con Cobaya.
+
+\section{Convergencia de las cadenas}
+
+\begin{itemize}
+  \item UV-HDE: 145{,}549 muestras aceptadas (36{,}634, 36{,}338,
+  36{,}123 y 36{,}454 por cadena). El último $R-1$ global guardado es
+  0.041949; el checkpoint marca la cadena como no convergida.
+  \item $\Lambda$CDM: 147{,}205 muestras aceptadas (36{,}720, 36{,}813,
+  36{,}899 y 36{,}773 por cadena). Cobaya marcó la cadena convergida bajo
+  sus umbrales configurados: $R-1=0.047580$ para medias y $0.090425$ para
+  límites.
+  \item Ninguna cadena alcanza el criterio más estricto $R-1<0.01$; las
+  incertidumbres posteriores deben interpretarse con cautela.
+\end{itemize}
+
+\section{Comparación de los mínimos UV-HDE y LambdaCDM}
+
+\subsection*{\texorpdfstring{$\chi^2_{\min}$ desglosado}{Chi2 minimo desglosado}}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Desglose de $\chi^2_{\min}$ por componente para ambos modelos minimizados.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Modelo & $\chi^2$ Planck & $\chi^2$ CC & $\chi^2$ BAO & $\chi^2$ Pantheon+ & $\chi^2$ Tardío & $\chi^2$ Total \\
+\midrule
+UV-HDE & 2758.228800 & 15.280329 & 12.507074 & 1386.386400 & 1414.173800 & 4172.402600 \\
+$\Lambda$CDM & 2760.370100 & 14.837326 & 17.425807 & 1388.016400 & 1420.279500 & 4180.649600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con $\Delta = \text{UV-HDE} - \Lambda\text{CDM}$ y $\Delta k = 0$:
+\begin{itemize}
+  \item $\Delta\chi^2 = \mathbf{-8.247000}$
+  \item $\Delta\mathrm{AIC} = \mathbf{-8.247000}$
+  \item $\Delta\mathrm{BIC} = \mathbf{-8.247000}$
+\end{itemize}
+
+UV-HDE presenta el mínimo nominal inferior en esta comparación de modelos
+fijos. Sin embargo, $n=1/3$ y $\beta=1$ se eligieron después de explorar esos
+parámetros, y esa selección a posteriori no está penalizada por $\Delta k=0$.
+El resultado no es una razón de evidencia bayesiana ni una preferencia
+definitiva por el modelo.
+
+\subsection*{\texorpdfstring{Parámetros: best-fit y media $\pm\ 1\sigma$}
+{Parametros: best-fit y media +/- 1 sigma}}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mejor ajuste (best-fit) y posteriores (media $\pm\ 1\sigma$, burn-in del 30\%) para ambos modelos.}
+\begin{tabular}{lrrrr}
+\toprule
+Parámetro & UV-HDE best-fit & $\Lambda$CDM best-fit & UV-HDE media $\pm\ 1\sigma$ & $\Lambda$CDM media $\pm\ 1\sigma$ \\
+\midrule
+$H_0$ & 68.080688 & 67.744064 & $67.974528 \pm 0.334521$ & $68.017626 \pm 0.377669$ \\
+$\Omega_m$ & 0.306806 & 0.309694 & $0.308597 \pm 0.004599$ & $0.306159 \pm 0.004939$ \\
+$\sigma_8$ & 0.819139 & 0.811170 & $0.817133 \pm 0.005973$ & $0.809075 \pm 0.005835$ \\
+$S_8$ & 0.828379 & 0.824171 & $0.828750 \pm 0.009862$ & $0.817320 \pm 0.009539$ \\
+$r_d$ & 147.292740 & 147.303990 & $147.189388 \pm 0.215796$ & $147.379204 \pm 0.215124$ \\
+$\omega_b$ & 0.022399 & 0.022410 & $0.022407 \pm 0.000134$ & $0.022480 \pm 0.000131$ \\
+$\omega_c$ & 0.119160 & 0.119072 & $0.119520 \pm 0.000848$ & $0.118496 \pm 0.000830$ \\
+$\tau$ & 0.054695 & 0.054804 & $0.053035 \pm 0.006877$ & $0.058213 \pm 0.007140$ \\
+$n_s$ & 0.967056 & 0.967624 & $0.966472 \pm 0.003606$ & $0.968990 \pm 0.003670$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

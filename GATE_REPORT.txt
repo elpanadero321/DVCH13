@@ -1,0 +1,3402 @@
+
+========================================================================
+G0 ENTORNO
+========================================================================
+python 3.14.4 | Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+numpy 2.3.5
+scipy 1.16.3
+camb 2.0.4
+cobaya 3.6.2
+getdist 1.7.7
+pybobyqa 1.5.0
+
+========================================================================
+G1 INVENTARIO / PROCEDENCIA
+========================================================================
+2026-12-25T09:31:17.224417  23612af45bb4125f       4433  chains/uvhde_joint_dr2/lcdm_cross_seed_from_uvhde.bestfit
+2026-12-25T09:31:17.218414  3dda4332fe30f96b       1668  chains/uvhde_joint_dr2/lcdm_cross_seed_from_uvhde.bestfit.txt
+2026-12-25T08:02:45.464748  edb2bbf018ad58e9       4432  chains/uvhde_joint_dr2/lcdm_min.bestfit
+2026-12-25T08:02:45.438748  8aa8c3222748dcdc       1668  chains/uvhde_joint_dr2/lcdm_min.bestfit.txt
+2026-12-25T09:43:14.216188  804c89ffa19dc32c       4433  chains/uvhde_joint_dr2/uvhde_cross_seed_from_lcdm.bestfit
+2026-12-25T09:43:14.185190  c345df806b6afdcc       1668  chains/uvhde_joint_dr2/uvhde_cross_seed_from_lcdm.bestfit.txt
+2026-12-25T05:14:37.337996  09581ac52f9ab619       4433  chains/uvhde_joint_dr2/uvhde_min.bestfit
+2026-12-25T05:14:37.331020  08ff1d8f1292b640       1668  chains/uvhde_joint_dr2/uvhde_min.bestfit.txt
+2026-12-24T03:02:17.411675  3a9ef7990d3be984        413  chains/uvhde_joint_full/final_bestfit_parameters.csv
+2026-12-16T06:39:04.564250  506dc13a3b719fcb       4432  chains/uvhde_joint_full/lcdm_min.bestfit
+2026-12-16T06:39:04.531252  8169c15bc4b0f5f2       1668  chains/uvhde_joint_full/lcdm_min.bestfit.txt
+2026-12-12T19:15:11.181931  4af4073aeaf34fe7       4432  chains/uvhde_joint_full/uvhde_min.bestfit
+2026-12-12T19:15:11.173184  340f16bc0656959f       1668  chains/uvhde_joint_full/uvhde_min.bestfit.txt
+2026-12-25T15:59:22.842152  dc49966213b47c4b        366  chains/uvhde_joint_dr2/HIGH_BUDGET_STATUS.json
+2026-12-25T14:04:55.199308  e42b0b07aac1f2c4       4624  chains/uvhde_joint_dr2/camb_injection_diagnosis.json
+2026-12-25T14:06:24.275077  7f111f9ebdf8a967       2078  chains/uvhde_joint_dr2/camb_noise_check.json
+2026-12-25T14:04:47.335778  89ed1e46bac48575      15815  chains/uvhde_joint_dr2/config_diff.json
+2026-12-25T14:05:16.223623  5e6433694bd2878b        827  chains/uvhde_joint_dr2/model_in_camb_check.json
+2026-12-24T03:02:17.440672  50b14237c2f281c9        877  chains/uvhde_joint_full/final_model_comparison.json
+2026-12-16T05:39:47.495787  f48ea34e11d94419       1492  chains/uvhde_joint_full/lcdm_final_stats.json
+2026-12-11T09:51:35.880112  668debb3f2ccd89e        616  chains/uvhde_joint_full/preflight_lcdm.json
+2026-12-11T09:51:21.766666  3f8c125154f2d2ed       1641  chains/uvhde_joint_full/preflight_uvhde.json
+2026-12-12T15:19:07.902979  97c04573f7993557       1501  chains/uvhde_joint_full/uvhde_final_stats.json
+
+========================================================================
+G2 CONFIG / PATRONES
+========================================================================
+
+-- alpha_free_min.minimize.updated.yaml
+  411: max_evals: 1e6d
+  412: best_of: 2
+
+-- alpha_joint_free_min.minimize.updated.yaml
+  420: max_evals: 1e6d
+  421: best_of: 2
+
+-- alpha_joint_lcdm_min.minimize.updated.yaml
+  411: max_evals: 1e6d
+  412: best_of: 2
+
+-- alpha_lcdm_min_free.minimize.updated.yaml
+  402: max_evals: 1e6d
+  403: best_of: 2
+
+-- notrans_cmb_only_min.minimize.input.yaml
+   63: beta:
+
+-- notrans_cmb_only_min.minimize.updated.yaml
+   17: - beta
+  126: beta:
+  429: max_evals: 1e6d
+  430: best_of: 2
+
+-- notrans_free_min.minimize.input.yaml
+   63: beta:
+
+-- notrans_free_min.minimize.updated.yaml
+   17: - beta
+  126: beta:
+  429: max_evals: 1e6d
+  430: best_of: 2
+
+-- notrans_joint.yaml
+   26: beta:
+
+-- uvhde_joint.yaml
+    4: output_params: [Om, sigma8, S8, rd, chi2_planck, chi2_cc, chi2_bao, chi2_sne, chi2_late, chi2_total]
+   46: chi2_bao:
+   47: latex: \chi^2_{\rm BAO}
+   65: output: chains/uvhde_joint_dr2/uvhde
+
+-- GATE_ALL.py
+   33: pat = re.compile(r"max_evals|best_of|\b2000\b|dr1|dr2|desi|bao|Q\s*=\s*0|beta|accuracyboost|lmax|kmax", re.I)
+
+-- alpha_cobaya_planck.py
+   71: lmax=2508, lens_potential_accuracy=1,
+   77: a = np.geomspace(1e-5, 1.0, 2000)
+   97: params, lmax=2508, CMB_unit="muK", raw_cl=True
+   99: lens = results.get_lens_potential_cls(lmax=2500, raw_cl=True)
+  102: lmax = tuple(int(x) for x in component.lmax)
+  112: names = ("pp", "tt", "ee", "bb", "te", "tb", "eb") if len(lmax) > 6 else (
+  117: for name, max_l in zip(names, lmax)
+
+-- alpha_general_fit.py
+  333: # BAO
+  334: for tracer, z, obs_list, corr in dvr.desi_data:
+  384: out.append([Om, H0, M, x, -x, rd])       # regimen tipo DESI
+  507: print("Cargando datos reales (Pantheon+ / DESI DR1 / CC)...")
+  510: f"{sum(len(d[2]) for d in dvr.desi_data)} BAO, "
+  525: n_data = (len(sne[0]) + sum(len(d[2]) for d in dvr.desi_data)
+
+-- alpha_model_fit.py
+  148: # BAO (igual que chi2_bao)
+  149: for tracer, z, obs_list, corr in dvr.desi_data:
+  279: print("Cargando datos reales (Pantheon+ / DESI DR1 / CC)...")
+  282: f"{sum(len(d[2]) for d in dvr.desi_data)} BAO, "
+  312: n_data = len(sne[0]) + sum(len(d[2]) for d in dvr.desi_data) + len(dvr.cc_data)
+
+-- bayes_factor_real.py
+    4: # (Pantheon+ cortada + DESI DR1 con correlaciones + CC de 31 puntos),
+
+-- bootstrap_r1.py
+   11: files = sorted(glob.glob('/mnt/d/DVCH13-1/dvch_prod_widebeta.[0-9]*.txt'))
+
+-- chi2_dvch.py
+    9: files = sorted(glob.glob(os.path.join(_HERE, "dvch_prod_widebeta5.[0-9]*.txt")))
+   39: print(f"  H0={data[k_total, i['H0']]:.3f}  DVCH_n={data[k_total, i['DVCH_n']]:.4f}  DVCH_beta={data[k_total, i['DVCH_beta']]:.4f}")
+   44: print(f"  H0={data[k_chi2, i['H0']]:.3f}  DVCH_n={data[k_chi2, i['DVCH_n']]:.4f}  DVCH_beta={data[k_chi2, i['DVCH_beta']]:.4f}")
+
+-- chi2_w0wa.py
+   15: subsets=("cc", "bao", "sne"))
+   19: print("optimizando chi2_min de w0waCDM (CC+BAO+SNe reales)...")
+
+-- cmb_minimize_compare.py
+    5: - dvch_lcdm_min_free.bestfit   (LCDM, n=0, beta=0)
+    6: - dvch_dvch_free_min.bestfit   (DVCH, n y beta libres)
+    8: El LCDM anidado (n=0, beta=0) a traves del CAMB parcheado es EXACTAMENTE
+    9: LCDM (la cerradura con n=beta=0 da U=1 y x ~ (1+z)^3 con precision de
+   13: chi2_min LCDM = 2766.81, chi2_min DVCH = 2780.85 (n=0.097, beta=0.101)
+   62: for name, res in (("LCDM (n=0, beta=0)", lcdm), ("DVCH (n, beta libres)", dvch)):
+   71: beta_best = dvch[1].get("DVCH_beta")
+   73: print(f"  Mejor ajuste DVCH: n = {n_best}, beta = {beta_best}")
+   84: print("\n  El LCDM anidado (n=0, beta=0) a traves del CAMB parcheado es")
+
+-- cmb_npoint_check.py
+    3: El CMB excluye el (n, beta) que prefiere la expansion?
+    6: 1) evaluar chi2_CMB en el best-fit de LCDM (n=0, beta=0) ya encontrado;
+    7: 2) evaluar chi2_CMB en el (n, beta) del best-fit de la expansion (leido
+   10: 3) reajustar la cosmologia + nuisance localmente con n, beta fijos ->
+   31: """Lee (n, beta) del best-fit tardio del CSV de resultados.
+   33: Se puede sobreescribir con las variables de entorno DVCH_N / DVCH_BETA
+   37: beta_env = os.environ.get("DVCH_BETA")
+   38: if n_env is not None and beta_env is not None:
+   39: return float(n_env), float(beta_env)
+   46: for key in ("n", "beta"):
+   52: return out["n"], out["beta"]
+   84: def chi2_cmb(cosmo, n, beta):
+   87: lp = planck_loglike(DVCH_n=n, DVCH_beta=beta, **kwargs)
+   91: n_fix, beta_fix = load_late_time_bestfit()
+   92: print(f"\nBest-fit tardio: n = {n_fix:.4f}, beta = {beta_fix:.4f}")
+   94: print("\n=== Chequeo rapido (misma cosmologia, solo cambio n y beta) ===")
+   96: print(f"  LCDM (n=0,     beta=0)    : chi2 = {c0:.2f}")
+   97: c1 = chi2_cmb(COSMO_LCDM, n_fix, beta_fix)
+   98: print(f"  DVCH (n={n_fix:.3f}, beta={beta_fix:.3f}): chi2 = {c1:.2f}")
+  103: "n": n_fix, "beta": beta_fix, "chi2_lcdm": c0, "chi2_dvch_fixed_point": c1,
+  112: print("Con n, beta del best-fit tardio el fondo da H(z) -10..-15% y")
+  115: print("n/beta se pueden sobreescribir con DVCH_N/DVCH_BETA (variantes).")
+
+-- cmb_npoint_profile.py
+    2: """Perfil de chi2 del CMB en el plano (n, beta) a cosmologia+nuisance fijos.
+   47: GRID_BETA = [0.0, 0.53, 1.1]
+   50: def chi2_cmb(n, beta):
+   54: return -2.0 * planck_loglike(DVCH_n=n, DVCH_beta=beta, **kwargs)
+   58: print(f"  (sin convergencia a n={n}, beta={beta}: {type(exc).__name__})")
+   63: print("Perfil chi2(n, beta) a cosmologia+nuisance del mejor ajuste LCDM")
+   65: for beta in GRID_BETA:
+   67: c2 = chi2_cmb(n, beta)
+   68: rows.append((n, beta, c2))
+   69: print(f"  n={n:5.3f} beta={beta:4.2f}: chi2 = "
+   74: w.writerow(["n", "beta", "chi2_fixed_cosmology"])
+   79: print(f"\nchi2(LCDM, n=0 beta=0) = {base:.2f}")
+   80: for n, beta, c2 in rows:
+   82: print(f"  n={n} beta={beta}: delta chi2 = {c2-base:+.1f}")
+
+-- compensado_scan.py
+  371: for tracer, z, obs_list, corr in dvr.desi_data:
+
+-- cross_seed_uvhde_joint.py
+    1: """Cross-seed DR2 UV-HDE and LCDM minimizations."""
+   14: RUN_DIR = ROOT / "chains" / "uvhde_joint_dr2"
+   39: os.environ["UVHDE_MINIMIZE_MAX_EVALS"] = os.environ.get(
+   40: "UVHDE_MINIMIZE_MAX_EVALS", "2000"
+   72: if args.max_evals <= 0:
+   74: os.environ["UVHDE_MINIMIZE_MAX_EVALS"] = str(args.max_evals)
+   75: os.environ["UVHDE_BEST_OF"] = str(args.best_of)
+
+-- diagnose_camb_injection.py
+   14: RUN_DIR = ROOT / "chains" / "uvhde_joint_dr2"
+  131: "BAO_source": "results.h_of_z and comoving_radial_distance",
+
+-- diff_configs.py
+   11: OUT = ROOT.parent / "chains" / "uvhde_joint_dr2" / "config_diff.json"
+   18: ROOT.parent / "chains" / "uvhde_joint_dr2" / f"{model}_config_check"
+
+-- dvch_boltzmann_backend.py
+   21: - Sin interacción oscura (Q = 0).
+
+-- dvch_camb_background.py
+    2: """Numerical fixed beta=1 conserved-fluid background provider for CAMB/CLASS.
+    9: Model: fixed beta=1 conserved-fluid branch (legacy UV-HDE label), plus the
+   26: """Parameters for the fixed beta=1 conserved-fluid branch.
+   30: n=1/3, beta=1 are fixed internally (not free parameters).
+
+-- dvch_camb_crosscheck.py
+    4: En el límite n -> 0 y beta -> 0 la cerradura DVCH reproduce exactamente un
+   33: BETA_LIMIT = 0.0      # beta -> 0
+   41: n=N_LIMIT, beta=BETA_LIMIT, H0=H0,
+   81: axes[0].plot(Z, h_dvch, label="DVCH (n,beta→0)", lw=2)
+
+-- dvch_camb_patch_check.py
+   39: for n, beta in ((0.2, 1e-4), (0.42, 0.53), (0.5175, 1.1036), (0.8, 1.5)):
+   40: p = camb.set_params(**base, DVCH_flag=True, DVCH_n=n, DVCH_beta=beta)
+   45: print(f"  n={n:6.4f} beta={beta:7.4f}: max|dH|/H = {rel:.3e}")
+   54: print(out.stderr[-2000:])
+
+-- dvch_camb_patch_verify.py
+    6: (n, beta). Sin neutrinos (num_nu_massless=0) para que Omega_r coincida
+   18: def closure(x, z, om_m0, om_l0, om_r0, n, beta):
+   21: if beta <= 0:
+   24: A = base * (1.0 + beta)
+   26: bq = 1.0 - beta * B
+   27: e2 = (-bq + np.sqrt(bq * bq + 4.0 * beta * (A + B))) / (2.0 * beta)
+   28: vac = A / (1.0 + beta * e2)
+   38: bq = 1.0 - beta * C
+   39: e2 = (-bq + np.sqrt(max(bq * bq + 4.0 * beta * (C + K), 0.0))) / (2.0 * beta)
+   40: vac = om_l0 + S * (A / (1.0 + beta * e2) - om_l0)
+   44: def reference_e2(zs, om_m0, om_l0, om_r0, n, beta):
+   47: e2, vac = closure(x, z, om_m0, om_l0, om_r0, n, beta)
+   49: dvac_de2 = -om_l0 * x ** n * (1.0 + beta) * beta / (1.0 + beta * e2) ** 2
+   68: e2, _ = closure(m / om_m0, z, om_m0, om_l0, om_r0, n, beta)
+   94: for n, beta in ((0.2, 1e-4), (0.42, 0.53), (0.5175, 1.1036), (0.8, 1.5)):
+   95: p = make_params(DVCH_flag=True, DVCH_n=n, DVCH_beta=beta)
+   99: e2_ref = reference_e2(zs, om_m0, om_l0, om_r0, n, beta)
+  102: print(f"  n={n:6.4f} beta={beta:7.4f}: max|dE2|/E2 = {rel:.3e} "
+
+-- dvch_cobaya_planck.py
+   68: DVCH_beta: float,
+   79: lmax=2508,
+   82: DVCH_beta=DVCH_beta,
+   86: params, lmax=2508, CMB_unit="muK", raw_cl=True
+   88: lens = results.get_lens_potential_cls(lmax=2500, raw_cl=True)
+   91: lmax = tuple(int(x) for x in component.lmax)
+  101: names = ("pp", "tt", "ee", "bb", "te", "tb", "eb") if len(lmax) > 6 else (
+  106: for name, max_l in zip(names, lmax)
+  149: DVCH_beta: float,
+  157: H0, ombh2, omch2, tau, ln10As, ns, DVCH_n, DVCH_beta, **nuisance
+
+-- dvch_colab_simple.py
+   10: - Sin interacción oscura (Q = 0).
+  232: f"$Q=0$ (no dark interaction), $w_{{\\rm eff}} > -1$ throughout"
+
+-- dvch_double_slit.py
+   82: BETA_CMB = 0.101         # v2 CMB best-fit beta (n=0.097, beta=0.101)
+  109: # Material set for the multi-material discriminating design (densities, kg/m^3)
+  135: m_dvch = H0 / np.sqrt(BETA_CMB)      # M_DVCH = H0/sqrt(beta)  [s^-1]
+  138: ratio = (H0 / m_dvch) ** 2       # = beta
+  142: #     I/M_DVCH^2 = beta * sqrt(K)/(H0/c)^2 ,
+  148: ratio = BETA_CMB * np.sqrt(k) / (H0 / C) ** 2
+  194: print(f"  M_DVCH = H0/sqrt(beta) = {H0/np.sqrt(BETA_CMB)/H0:.1f} x H0")
+  457: # 5b. Multi-material design: measure n independently of the unknown coupling
+  463: print("Multi-material design: phase ratios are independent of the unknown")
+  466: ratio_design = {}
+  471: ratio_design[name] = row
+  474: r_gas = ratio_design["gas cell (STP)"]
+  475: r_au = ratio_design["Au"]
+  512: "the laboratory bound above, plus a discriminating DESIGN: ratios of the",
+  560: "curvature_factor_expansion_beta0p101": sup_exp,
+  561: "curvature_factor_kretschmann_beta0p101": sup_k,
+  611: "multimaterial_design": {
+  616: for k, v in ratio_design.items()},
+
+-- dvch_full_mcmc_pipeline.py
+    5: Joint Cosmic Chronometers + DESI DR1 BAO likelihood, sampled with emcee
+   59: # ---- DESI DR1 BAO (Tabla 1 oficial, arXiv:2404.03002) ----
+   60: desi_data = [
+  115: for z_i, val, obs_type, sigma in desi_data:
+  152: for z_i, val, obs_type, sigma in desi_data:
+  296: n_data = len(cc_data) + len(desi_data)
+
+-- dvch_growth_diagnostic.py
+    6: Uses the exact algebraic UV-HDE background and standard gravity (mu=1, Q=0).
+
+-- dvch_marginal_planck.py
+   41: "H0", "ombh2", "omch2", "tau", "ln10As", "ns", "DVCH_n", "DVCH_beta",
+   45: def _spectra_blocks(spectra: np.ndarray, lens: np.ndarray, lmax: tuple):
+   46: """Blocks of the theory vector for a clik component with the given lmax."""
+   52: order = ("pp", "tt", "ee", "bb", "te", "tb", "eb") if len(lmax) > 6 else (
+   55: [by_name[n][: m + 1] for n, m in zip(order, lmax) if m >= 0]
+  115: As=As, ns=theta[5], lmax=2508,
+  116: DVCH_flag=True, DVCH_n=theta[6], DVCH_beta=theta[7],
+  120: params, lmax=2508, CMB_unit="muK", raw_cl=True
+  122: lens = results.get_lens_potential_cls(lmax=2500, raw_cl=True)
+  135: lmax = tuple(int(x) for x in self._components[0].lmax)
+  136: return _spectra_blocks(spectra, lens, lmax)
+  167: def logp(self, H0, ombh2, omch2, tau, ln10As, ns, DVCH_n, DVCH_beta) -> float:
+  169: [H0, ombh2, omch2, tau, ln10As, ns, DVCH_n, DVCH_beta], dtype=float
+  190: #   Q = 0.5 H + P^{-1},  linear term  -0.5 g.
+  193: Q = 0.5 * self._H + self._P_inv
+  202: lmax = tuple(int(x) for x in comp.lmax)
+  203: blocks = _spectra_blocks(spectra, lens, lmax)
+  221: H0, ombh2, omch2, tau, ln10As, ns, DVCH_n, DVCH_beta
+  228: H0, ombh2, omch2, tau, ln10As, ns, DVCH_n, DVCH_beta
+
+-- dvch_mcmc_convergence.py
+    4: local DVCH BAO+chronometer likelihood and reports convergence diagnostics.
+   17: beta_fixed = 1.0e-4
+   35: # DESI BAO ilustrativo (subset de la Tabla 1 de DR1 sin correlaciones, solo
+   38: desi_data = [
+   55: OL_z = OL * (Om_z / Om)**n * (1.0 + beta_fixed) / (1.0 + beta_fixed * E2)
+   72: for z, val, obs_type, sigma in desi_data:
+  239: fig.suptitle('DVCH MCMC Convergence Diagnostic (BAO + Chronometers)',
+
+-- dvch_mcmc_extended_convergence.py
+    5: 2000 pasos) produce R-hat > 1.01 en algunos parámetros.  Este script NO
+   31: N_BURN = 2000
+   53: names = ["Om", "n", "beta", "H0"]
+
+-- dvch_modified_boltzmann_solver.py
+   23: beta_fid = 1.0e-4
+  131: # Simplified transfer function (Eisenstein-Hu-like, no BAO wiggles for diagnostic)
+  132: k_eq = 0.01  # equality scale h/Mpc
+
+-- dvch_perturbations.py
+   10: No dark interaction (Q = 0), standard matter and radiation conservation.
+   34: """Return (delta_m', theta_m') for standard gravity (mu=1, Q=0).
+
+-- dvch_planck_clik_smoke.py
+   36: dvch_beta: float,
+   55: lmax=2508,
+   58: DVCH_beta=dvch_beta,
+   62: lmax=2508,
+   93: dvch_beta=1.0e-4,
+
+-- dvch_posteriors.py
+   29: for prefix, label in [('dvch_prod_widebeta5', 'FINAL (5 cadenas, CONVERGIDA)'),
+   30: ('backup_r1_0.19/dvch_prod_widebeta', 'VIEJA 4 cadenas (28k)')]:
+   36: for p in ['DVCH_n', 'DVCH_beta', 'H0', 'ombh2', 'omch2', 'ns', 'tau', 'ln10As']:
+   44: # Prior de DVCH_n y DVCH_beta para comparar
+   47: print("  DVCH_beta: uniforme [0, 1.0]")
+
+-- dvch_realdata_diagnostics.py
+   37: for key in ("Om", "H0", "n", "beta"):
+   46: def build_background(Om, n, beta, H0, zmax=2.0, nz=401):
+   49: matter = m._integrate_dvch_matter(Om, n, beta, z)
+   55: e2, vacuum = m._dvch_closure(float(mi), float(zi), Om, n, beta, OL)
+   59: n - beta * (4.0 * rad + 3.0 * mi) / (3.0 * (1.0 + beta * e2)))
+  102: f"n={best['n']:.4f} beta={best['beta']:.4f}")
+  104: bg = build_background(best["Om"], best["n"], best["beta"], best["H0"])
+  137: "Om_bestfit", "H0_bestfit", "n_bestfit", "beta_bestfit"],
+  143: f"{best['n']:.4f}", f"{best['beta']:.4f}"],
+
+-- dvch_robustness_scan.py
+    3: DVCH robustness scan over (n, beta) parameter space.
+   22: def solve_background(n, beta, z_array):
+   34: OL_z = Omega_L0 * (Om_z / Omega_m0)**n * (1.0 + beta) / (1.0 + beta * E2)
+   40: OL_z = Omega_L0 * (Om_z / Omega_m0)**n * (1.0 + beta) / (1.0 + beta * E2)
+   43: dOL_dE2 = -Omega_L0 * (Om_z / Omega_m0)**n * (1.0 + beta) * beta / (1.0 + beta * E2)**2
+   79: OL_z = Omega_L0 * (Om_arr[i] / Omega_m0)**n * (1.0 + beta) / (1.0 + beta * E2)
+   91: bracket = n - beta * (4.0 * Omega_r0 * (1.0 + z_array)**4 + 3.0 * Om_arr) / (3.0 * (1.0 + beta * E2_arr))
+  150: beta_values = np.logspace(-6, -1, 17)
+  154: total = len(n_values) * len(beta_values)
+  157: for beta_val in beta_values:
+  158: res = solve_background(n_val, beta_val, z_scan)
+  162: "beta": beta_val,
+  187: "n_range", "beta_range", "median_zt", "largest_Qtilde"],
+  200: make_figure(df, n_values, beta_values, viable_count, total)
+  203: def make_figure(df, n_values, beta_values, viable_count, total):
+  208: grid = np.zeros((len(beta_values), len(n_values)))
+  209: for i, b in enumerate(beta_values):
+  211: row = df[(df["beta"] == b) & (df["n"] == nval)]
+  217: extent=[n_values[0], n_values[-1], np.log10(beta_values[0]),
+  218: np.log10(beta_values[-1])], origin='lower')
+  220: ax.set_ylabel(r'$\log_{10}\beta$')
+  232: sc = ax2.scatter(viable_df["n"], np.log10(viable_df["beta"]),
+  236: ax2.set_ylabel(r'$\log_{10}\beta$')
+
+-- dvch_theory.py
+    7: rho_Lambda = rho_Lambda0 * (rho_m / rho_m0)**dvch_n * (1 + dvch_beta) / (1 + dvch_beta * E**2),
+   15: * [dvch_n - dvch_beta (4 Omega_r + 3 Omega_m) / (3 (1 + dvch_beta E**2))].
+   44: dvch_beta: float = 1.0e-4
+   83: if self.dvch_beta < 0.0:
+   84: raise ValueError("dvch_beta must be non-negative.")
+  103: * (1.0 + params.dvch_beta)
+  104: / (1.0 + params.dvch_beta * E2)
+  136: bracket = params.dvch_n - params.dvch_beta * (
+  138: ) / (3.0 * (1.0 + params.dvch_beta * E2))
+  257: parser.add_argument("--dvch-beta", type=float, default=defaults.dvch_beta)
+  270: dvch_beta=args.dvch_beta,
+
+-- dvch_verify_doc_numbers.py
+   33: for p in ["Om", "n", "beta", "H0"]:
+
+-- dvch_vs_lcdm_real.py
+    7: - DESI DR1 BAO: Tabla 1 oficial de arXiv:2404.03002 (DESI Collaboration
+   10: observables BAO.
+   13: y z=2.34 (BOSS Lyman-alpha) por no ser cronometros (cuentan BAO dos
+   17: estandar, Q = 0). La energia oscura tiene una evolucion no trivial
+   21: n=1/3 y beta=1 estan fijados internamente.
+   59: # --- DESI DR1 BAO: Tabla 1 oficial (arXiv:2404.03002) ---
+   60: desi_data = [
+  173: def chi2_bao(Om, H0, rd, model):
+  174: """Chi2 BAO con la covarianza D_M/r_d - D_H/r_d de cada trazador."""
+  182: for tracer, z, obs_list, corr in desi_data:
+  229: + chi2_bao(Om, H0, rd, model)
+  329: print(f"  DESI DR1 BAO: {sum(len(d[2]) for d in desi_data)} observables "
+  330: f"en {len(desi_data)} trazadores")
+  333: n_cc, n_bao, n_sne = len(cc_data), sum(len(d[2]) for d in desi_data), len(sne[0])
+  334: n_data = n_cc + n_bao + n_sne
+
+-- inspect_camb_accuracy.py
+    6: if "Boost" in name or "Accuracy" in name or "Kmax" in name:
+
+-- make_result_figures.py
+    6: #  (3) residuales (CC, DESI BAO, Pantheon+) del mejor ajuste de cada modelo
+   41: dvch = np.load(os.path.join(BASE, "dvch_real_chain_dvch.npy"))   # Om,H0,M,n,beta,rd
+   43: labels = [r"$\Omega_m$", r"$H_0$", r"$M$", r"$n$", r"$\beta$"]
+   54: ax.axis("off")  # LCDM no tiene (n, beta)
+   57: if i < 3:  # (n, beta) solo existen en DVCH
+   84: r" + DESI DR1 BAO + CC, real data)", fontsize=12)
+  107: ax.set_title(r"Bayesian evidence on Pantheon$+$ + DESI DR1 BAO + CC (real data)",
+  139: model_p(model, "beta"))
+  152: # BAO
+  157: (model_p(model, "n"), model_p(model, "beta")) if model == "dvch" else None)
+  161: for tracer, z, obs_list, corr in m.desi_data:
+  178: ax2.set_ylabel(r"$\Delta_{\rm BAO} / \sigma$")
+  179: ax2.set_title("DESI DR1 BAO Residuals (Tabla 1)")
+  188: (model_p(model, "n"), model_p(model, "beta")) if model == "dvch" else None)
+  213: fig.suptitle("DVCH Late-Time Residual Diagnostics (CC + DESI BAO + Pantheon$+$)",
+
+-- make_uvhde_final_figures.py
+   39: # Residuals: CC, DESI DR1 BAO, Pantheon+
+   68: for tracer, ztr, obs_list, corr in m.desi_data:
+   85: ax.set_title("DESI DR1 BAO (12 observables: circles $D_M$, triangles $D_H$, open squares $D_V$)")
+  114: fig.suptitle("Final joint-fit residuals: UV-HDE vs $\\Lambda$CDM (Planck+CC+BAO+Pantheon+)",
+
+-- model_comparison.py
+    7: #   chi2_min LCDM = 2766.81  (n=0, beta=0: LCDM puro a traves del CAMB
+    9: #   chi2_min DVCH = 2780.85  (n=0.097, beta=0.101)
+   22: n_best, beta_best = 0.097, 0.101
+   25: k_dvch = 26  # + DVCH_n, DVCH_beta
+   30: print(f"  LCDM (n=0, beta=0):  chi2_min = {chi2_lcdm:.2f}  ({k_lcdm} params)")
+   31: print(f"  DVCH (n, beta lib.): chi2_min = {chi2_dvch:.2f}  ({k_dvch} params)")
+   32: print(f"  mejor ajuste DVCH: n = {n_best}, beta = {beta_best}")
+   45: print("  mejor ajuste LCDM, el coste crece muy bruscamente con n y beta:")
+   47: print("    (beta=0); con beta=0.53 el coste base ya es > +4e4. En la")
+   48: print("    mediana tardia (n=0.518, beta=1.104): dChi2 ~ +5.9e4.")
+
+-- package_dvch.py
+   49: "realdata/desi_dr1.py",
+
+-- posterior_wideprior.py
+    2: # Posterior de n y beta con prior ENSANCHADO (n en [0.01, 0.99]).
+   27: for p in ['DVCH_n', 'DVCH_beta']:
+
+-- r1_analysis.py
+    6: files = sorted(glob.glob('/mnt/d/DVCH13-1/dvch_prod_widebeta5.[0-9]*.txt'))
+
+-- r1_final.py
+    4: files = sorted(glob.glob('/mnt/d/DVCH13-1/dvch_prod_widebeta5.[0-9]*.txt'))
+
+-- run_alpha_joint.py
+    1: """Paso 0 (completo): ajuste CONJUNTO Planck + DESI DR1 BAO + Pantheon+ + CC
+    6: + chi2_BAO(DESI DR1, D_M/r_d y D_H/r_d con r_d del CAMB)
+   72: """chi2 de CC + DESI BAO + Pantheon+ usando el fondo del CAMB ppf."""
+   84: # --- DESI DR1 BAO (D_M/r_d, D_H/r_d) ---
+   85: for tracer, z, obs_list, corr in dvr.desi_data:
+
+-- run_dvch_cobaya_full_highl.py
+  192: "H0", "ombh2", "omch2", "tau", "ln10As", "ns", "DVCH_n", "DVCH_beta"
+  239: if os.environ.get("DVCH_REF_BETA") and "DVCH_beta" in info["params"]:
+  240: info["params"]["DVCH_beta"]["ref"] = {
+  241: "dist": "norm", "loc": float(os.environ["DVCH_REF_BETA"]),
+
+-- run_dvch_cobaya_lcdm.py
+    1: """Run LCDM (the n=0, beta=0 nested limit of DVCH) for model comparison.
+    4: OL_z = OL * (Om_z/Om)^n * (1+beta) / (1 + beta*E2)
+    5: With n=0, beta=0: OL_z = OL, i.e. pure LCDM. We keep DVCH_flag=True but
+  121: # Base cosmological params sampled in LCDM (DVCH_n and DVCH_beta are pinned).
+  124: # Valores fijos de n y beta: por defecto 0 (LCDM puro), pero pueden
+  125: # sobreescribirse con DVCH_FIX_N / DVCH_FIX_BETA para un perfil de chi2.
+  127: FIX_BETA = float(os.environ.get("DVCH_FIX_BETA", "0.0"))
+  131: """planck_loglike with DVCH_n and DVCH_beta pinned (0,0 = pure LCDM)."""
+  136: DVCH_n=FIX_N, DVCH_beta=FIX_BETA,
+  158: # n=0, beta=0). _lcdm_loglike los inyecta fijos a cero.
+  160: info["params"].pop("DVCH_beta", None)
+
+-- run_lcdm_minimize_from_best.py
+   64: "max_evals": int(os.environ.get("UVHDE_MINIMIZE_MAX_EVALS", "100000")),
+
+-- run_notrans_joint.py
+    2: evolutiva pura, materia intacta) en el test CONJUNTO Planck + DESI DR1 +
+    6: rho_L(a) = OL x^n (1+beta) / (1 + beta E2),  x = (1+z)^3
+   67: def w_de_table(H0, ombh2, omch2, n, beta):
+   75: A = OL * opz ** (3 * n) * (1.0 + beta)
+   76: b = 1.0 - beta * B
+   77: disc = np.maximum(b * b + 4.0 * beta * (A + B), 0.0)
+   78: e2 = np.maximum(0.0, -b + np.sqrt(disc)) / (2.0 * beta)
+   79: rho = A / (1.0 + beta * e2)
+   92: def _camb_params(H0, ombh2, omch2, tau, ln10As, ns, n, beta):
+   97: lmax=2508, lens_potential_accuracy=1,
+   99: if beta > 1e-9:
+  100: tab = w_de_table(H0, ombh2, omch2, n, beta)
+  110: def chi2_late(H0, ombh2, omch2, n, beta, Msn):
+  112: params = _camb_params(H0, ombh2, omch2, 0.054, 3.04, 0.965, n, beta)
+  122: for tracer, z, obs_list, corr in dvr.desi_data:
+  150: def _joint_loglike(H0, ombh2, omch2, tau, ln10As, ns, n, beta, Msn,
+  152: if not (0.01 < n < 1.0 and 0.0 < beta < 10.0):
+  159: c2 = chi2_late(H0, ombh2, omch2, n, beta, Msn)
+  187: for k in ("n", "beta"):
+  193: "beta", "Msn"]
+
+-- run_uvhde_joint_mcmc.py
+    3: Planck TT/TE/EE + low-l + lowE + lensing, DESI DR2, Pantheon+ and CC are
+   89: max_evals = int(os.environ.get("UVHDE_MINIMIZE_MAX_EVALS", "100000"))
+   90: best_of = int(os.environ.get("UVHDE_BEST_OF", "5"))
+   92: raise SystemExit("UVHDE_MINIMIZE_MAX_EVALS and UVHDE_BEST_OF must be positive integers") from error
+   93: if max_evals <= 0:
+   94: raise SystemExit("UVHDE_MINIMIZE_MAX_EVALS must be a positive integer")
+   95: if best_of <= 0:
+   96: raise SystemExit("UVHDE_BEST_OF must be a positive integer")
+  103: "max_evals": max_evals,
+  104: "best_of": best_of,
+  139: archived_dr1_run = (ROOT / "chains" / "uvhde_joint_full").resolve()
+  141: if resolved_output == archived_dr1_run or archived_dr1_run in resolved_output.parents:
+  143: "The active likelihood uses DESI DR2; refusing to resume or overwrite "
+  144: "the archived DESI DR1 chains."
+  155: default=int(os.environ.get("UVHDE_MINIMIZE_MAX_EVALS", "100000")),
+  160: default=int(os.environ.get("UVHDE_BEST_OF", "5")),
+  164: if args.max_evals <= 0:
+  166: if args.best_of <= 0:
+  168: os.environ["UVHDE_MINIMIZE_MAX_EVALS"] = str(args.max_evals)
+  169: os.environ["UVHDE_BEST_OF"] = str(args.best_of)
+
+-- run_uvhde_minimize_from_best.py
+   31: "max_evals": int(os.environ.get("UVHDE_MINIMIZE_MAX_EVALS", "100000")),
+
+-- run_verification.py
+   46: print("ETAPA 3: DISTANCIAS BAO Y SUPERNOVAS (CALIBRADO AL CMB DE PLANCK)")
+
+-- switch_tradeoff.py
+   17: LATE = {"n": 0.5175, "beta": 1.1036, "Om": 0.3804}  # mediana tardia original
+   27: np.array([0.30, 70.0, -19.3, LATE["n"], LATE["beta"], 147.0]),
+   28: np.array([0.38, 68.1, -19.41, LATE["n"], LATE["beta"], 147.0]),
+   47: n_hat, beta_hat = x[3], x[4]
+   51: "n_best": round(n_hat, 4), "beta_best": round(beta_hat, 4),
+
+-- test_camb_noise.py
+   12: RUN_DIR = ROOT / "chains" / "uvhde_joint_dr2"
+   17: "chi2_bao",
+   71: kmax_boost=2.0 if high else 1.0,
+   81: "AccuracyBoost": 2,
+   83: "lAccuracyBoost": 2,
+   84: "KmaxBoost": 2,
+
+-- test_model_in_camb.py
+   13: RUN_DIR = ROOT / "chains" / "uvhde_joint_dr2"
+
+-- uvhde_cosmology.py
+    6: """Stable closed-form root for the fixed n=1/3, beta=1 branch."""
+   25: def E2_gen(z, Om0, Or0, Ol0, n, beta):
+   27: if beta < 1e-8:
+   32: return E2_conserved_family(z, Om0, Or0, Ol0, n, beta)
+   50: def E2_conserved_family(z, Omega_m0, Omega_r0, Omega_DE0, n, beta):
+   57: values = (Omega_m0, Omega_r0, Omega_DE0, n, beta)
+   66: if beta < 0.0:
+   67: raise ValueError("beta must be non-negative")
+   71: C = Omega_DE0 * x ** (3.0 * n) * (1.0 + beta)
+   72: if beta == 0.0:
+   75: P = 1.0 - A * beta
+   76: D = np.hypot(P, 2.0 * np.sqrt(beta * (A + C)))
+   88: ) / (2.0 * beta)
+  182: """Stable algebraic E_cl^2 for fixed n=1/3, beta=1."""
+  184: z, self.Omega_m0, self.Omega_r0, self.Omega_DE0, n=1.0 / 3.0, beta=1.0
+  264: """Distancia BAO promedio volumétrica en Mpc."""
+
+-- uvhde_final_comparison.py
+   37: "chi2_bao",
+  122: "This legacy report builder writes to archived DESI DR1 outputs. "
+  123: "Use uvhde_joint_results.py with the new chains/uvhde_joint_dr2 directory."
+  211: "Planck + cronómetros cósmicos (CC) + DESI DR1 BAO + Pantheon+.",
+  215: "- Planck 2018 TT/TE/EE, low-ℓ, lowE y lensing; 31 CC; DESI DR1 BAO "
+  239: "| Modelo | χ² Planck | χ² CC | χ² BAO | χ² Pantheon+ | χ² Tardío | χ² Total |",
+  246: f"{row.chi2_bao:.6f} | {row.chi2_sne:.6f} | {row.chi2_late:.6f} | "
+
+-- uvhde_joint_likelihood.py
+    1: """Joint Planck + DESI DR2 + Pantheon+ + CC likelihood for two backgrounds.
+    4: late-time distances. The fixed beta=1 conserved-fluid model (the legacy
+   17: from realdata import desi_dr2
+   38: "chi2_bao",
+   52: self._desi_dr2: desi_dr2.DESIDR2Data | None = None
+   58: self._desi_dr2 = desi_dr2.load_desi_dr2()
+   72: lmax=2,
+  101: kmax_boost: float = 1.0,
+  112: lmax=2508,
+  118: params.Accuracy.AccuracyBoost = float(accuracy_boost)
+  120: params.Accuracy.lAccuracyBoost = float(l_accuracy_boost)
+  121: params.Accuracy.KmaxBoost = float(kmax_boost)
+  158: params, lmax=2508, CMB_unit="muK", raw_cl=True
+  160: lens = results.get_lens_potential_cls(lmax=2500, raw_cl=True)
+  163: lmax = tuple(int(x) for x in component.lmax)
+  175: if len(lmax) > 6
+  180: for name, max_l in zip(names, lmax)
+  211: """CC + full-covariance DESI DR2 + Pantheon+ chi-squared."""
+  224: if self._desi_dr2 is None:
+  225: raise RuntimeError("Initialize the likelihood before evaluating DESI DR2")
+  226: theory = desi_dr2.predict_desi_dr2(
+  227: self._desi_dr2, results, rd, c_kms=C_KMS
+  229: chi2_bao = self._desi_dr2.chi2(theory)
+  241: "chi2_bao": chi2_bao,
+  243: "chi2_late": chi2_cc + chi2_bao + chi2_sne,
+  258: kmax_boost: float = 1.0,
+  272: kmax_boost=kmax_boost,
+
+-- uvhde_joint_preflight.py
+   17: OUTDIR = ROOT / "chains" / "uvhde_joint_dr2"
+   57: "bao_observables": int(len(likelihood._desi_dr2.values)),
+
+-- uvhde_joint_results.py
+   24: from realdata import desi_dr2
+  273: bao_data = desi_dr2.load_desi_dr2()
+  275: mode = np.arange(1, len(bao_data.values) + 1)
+  277: theory = desi_dr2.predict_desi_dr2(
+  278: bao_data, camb_results[model], sound_horizons[model]
+  281: bao_data.covariance_cholesky, bao_data.values - theory
+  298: title="Residuos correlacionados DESI DR2",
+  303: run_dir / "bao_dr2_whitened_residuals.csv", index=False
+  357: "# Comparación UV-HDE vs ΛCDM: DESI DR2",
+  362: "- DESI DR2 ALL_GCcomb: 13 observables BAO con la covarianza oficial completa.",
+  415: "- `figures/uvhde_theory_vs_data.png`: w_eff, H(z), residuos blanqueados BAO y Pantheon+.",
+  421: "- `bao_dr2_whitened_residuals.csv`.",
+  431: archived_dr1_run = (Path(__file__).resolve().parent / "chains" / "uvhde_joint_full").resolve()
+  432: if run_dir == archived_dr1_run:
+  434: "This report generator uses DESI DR2; the requested directory contains "
+  435: "archived DESI DR1 results."
+
+-- w0wa_control.py
+    6: Motivo cientifico: DESI DR1/DR2 + Pantheon+ ya prefieren w0waCDM frente a
+   10: Usa los mismos datos (CC 31 puntos, DESI DR1 con correlaciones, Pantheon+
+   13: (SNe solo, BAO solo, CC solo).
+   17: from dvch_vs_lcdm_real import load_pantheon, desi_data, cc_data
+   37: def _bao_w0wa(Om, H0, rd, w0, wa):
+   45: for tracer, z, obs_list, corr in desi_data:
+   71: def chi2_all_w0wa(Om, H0, M, w0, wa, rd, subsets=("cc", "bao", "sne")):
+   79: if "bao" in subsets:
+   80: total += _bao_w0wa(Om, H0, rd, w0, wa)
+  138: r = run_nested(("cc", "bao", "sne"), "w0waCDM (todos los datos)")
+
+========================================================================
+G3 YAML COMPLETO (los joint)
+========================================================================
+
+########## alpha_joint.yaml ##########
+likelihood:
+  alpha_joint:
+    external: alpha_joint.placeholder
+params:
+  H0:
+    prior: {min: 60, max: 75}
+    ref: {dist: norm, loc: 67, scale: 0.5}
+  ombh2:
+    prior: {min: 0.019, max: 0.026}
+    ref: {dist: norm, loc: 0.0224, scale: 0.0002}
+  omch2:
+    prior: {min: 0.09, max: 0.15}
+    ref: {dist: norm, loc: 0.12, scale: 0.002}
+  tau:
+    prior: {min: 0.03, max: 0.09}
+    ref: {dist: norm, loc: 0.054, scale: 0.003}
+  ln10As:
+    prior: {min: 2.8, max: 3.3}
+    ref: {dist: norm, loc: 3.044, scale: 0.01}
+  ns:
+    prior: {min: 0.90, max: 1.05}
+    ref: {dist: norm, loc: 0.965, scale: 0.005}
+  alpha:
+    prior: {min: -2.0, max: 4.0}
+    ref: {dist: norm, loc: 0.15, scale: 0.1}
+  Msn:
+    prior: {min: -20.5, max: -18.5}
+    ref: {dist: norm, loc: -19.4, scale: 0.03}
+sampler:
+  mcmc:
+    max_samples: 12
+    burn_in: 0
+    learn_proposal: false
+    Rminus1_stop: 0.01
+output: alpha_joint_test
+
+
+########## alpha_joint_free_min.minimize.input.yaml ##########
+likelihood:
+  alpha_joint:
+    external: true
+prior:
+  SZ: 'lambda ksz_norm, A_sz: stats.norm.logpdf(ksz_norm+1.6*A_sz, loc=9.5, scale=3.0)'
+params:
+  H0:
+    prior:
+      min: 60
+      max: 75
+    ref:
+      dist: norm
+      loc: 67
+      scale: 0.5
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.0224
+      scale: 0.0002
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.12
+      scale: 0.002
+  tau:
+    prior:
+      min: 0.03
+      max: 0.09
+    ref:
+      dist: norm
+      loc: 0.054
+      scale: 0.003
+  ln10As:
+    prior:
+      min: 2.8
+      max: 3.3
+    ref:
+      dist: norm
+      loc: 3.044
+      scale: 0.01
+  ns:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.965
+      scale: 0.005
+  alpha:
+    prior:
+      min: -2.0
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 0.15
+      scale: 0.1
+  Msn:
+    prior:
+      min: -20.5
+      max: -18.5
+    ref:
+      dist: norm
+      loc: -19.4
+      scale: 0.03
+  A_cib_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 200.0
+    ref:
+      dist: norm
+      loc: 67.0
+      scale: 10.0
+  cib_index:
+    value: -1.3
+  xi_sz_cib:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.1
+  A_sz:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 7.0
+      scale: 2.0
+  ps_A_100_100:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 257.0
+      scale: 24.0
+  ps_A_143_143:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 47.0
+      scale: 10.0
+  ps_A_143_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 40.0
+      scale: 12.0
+  ps_A_217_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 104.0
+      scale: 13.0
+  ksz_norm:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 3.0
+  gal545_A_100:
+    prior:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+  gal545_A_143:
+    prior:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+  gal545_A_143_217:
+    prior:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+    ref:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+  gal545_A_217:
+    prior:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+    ref:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+  galf_EE_A_100:
+    prior:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+    ref:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+  galf_EE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+  galf_EE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+    ref:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+  galf_EE_A_143:
+    prior:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+    ref:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+  galf_EE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+    ref:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+  galf_EE_A_217:
+    prior:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+    ref:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+  galf_EE_index:
+    value: -2.4
+  galf_TE_A_100:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+  galf_TE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+  galf_TE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+  galf_TE_A_143:
+    prior:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+    ref:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+  galf_TE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+  galf_TE_A_217:
+    prior:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+    ref:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+  galf_TE_index:
+    value: -2.4
+  A_cnoise_e2e_100_100_EE:
+    value: 1.0
+  A_cnoise_e2e_143_143_EE:
+    value: 1.0
+  A_cnoise_e2e_217_217_EE:
+    value: 1.0
+  A_sbpx_100_100_TT:
+    value: 1.0
+  A_sbpx_143_143_TT:
+    value: 1.0
+  A_sbpx_143_217_TT:
+    value: 1.0
+  A_sbpx_217_217_TT:
+    value: 1.0
+  A_sbpx_100_100_EE:
+    value: 1.0
+  A_sbpx_100_143_EE:
+    value: 1.0
+  A_sbpx_100_217_EE:
+    value: 1.0
+  A_sbpx_143_143_EE:
+    value: 1.0
+  A_sbpx_143_217_EE:
+    value: 1.0
+  A_sbpx_217_217_EE:
+    value: 1.0
+  calib_100T:
+    prior:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+    ref:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+  calib_217T:
+    prior:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+    ref:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+  calib_100P:
+    value: 1.021
+  calib_143P:
+    value: 0.966
+  calib_217P:
+    value: 1.04
+  A_pol:
+    value: 1.0
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+sampler:
+  minimize:
+    ignore_prior: true
+output: alpha_joint_free_min
+
+
+########## alpha_joint_free_min.minimize.updated.yaml ##########
+theory: null
+likelihood:
+  alpha_joint:
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    external: true
+    input_params:
+    - H0
+    - ombh2
+    - omch2
+    - tau
+    - ln10As
+    - ns
+    - alpha
+    - Msn
+    - A_cib_217
+    - cib_index
+    - xi_sz_cib
+    - A_sz
+    - ps_A_100_100
+    - ps_A_143_143
+    - ps_A_143_217
+    - ps_A_217_217
+    - ksz_norm
+    - gal545_A_100
+    - gal545_A_143
+    - gal545_A_143_217
+    - gal545_A_217
+    - galf_EE_A_100
+    - galf_EE_A_100_143
+    - galf_EE_A_100_217
+    - galf_EE_A_143
+    - galf_EE_A_143_217
+    - galf_EE_A_217
+    - galf_EE_index
+    - galf_TE_A_100
+    - galf_TE_A_100_143
+    - galf_TE_A_100_217
+    - galf_TE_A_143
+    - galf_TE_A_143_217
+    - galf_TE_A_217
+    - galf_TE_index
+    - A_cnoise_e2e_100_100_EE
+    - A_cnoise_e2e_143_143_EE
+    - A_cnoise_e2e_217_217_EE
+    - A_sbpx_100_100_TT
+    - A_sbpx_143_143_TT
+    - A_sbpx_143_217_TT
+    - A_sbpx_217_217_TT
+    - A_sbpx_100_100_EE
+    - A_sbpx_100_143_EE
+    - A_sbpx_100_217_EE
+    - A_sbpx_143_143_EE
+    - A_sbpx_143_217_EE
+    - A_sbpx_217_217_EE
+    - calib_100T
+    - calib_217T
+    - calib_100P
+    - calib_143P
+    - calib_217P
+    - A_pol
+    - A_planck
+    output_params: []
+prior:
+  SZ: 'lambda ksz_norm, A_sz: stats.norm.logpdf(ksz_norm+1.6*A_sz, loc=9.5, scale=3.0)'
+params:
+  H0:
+    prior:
+      min: 60
+      max: 75
+    ref:
+      dist: norm
+      loc: 67
+      scale: 0.5
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.0224
+      scale: 0.0002
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.12
+      scale: 0.002
+  tau:
+    prior:
+      min: 0.03
+      max: 0.09
+    ref:
+      dist: norm
+      loc: 0.054
+      scale: 0.003
+  ln10As:
+    prior:
+      min: 2.8
+      max: 3.3
+    ref:
+      dist: norm
+      loc: 3.044
+      scale: 0.01
+  ns:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.965
+      scale: 0.005
+  alpha:
+    prior:
+      min: -2.0
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 0.15
+      scale: 0.1
+  Msn:
+    prior:
+      min: -20.5
+      max: -18.5
+    ref:
+      dist: norm
+      loc: -19.4
+      scale: 0.03
+  A_cib_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 200.0
+    ref:
+      dist: norm
+      loc: 67.0
+      scale: 10.0
+  cib_index:
+    value: -1.3
+  xi_sz_cib:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.1
+  A_sz:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 7.0
+      scale: 2.0
+  ps_A_100_100:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 257.0
+      scale: 24.0
+  ps_A_143_143:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 47.0
+      scale: 10.0
+  ps_A_143_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 40.0
+      scale: 12.0
+  ps_A_217_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 104.0
+      scale: 13.0
+  ksz_norm:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 3.0
+  gal545_A_100:
+    prior:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+  gal545_A_143:
+    prior:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+  gal545_A_143_217:
+    prior:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+    ref:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+  gal545_A_217:
+    prior:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+    ref:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+  galf_EE_A_100:
+    prior:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+    ref:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+  galf_EE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+  galf_EE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+    ref:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+  galf_EE_A_143:
+    prior:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+    ref:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+  galf_EE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+    ref:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+  galf_EE_A_217:
+    prior:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+    ref:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+  galf_EE_index:
+    value: -2.4
+  galf_TE_A_100:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+  galf_TE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+  galf_TE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+  galf_TE_A_143:
+    prior:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+    ref:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+  galf_TE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+  galf_TE_A_217:
+    prior:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+    ref:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+  galf_TE_index:
+    value: -2.4
+  A_cnoise_e2e_100_100_EE:
+    value: 1.0
+  A_cnoise_e2e_143_143_EE:
+    value: 1.0
+  A_cnoise_e2e_217_217_EE:
+    value: 1.0
+  A_sbpx_100_100_TT:
+    value: 1.0
+  A_sbpx_143_143_TT:
+    value: 1.0
+  A_sbpx_143_217_TT:
+    value: 1.0
+  A_sbpx_217_217_TT:
+    value: 1.0
+  A_sbpx_100_100_EE:
+    value: 1.0
+  A_sbpx_100_143_EE:
+    value: 1.0
+  A_sbpx_100_217_EE:
+    value: 1.0
+  A_sbpx_143_143_EE:
+    value: 1.0
+  A_sbpx_143_217_EE:
+    value: 1.0
+  A_sbpx_217_217_EE:
+    value: 1.0
+  calib_100T:
+    prior:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+    ref:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+  calib_217T:
+    prior:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+    ref:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+  calib_100P:
+    value: 1.021
+  calib_143P:
+    value: 0.966
+  calib_217P:
+    value: 1.04
+  A_pol:
+    value: 1.0
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+sampler:
+  minimize:
+    method: bobyqa
+    ignore_prior: true
+    max_evals: 1e6d
+    best_of: 2
+    confidence_for_unbounded: 0.9999995
+    seed: null
+    override_scipy: null
+    override_bobyqa:
+      rhoend: 0.05
+    override_iminuit: null
+    covmat: null
+    covmat_params: null
+    version: null
+    supports_periodic_params: false
+    fallback_covmat_scale: 4
+output: alpha_joint_free_min
+version: 3.6.2
+
+
+########## alpha_joint_lcdm_min.minimize.input.yaml ##########
+likelihood:
+  alpha_joint:
+    external: true
+prior:
+  SZ: 'lambda ksz_norm, A_sz: stats.norm.logpdf(ksz_norm+1.6*A_sz, loc=9.5, scale=3.0)'
+params:
+  H0:
+    prior:
+      min: 60
+      max: 75
+    ref:
+      dist: norm
+      loc: 67
+      scale: 0.5
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.0224
+      scale: 0.0002
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.12
+      scale: 0.002
+  tau:
+    prior:
+      min: 0.03
+      max: 0.09
+    ref:
+      dist: norm
+      loc: 0.054
+      scale: 0.003
+  ln10As:
+    prior:
+      min: 2.8
+      max: 3.3
+    ref:
+      dist: norm
+      loc: 3.044
+      scale: 0.01
+  ns:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.965
+      scale: 0.005
+  Msn:
+    prior:
+      min: -20.5
+      max: -18.5
+    ref:
+      dist: norm
+      loc: -19.4
+      scale: 0.03
+  A_cib_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 200.0
+    ref:
+      dist: norm
+      loc: 67.0
+      scale: 10.0
+  cib_index:
+    value: -1.3
+  xi_sz_cib:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.1
+  A_sz:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 7.0
+      scale: 2.0
+  ps_A_100_100:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 257.0
+      scale: 24.0
+  ps_A_143_143:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 47.0
+      scale: 10.0
+  ps_A_143_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 40.0
+      scale: 12.0
+  ps_A_217_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 104.0
+      scale: 13.0
+  ksz_norm:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 3.0
+  gal545_A_100:
+    prior:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+  gal545_A_143:
+    prior:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+  gal545_A_143_217:
+    prior:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+    ref:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+  gal545_A_217:
+    prior:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+    ref:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+  galf_EE_A_100:
+    prior:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+    ref:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+  galf_EE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+  galf_EE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+    ref:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+  galf_EE_A_143:
+    prior:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+    ref:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+  galf_EE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+    ref:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+  galf_EE_A_217:
+    prior:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+    ref:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+  galf_EE_index:
+    value: -2.4
+  galf_TE_A_100:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+  galf_TE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+  galf_TE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+  galf_TE_A_143:
+    prior:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+    ref:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+  galf_TE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+  galf_TE_A_217:
+    prior:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+    ref:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+  galf_TE_index:
+    value: -2.4
+  A_cnoise_e2e_100_100_EE:
+    value: 1.0
+  A_cnoise_e2e_143_143_EE:
+    value: 1.0
+  A_cnoise_e2e_217_217_EE:
+    value: 1.0
+  A_sbpx_100_100_TT:
+    value: 1.0
+  A_sbpx_143_143_TT:
+    value: 1.0
+  A_sbpx_143_217_TT:
+    value: 1.0
+  A_sbpx_217_217_TT:
+    value: 1.0
+  A_sbpx_100_100_EE:
+    value: 1.0
+  A_sbpx_100_143_EE:
+    value: 1.0
+  A_sbpx_100_217_EE:
+    value: 1.0
+  A_sbpx_143_143_EE:
+    value: 1.0
+  A_sbpx_143_217_EE:
+    value: 1.0
+  A_sbpx_217_217_EE:
+    value: 1.0
+  calib_100T:
+    prior:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+    ref:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+  calib_217T:
+    prior:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+    ref:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+  calib_100P:
+    value: 1.021
+  calib_143P:
+    value: 0.966
+  calib_217P:
+    value: 1.04
+  A_pol:
+    value: 1.0
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+sampler:
+  minimize:
+    ignore_prior: true
+output: alpha_joint_lcdm_min
+
+
+########## alpha_joint_lcdm_min.minimize.updated.yaml ##########
+theory: null
+likelihood:
+  alpha_joint:
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    external: true
+    input_params:
+    - H0
+    - ombh2
+    - omch2
+    - tau
+    - ln10As
+    - ns
+    - Msn
+    - A_cib_217
+    - cib_index
+    - xi_sz_cib
+    - A_sz
+    - ps_A_100_100
+    - ps_A_143_143
+    - ps_A_143_217
+    - ps_A_217_217
+    - ksz_norm
+    - gal545_A_100
+    - gal545_A_143
+    - gal545_A_143_217
+    - gal545_A_217
+    - galf_EE_A_100
+    - galf_EE_A_100_143
+    - galf_EE_A_100_217
+    - galf_EE_A_143
+    - galf_EE_A_143_217
+    - galf_EE_A_217
+    - galf_EE_index
+    - galf_TE_A_100
+    - galf_TE_A_100_143
+    - galf_TE_A_100_217
+    - galf_TE_A_143
+    - galf_TE_A_143_217
+    - galf_TE_A_217
+    - galf_TE_index
+    - A_cnoise_e2e_100_100_EE
+    - A_cnoise_e2e_143_143_EE
+    - A_cnoise_e2e_217_217_EE
+    - A_sbpx_100_100_TT
+    - A_sbpx_143_143_TT
+    - A_sbpx_143_217_TT
+    - A_sbpx_217_217_TT
+    - A_sbpx_100_100_EE
+    - A_sbpx_100_143_EE
+    - A_sbpx_100_217_EE
+    - A_sbpx_143_143_EE
+    - A_sbpx_143_217_EE
+    - A_sbpx_217_217_EE
+    - calib_100T
+    - calib_217T
+    - calib_100P
+    - calib_143P
+    - calib_217P
+    - A_pol
+    - A_planck
+    output_params: []
+prior:
+  SZ: 'lambda ksz_norm, A_sz: stats.norm.logpdf(ksz_norm+1.6*A_sz, loc=9.5, scale=3.0)'
+params:
+  H0:
+    prior:
+      min: 60
+      max: 75
+    ref:
+      dist: norm
+      loc: 67
+      scale: 0.5
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.0224
+      scale: 0.0002
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.12
+      scale: 0.002
+  tau:
+    prior:
+      min: 0.03
+      max: 0.09
+    ref:
+      dist: norm
+      loc: 0.054
+      scale: 0.003
+  ln10As:
+    prior:
+      min: 2.8
+      max: 3.3
+    ref:
+      dist: norm
+      loc: 3.044
+      scale: 0.01
+  ns:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.965
+      scale: 0.005
+  Msn:
+    prior:
+      min: -20.5
+      max: -18.5
+    ref:
+      dist: norm
+      loc: -19.4
+      scale: 0.03
+  A_cib_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 200.0
+    ref:
+      dist: norm
+      loc: 67.0
+      scale: 10.0
+  cib_index:
+    value: -1.3
+  xi_sz_cib:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.1
+  A_sz:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 7.0
+      scale: 2.0
+  ps_A_100_100:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 257.0
+      scale: 24.0
+  ps_A_143_143:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 47.0
+      scale: 10.0
+  ps_A_143_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 40.0
+      scale: 12.0
+  ps_A_217_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 104.0
+      scale: 13.0
+  ksz_norm:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 3.0
+  gal545_A_100:
+    prior:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+  gal545_A_143:
+    prior:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+  gal545_A_143_217:
+    prior:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+    ref:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+  gal545_A_217:
+    prior:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+    ref:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+  galf_EE_A_100:
+    prior:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+    ref:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+  galf_EE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+  galf_EE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+    ref:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+  galf_EE_A_143:
+    prior:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+    ref:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+  galf_EE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+    ref:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+  galf_EE_A_217:
+    prior:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+    ref:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+  galf_EE_index:
+    value: -2.4
+  galf_TE_A_100:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+  galf_TE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+  galf_TE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+  galf_TE_A_143:
+    prior:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+    ref:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+  galf_TE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+  galf_TE_A_217:
+    prior:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+    ref:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+  galf_TE_index:
+    value: -2.4
+  A_cnoise_e2e_100_100_EE:
+    value: 1.0
+  A_cnoise_e2e_143_143_EE:
+    value: 1.0
+  A_cnoise_e2e_217_217_EE:
+    value: 1.0
+  A_sbpx_100_100_TT:
+    value: 1.0
+  A_sbpx_143_143_TT:
+    value: 1.0
+  A_sbpx_143_217_TT:
+    value: 1.0
+  A_sbpx_217_217_TT:
+    value: 1.0
+  A_sbpx_100_100_EE:
+    value: 1.0
+  A_sbpx_100_143_EE:
+    value: 1.0
+  A_sbpx_100_217_EE:
+    value: 1.0
+  A_sbpx_143_143_EE:
+    value: 1.0
+  A_sbpx_143_217_EE:
+    value: 1.0
+  A_sbpx_217_217_EE:
+    value: 1.0
+  calib_100T:
+    prior:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+    ref:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+  calib_217T:
+    prior:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+    ref:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+  calib_100P:
+    value: 1.021
+  calib_143P:
+    value: 0.966
+  calib_217P:
+    value: 1.04
+  A_pol:
+    value: 1.0
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+sampler:
+  minimize:
+    method: bobyqa
+    ignore_prior: true
+    max_evals: 1e6d
+    best_of: 2
+    confidence_for_unbounded: 0.9999995
+    seed: null
+    override_scipy: null
+    override_bobyqa:
+      rhoend: 0.05
+    override_iminuit: null
+    covmat: null
+    covmat_params: null
+    version: null
+    supports_periodic_params: false
+    fallback_covmat_scale: 4
+output: alpha_joint_lcdm_min
+version: 3.6.2
+
+
+########## alpha_lcdm_min_free.minimize.input.yaml ##########
+likelihood:
+  alpha_plik:
+    external: true
+prior:
+  SZ: 'lambda ksz_norm, A_sz: stats.norm.logpdf(ksz_norm+1.6*A_sz, loc=9.5, scale=3.0)'
+params:
+  H0:
+    prior:
+      min: 60
+      max: 75
+    ref:
+      dist: norm
+      loc: 67
+      scale: 0.5
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.0224
+      scale: 0.0002
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.12
+      scale: 0.002
+  tau:
+    prior:
+      min: 0.03
+      max: 0.09
+    ref:
+      dist: norm
+      loc: 0.054
+      scale: 0.003
+  ln10As:
+    prior:
+      min: 2.8
+      max: 3.3
+    ref:
+      dist: norm
+      loc: 3.044
+      scale: 0.01
+  ns:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.965
+      scale: 0.005
+  A_cib_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 200.0
+    ref:
+      dist: norm
+      loc: 67.0
+      scale: 10.0
+  cib_index:
+    value: -1.3
+  xi_sz_cib:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.1
+  A_sz:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 7.0
+      scale: 2.0
+  ps_A_100_100:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 257.0
+      scale: 24.0
+  ps_A_143_143:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 47.0
+      scale: 10.0
+  ps_A_143_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 40.0
+      scale: 12.0
+  ps_A_217_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 104.0
+      scale: 13.0
+  ksz_norm:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 3.0
+  gal545_A_100:
+    prior:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+  gal545_A_143:
+    prior:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+  gal545_A_143_217:
+    prior:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+    ref:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+  gal545_A_217:
+    prior:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+    ref:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+  galf_EE_A_100:
+    prior:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+    ref:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+  galf_EE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+  galf_EE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+    ref:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+  galf_EE_A_143:
+    prior:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+    ref:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+  galf_EE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+    ref:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+  galf_EE_A_217:
+    prior:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+    ref:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+  galf_EE_index:
+    value: -2.4
+  galf_TE_A_100:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+  galf_TE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+  galf_TE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+  galf_TE_A_143:
+    prior:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+    ref:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+  galf_TE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+  galf_TE_A_217:
+    prior:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+    ref:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+  galf_TE_index:
+    value: -2.4
+  A_cnoise_e2e_100_100_EE:
+    value: 1.0
+  A_cnoise_e2e_143_143_EE:
+    value: 1.0
+  A_cnoise_e2e_217_217_EE:
+    value: 1.0
+  A_sbpx_100_100_TT:
+    value: 1.0
+  A_sbpx_143_143_TT:
+    value: 1.0
+  A_sbpx_143_217_TT:
+    value: 1.0
+  A_sbpx_217_217_TT:
+    value: 1.0
+  A_sbpx_100_100_EE:
+    value: 1.0
+  A_sbpx_100_143_EE:
+    value: 1.0
+  A_sbpx_100_217_EE:
+    value: 1.0
+  A_sbpx_143_143_EE:
+    value: 1.0
+  A_sbpx_143_217_EE:
+    value: 1.0
+  A_sbpx_217_217_EE:
+    value: 1.0
+  calib_100T:
+    prior:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+    ref:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+  calib_217T:
+    prior:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+    ref:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+  calib_100P:
+    value: 1.021
+  calib_143P:
+    value: 0.966
+  calib_217P:
+    value: 1.04
+  A_pol:
+    value: 1.0
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+sampler:
+  minimize:
+    ignore_prior: true
+output: alpha_lcdm_min_free
+
+
+########## alpha_lcdm_min_free.minimize.updated.yaml ##########
+theory: null
+likelihood:
+  alpha_plik:
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    external: true
+    input_params:
+    - H0
+    - ombh2
+    - omch2
+    - tau
+    - ln10As
+    - ns
+    - A_cib_217
+    - cib_index
+    - xi_sz_cib
+    - A_sz
+    - ps_A_100_100
+    - ps_A_143_143
+    - ps_A_143_217
+    - ps_A_217_217
+    - ksz_norm
+    - gal545_A_100
+    - gal545_A_143
+    - gal545_A_143_217
+    - gal545_A_217
+    - galf_EE_A_100
+    - galf_EE_A_100_143
+    - galf_EE_A_100_217
+    - galf_EE_A_143
+    - galf_EE_A_143_217
+    - galf_EE_A_217
+    - galf_EE_index
+    - galf_TE_A_100
+    - galf_TE_A_100_143
+    - galf_TE_A_100_217
+    - galf_TE_A_143
+    - galf_TE_A_143_217
+    - galf_TE_A_217
+    - galf_TE_index
+    - A_cnoise_e2e_100_100_EE
+    - A_cnoise_e2e_143_143_EE
+    - A_cnoise_e2e_217_217_EE
+    - A_sbpx_100_100_TT
+    - A_sbpx_143_143_TT
+    - A_sbpx_143_217_TT
+    - A_sbpx_217_217_TT
+    - A_sbpx_100_100_EE
+    - A_sbpx_100_143_EE
+    - A_sbpx_100_217_EE
+    - A_sbpx_143_143_EE
+    - A_sbpx_143_217_EE
+    - A_sbpx_217_217_EE
+    - calib_100T
+    - calib_217T
+    - calib_100P
+    - calib_143P
+    - calib_217P
+    - A_pol
+    - A_planck
+    output_params: []
+prior:
+  SZ: 'lambda ksz_norm, A_sz: stats.norm.logpdf(ksz_norm+1.6*A_sz, loc=9.5, scale=3.0)'
+params:
+  H0:
+    prior:
+      min: 60
+      max: 75
+    ref:
+      dist: norm
+      loc: 67
+      scale: 0.5
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.0224
+      scale: 0.0002
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.12
+      scale: 0.002
+  tau:
+    prior:
+      min: 0.03
+      max: 0.09
+    ref:
+      dist: norm
+      loc: 0.054
+      scale: 0.003
+  ln10As:
+    prior:
+      min: 2.8
+      max: 3.3
+    ref:
+      dist: norm
+      loc: 3.044
+      scale: 0.01
+  ns:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.965
+      scale: 0.005
+  A_cib_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 200.0
+    ref:
+      dist: norm
+      loc: 67.0
+      scale: 10.0
+  cib_index:
+    value: -1.3
+  xi_sz_cib:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.1
+  A_sz:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 7.0
+      scale: 2.0
+  ps_A_100_100:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 257.0
+      scale: 24.0
+  ps_A_143_143:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 47.0
+      scale: 10.0
+  ps_A_143_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 40.0
+      scale: 12.0
+  ps_A_217_217:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 400.0
+    ref:
+      dist: norm
+      loc: 104.0
+      scale: 13.0
+  ksz_norm:
+    prior:
+      dist: uniform
+      min: 0.0
+      max: 10.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 3.0
+  gal545_A_100:
+    prior:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 8.6
+      scale: 2.0
+  gal545_A_143:
+    prior:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+    ref:
+      dist: norm
+      loc: 10.6
+      scale: 2.0
+  gal545_A_143_217:
+    prior:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+    ref:
+      dist: norm
+      loc: 23.5
+      scale: 8.5
+  gal545_A_217:
+    prior:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+    ref:
+      dist: norm
+      loc: 91.9
+      scale: 20.0
+  galf_EE_A_100:
+    prior:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+    ref:
+      dist: norm
+      loc: 0.055
+      scale: 0.014
+  galf_EE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.04
+      scale: 0.01
+  galf_EE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+    ref:
+      dist: norm
+      loc: 0.094
+      scale: 0.023
+  galf_EE_A_143:
+    prior:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+    ref:
+      dist: norm
+      loc: 0.086
+      scale: 0.022
+  galf_EE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+    ref:
+      dist: norm
+      loc: 0.21
+      scale: 0.051
+  galf_EE_A_217:
+    prior:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+    ref:
+      dist: norm
+      loc: 0.7
+      scale: 0.18
+  galf_EE_index:
+    value: -2.4
+  galf_TE_A_100:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.042
+  galf_TE_A_100_143:
+    prior:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.036
+  galf_TE_A_100_217:
+    prior:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.46
+      scale: 0.09
+  galf_TE_A_143:
+    prior:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+    ref:
+      dist: norm
+      loc: 0.207
+      scale: 0.072
+  galf_TE_A_143_217:
+    prior:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+    ref:
+      dist: norm
+      loc: 0.69
+      scale: 0.09
+  galf_TE_A_217:
+    prior:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+    ref:
+      dist: norm
+      loc: 1.938
+      scale: 0.54
+  galf_TE_index:
+    value: -2.4
+  A_cnoise_e2e_100_100_EE:
+    value: 1.0
+  A_cnoise_e2e_143_143_EE:
+    value: 1.0
+  A_cnoise_e2e_217_217_EE:
+    value: 1.0
+  A_sbpx_100_100_TT:
+    value: 1.0
+  A_sbpx_143_143_TT:
+    value: 1.0
+  A_sbpx_143_217_TT:
+    value: 1.0
+  A_sbpx_217_217_TT:
+    value: 1.0
+  A_sbpx_100_100_EE:
+    value: 1.0
+  A_sbpx_100_143_EE:
+    value: 1.0
+  A_sbpx_100_217_EE:
+    value: 1.0
+  A_sbpx_143_143_EE:
+    value: 1.0
+  A_sbpx_143_217_EE:
+    value: 1.0
+  A_sbpx_217_217_EE:
+    value: 1.0
+  calib_100T:
+    prior:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+    ref:
+      dist: norm
+      loc: 1.0002
+      scale: 0.0007
+  calib_217T:
+    prior:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+    ref:
+      dist: norm
+      loc: 0.99805
+      scale: 0.00065
+  calib_100P:
+    value: 1.021
+  calib_143P:
+    value: 0.966
+  calib_217P:
+    value: 1.04
+  A_pol:
+    value: 1.0
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+sampler:
+  minimize:
+    method: bobyqa
+    ignore_prior: true
+    max_evals: 1e6d
+    best_of: 2
+    confidence_for_unbounded: 0.9999995
+    seed: null
+    override_scipy: null
+    override_bobyqa:
+      rhoend: 0.05
+    override_iminuit: null
+    covmat: null
+    covmat_params: null
+    version: null
+    supports_periodic_params: false
+    fallback_covmat_scale: 4
+output: alpha_lcdm_min_free
+version: 3.6.2
+
+
+########## notrans_joint.yaml ##########
+likelihood:
+  notrans_joint:
+    external: notrans_joint.placeholder
+params:
+  H0:
+    prior: {min: 60, max: 75}
+    ref: {dist: norm, loc: 67, scale: 0.5}
+  ombh2:
+    prior: {min: 0.019, max: 0.026}
+    ref: {dist: norm, loc: 0.0224, scale: 0.0002}
+  omch2:
+    prior: {min: 0.09, max: 0.15}
+    ref: {dist: norm, loc: 0.12, scale: 0.002}
+  tau:
+    prior: {min: 0.03, max: 0.09}
+    ref: {dist: norm, loc: 0.054, scale: 0.003}
+  ln10As:
+    prior: {min: 2.8, max: 3.3}
+    ref: {dist: norm, loc: 3.044, scale: 0.01}
+  ns:
+    prior: {min: 0.90, max: 1.05}
+    ref: {dist: norm, loc: 0.965, scale: 0.005}
+  n:
+    prior: {min: 0.01, max: 1.0}
+    ref: {dist: norm, loc: 0.25, scale: 0.1}
+  beta:
+    prior: {min: 0.0, max: 10.0}
+    ref: {dist: norm, loc: 0.7, scale: 0.2}
+  Msn:
+    prior: {min: -20.5, max: -18.5}
+    ref: {dist: norm, loc: -19.4, scale: 0.03}
+sampler:
+  mcmc:
+    max_samples: 12
+    burn_in: 0
+    learn_proposal: false
+    Rminus1_stop: 0.01
+output: notrans_joint_test
+
+
+########## uvhde_joint.yaml ##########
+likelihood:
+  uvhde_joint:
+    external: uvhde_joint_likelihood.joint_loglike
+    output_params: [Om, sigma8, S8, rd, chi2_planck, chi2_cc, chi2_bao, chi2_sne, chi2_late, chi2_total]
+params:
+  H0:
+    prior: {min: 60, max: 75}
+    ref: {dist: norm, loc: 67.5, scale: 0.5}
+    latex: H_0
+  ombh2:
+    prior: {min: 0.019, max: 0.026}
+    ref: {dist: norm, loc: 0.0224, scale: 0.0002}
+    latex: \omega_b
+  omch2:
+    prior: {min: 0.09, max: 0.15}
+    ref: {dist: norm, loc: 0.12, scale: 0.002}
+    latex: \omega_c
+  tau:
+    prior: {min: 0.03, max: 0.09}
+    ref: {dist: norm, loc: 0.054, scale: 0.003}
+    latex: \tau
+  ln10As:
+    prior: {min: 2.8, max: 3.3}
+    ref: {dist: norm, loc: 3.044, scale: 0.01}
+    latex: \ln(10^{10}A_s)
+  ns:
+    prior: {min: 0.90, max: 1.05}
+    ref: {dist: norm, loc: 0.965, scale: 0.005}
+    latex: n_s
+  Msn:
+    prior: {min: -20.5, max: -18.5}
+    ref: {dist: norm, loc: -19.42, scale: 0.03}
+    latex: M
+  Om:
+    latex: \Omega_m
+  sigma8:
+    latex: \sigma_8
+  S8:
+    latex: S_8
+  rd:
+    latex: r_d\,[{\rm Mpc}]
+  chi2_planck:
+    latex: \chi^2_{\rm Planck}
+  chi2_cc:
+    latex: \chi^2_{\rm CC}
+  chi2_bao:
+    latex: \chi^2_{\rm BAO}
+  chi2_sne:
+    latex: \chi^2_{\rm SNe}
+  chi2_late:
+    latex: \chi^2_{\rm late}
+  chi2_total:
+    latex: \chi^2_{\rm total}
+sampler:
+  mcmc:
+    max_samples: 1000000
+    burn_in: 0
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 30.0
+    learn_every: 40d
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.1
+    output_every: 60s
+    measure_speeds: false
+output: chains/uvhde_joint_dr2/uvhde
+
+
+========================================================================
+G4 INTROSPECCION uvhde_cosmology
+========================================================================
+class UVHDEPlanckCosmology | methods: ['D_H', 'D_M', 'D_V', 'E2_classical', 'H', 'H2', 'Om_diagnostic', 'dE2_dlnx', 'dE2_dz', 'growth_factor_and_fsigma8', 'q', 'rho_DE_ratio', 'w_eff']
+   __init__ (self, H0=67.36, Omega_m0=0.3153, Omega_r0=9.18e-05, rd=147.09)
+
+========================================================================
+G5 ANCLAS DE FONDO
+========================================================================
+usando clase UVHDEPlanckCosmology metodo E2_classical
+instancio OK con {'H0': 67.36, 'Omega_m0': 0.315, 'Omega_r0': 9.2e-05}
+E2(0.0) = 1.0000000000  esperado 1.0  rel 0.00e+00  OK
+E2(0.5) = 1.7979566632  esperado 1.797957  rel 1.87e-07  OK
+E2(1.0) = 3.1773086270  esperado 3.1773085  rel 4.00e-08  OK
+GATE_BACKGROUND = PASS
+
+========================================================================
+G6 INTROSPECCION likelihood / runners
+========================================================================
+
+-- uvhde_joint_likelihood
+   AlphaPlanckLikelihood ()
+   conserved_uvhde_w_from_components (a, non_de_density)
+   UVHDEJointLikelihood (model: 'str' = 'uvhde') -> 'None'
+   joint_loglike (H0, ombh2, omch2, tau, ln10As, ns, Msn, **nuisance)
+
+-- run_uvhde_joint_mcmc
+   Path (*args, **kwargs)
+   run (info_or_yaml_or_file: cobaya.typing.InputDict | str | os.PathLike, packages_path: str | None = None, output: str | Literal[False] | None = None, debug: bool | int | None = None, stop_at_error: bool | None = None, resume: bool | None = None, force: bool | None = None, minimize: bool | None = None, no_mpi: bool = False, test: bool | None = None, override: cobaya.typing.InputDict | None = None, allow_changes: bool = False) -> tuple[cobaya.typing.InputDict, cobaya.sampler.Sampler | cobaya.post.PostResult]
+   joint_loglike (H0, ombh2, omch2, tau, ln10As, ns, Msn, **nuisance)
+   build_info () -> 'dict'
+   main () -> 'None'
+
+-- run_dvch_cobaya_lcdm
+   Path (*args, **kwargs)
+   run (info_or_yaml_or_file: cobaya.typing.InputDict | str | os.PathLike, packages_path: str | None = None, output: str | Literal[False] | None = None, debug: bool | int | None = None, stop_at_error: bool | None = None, resume: bool | None = None, force: bool | None = None, minimize: bool | None = None, no_mpi: bool = False, test: bool | None = None, override: cobaya.typing.InputDict | None = None, allow_changes: bool = False) -> tuple[cobaya.typing.InputDict, cobaya.sampler.Sampler | cobaya.post.PostResult]
+   planck_loglike (H0: 'float', ombh2: 'float', omch2: 'float', tau: 'float', ln10As: 'float', ns: 'float', DVCH_n: 'float', DVCH_beta: 'float', **nuisance: 'float') -> 'float'
+   _lcdm_loglike (**kwargs)
+   build_info () -> 'dict'
+   main () -> 'None'
+
+-- dvch_vs_lcdm_real
+   lru_cache (maxsize=128, typed=False)
+   load_pantheon ()
+   E2_lcdm (z, Om)
+   _cumulative_integral (e2_grid)
+   UVHDEPlanckCosmology (H0=67.36, Omega_m0=0.3153, Omega_r0=9.18e-05, rd=147.09)
+   E2_uvhde (z, Om, H0)
+   model_functions (model, Om, H0)
+   chi2_cc (Om, H0, model)
+   chi2_bao (Om, H0, rd, model)
+   chi2_sne (Om, H0, M, model, sne)
+   total_chi2 (params, model, sne)
+   log_prior (p, model)
+   make_logpost (model, sne)
+   best_fit (model, sne, n_restarts=4)
+   run_mcmc (model, sne, n_walkers=24, n_steps=3000, burn=800)
+   summarize_chain (chain, names)
+   main ()
+
+========================================================================
+G7 COMO SE OBTIENE H(z) / CAMB (scan de fuente)
+========================================================================
+
+-- uvhde_joint_likelihood.py
+    3: A single CAMB evaluation supplies the CMB spectra, derived parameters and all
+    6: photon, and CAMB neutrino densities, then uses CAMB PPF dark-energy
+   22: # Retained for legacy summary utilities; the joint likelihood uses CAMB components.
+   24: CAMB_NEUTRINO_SETTINGS = {
+   64: """Build the fixed CAMB photon/neutrino density history per critical density."""
+   65: params = self._camb.set_params(
+   73: **CAMB_NEUTRINO_SETTINGS,
+   75: background = self._camb.get_background(params)
+   87: raise ValueError("CAMB returned invalid photon/neutrino density history")
+  103: """Build CAMB parameters, adding the exact UV-HDE w(a) when requested."""
+  104: camb = self._camb
+  105: params = camb.set_params(
+  116: **CAMB_NEUTRINO_SETTINGS,
+  126: raise RuntimeError("Initialize the likelihood before building CAMB parameters")
+  139: params.set_dark_energy_w_a(a, w, dark_energy_model="ppf")
+  156: params = results.Params
+  157: spectra = results.get_cmb_power_spectra(
+  160: lens = results.get_lens_potential_cls(lmax=2500, raw_cl=True)
+  213: cc_h = np.asarray(results.h_of_z(cc_z), dtype=float) * C_KMS
+  232: d_m_sne = np.asarray(results.comoving_radial_distance(z_hd), dtype=float)
+  274: results = self._camb.get_results(params)
+  279: camb_derived = results.get_derived_params()
+  280: rd = float(camb_derived["rdrag"])
+  281: sigma8 = float(results.get_sigma8_0())
+  283: camb_derived.get(
+
+-- uvhde_cosmology.py
+  144: - Sin intercambio materia-energía oscura (Q_int = 0); w_DE(z) es efectiva.
+
+-- run_uvhde_joint_mcmc.py
+   29: "DVCH_CAMB_ROOT",
+
+-- run_dvch_cobaya_lcdm.py
+    6: pin both DVCH parameters to zero, so the SAME patched CAMB and the SAME
+   33: "DVCH_CAMB_ROOT": "root directory of the patched CAMB checkout",
+
+========================================================================
+G8 CONVERGENCIA (solo lectura)
+========================================================================
+roots detectados: ['chains/uvhde_joint_full/lcdm.1', 'chains/uvhde_joint_full/uvhde.1']
+load FAIL chains/uvhde_joint_full/lcdm.1 AttributeError 'NoneType' object has no attribute 'deleteIndices'
+load FAIL chains/uvhde_joint_full/uvhde.1 AttributeError 'NoneType' object has no attribute 'deleteIndices'
+GATE_CONVERGENCE = REVISAR_SALIDA
+
+========================================================================
+RESUMEN
+========================================================================
+{
+  "timestamp": "2026-12-25T23:15:05.791484",
+  "inventory": [
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_cross_seed_from_uvhde.bestfit",
+      "mtime": "2026-12-25T09:31:17.224417",
+      "sha16": "23612af45bb4125f",
+      "size": 4433
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_cross_seed_from_uvhde.bestfit.txt",
+      "mtime": "2026-12-25T09:31:17.218414",
+      "sha16": "3dda4332fe30f96b",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_min.bestfit",
+      "mtime": "2026-12-25T08:02:45.464748",
+      "sha16": "edb2bbf018ad58e9",
+      "size": 4432
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_min.bestfit.txt",
+      "mtime": "2026-12-25T08:02:45.438748",
+      "sha16": "8aa8c3222748dcdc",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_cross_seed_from_lcdm.bestfit",
+      "mtime": "2026-12-25T09:43:14.216188",
+      "sha16": "804c89ffa19dc32c",
+      "size": 4433
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_cross_seed_from_lcdm.bestfit.txt",
+      "mtime": "2026-12-25T09:43:14.185190",
+      "sha16": "c345df806b6afdcc",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_min.bestfit",
+      "mtime": "2026-12-25T05:14:37.337996",
+      "sha16": "09581ac52f9ab619",
+      "size": 4433
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_min.bestfit.txt",
+      "mtime": "2026-12-25T05:14:37.331020",
+      "sha16": "08ff1d8f1292b640",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_full/final_bestfit_parameters.csv",
+      "mtime": "2026-12-24T03:02:17.411675",
+      "sha16": "3a9ef7990d3be984",
+      "size": 413
+    },
+    {
+      "file": "chains/uvhde_joint_full/lcdm_min.bestfit",
+      "mtime": "2026-12-16T06:39:04.564250",
+      "sha16": "506dc13a3b719fcb",
+      "size": 4432
+    },
+    {
+      "file": "chains/uvhde_joint_full/lcdm_min.bestfit.txt",
+      "mtime": "2026-12-16T06:39:04.531252",
+      "sha16": "8169c15bc4b0f5f2",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_full/uvhde_min.bestfit",
+      "mtime": "2026-12-12T19:15:11.181931",
+      "sha16": "4af4073aeaf34fe7",
+      "size": 4432
+    },
+    {
+      "file": "chains/uvhde_joint_full/uvhde_min.bestfit.txt",
+      "mtime": "2026-12-12T19:15:11.173184",
+      "sha16": "340f16bc0656959f",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/HIGH_BUDGET_STATUS.json",
+      "mtime": "2026-12-25T15:59:22.842152",
+      "sha16": "dc49966213b47c4b",
+      "size": 366
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/camb_injection_diagnosis.json",
+      "mtime": "2026-12-25T14:04:55.199308",
+      "sha16": "e42b0b07aac1f2c4",
+      "size": 4624
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/camb_noise_check.json",
+      "mtime": "2026-12-25T14:06:24.275077",
+      "sha16": "7f111f9ebdf8a967",
+      "size": 2078
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/config_diff.json",
+      "mtime": "2026-12-25T14:04:47.335778",
+      "sha16": "89ed1e46bac48575",
+      "size": 15815
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/model_in_camb_check.json",
+      "mtime": "2026-12-25T14:05:16.223623",
+      "sha16": "5e6433694bd2878b",
+      "size": 827
+    },
+    {
+      "file": "chains/uvhde_joint_full/final_model_comparison.json",
+      "mtime": "2026-12-24T03:02:17.440672",
+      "sha16": "50b14237c2f281c9",
+      "size": 877
+    },
+    {
+      "file": "chains/uvhde_joint_full/lcdm_final_stats.json",
+      "mtime": "2026-12-16T05:39:47.495787",
+      "sha16": "f48ea34e11d94419",
+      "size": 1492
+    },
+    {
+      "file": "chains/uvhde_joint_full/preflight_lcdm.json",
+      "mtime": "2026-12-11T09:51:35.880112",
+      "sha16": "668debb3f2ccd89e",
+      "size": 616
+    },
+    {
+      "file": "chains/uvhde_joint_full/preflight_uvhde.json",
+      "mtime": "2026-12-11T09:51:21.766666",
+      "sha16": "3f8c125154f2d2ed",
+      "size": 1641
+    },
+    {
+      "file": "chains/uvhde_joint_full/uvhde_final_stats.json",
+      "mtime": "2026-12-12T15:19:07.902979",
+      "sha16": "97c04573f7993557",
+      "size": 1501
+    }
+  ],
+  "gate_background": "PASS",
+  "gate_convergence": "REVISAR_SALIDA"
+}
+
+Reporte guardado en GATE_REPORT.json

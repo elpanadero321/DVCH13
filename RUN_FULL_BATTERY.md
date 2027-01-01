@@ -1,9 +1,10 @@
-# RUN_FULL_BATTERY.md — Reproducing the complete DVCH battery
+# RUN_FULL_BATTERY.md — Running the available DVCH validation
 
-> Turnkey guide to run the **full DVCH validation battery** and the **full Planck high-l MCMC** end to end on a capable Linux machine.
-> This document **complements** `README_INSTALL.md` (the authoritative install reference) and `env.sh.example`. It adds the exact
-> offline-package integration steps so the pipeline can be built from the dependency archives shipped by the author, and it records
-> the operational fixes already present in the repo (covmat handling, production launcher).
+> Guide to run the available DVCH validation checks on a capable Linux machine.
+> This document complements `README_INSTALL.md` and `env.sh.example`. It describes
+> available validation steps and how to use separately obtained dependency archives.
+> The current checkout lacks a Cobaya YAML required by the Planck MCMC entry points,
+> so that run is not reproducible from these instructions.
 >
 > **Integrity note (repo policy).** Never report priors, spectra, posteriors, or convergence numbers that were not produced by an
 > actual converged run. This guide only tells you *how* to run; it does not assert any scientific result.
@@ -18,13 +19,14 @@ The full physics run needs components that cannot be installed in a restricted o
 - A Fortran toolchain (`gfortran`) and MPI (`mpirun`) to build the patched CAMB and the Planck `clik`/`plik` likelihood.
 - Adequate hardware: recommended **>= 8 physical cores** and **>= 16 GB RAM** for the Planck high-l TTTEEE run.
 
-If any of these is missing, only the pure-Python late-time battery (CC + BAO) will run; the Planck high-l MCMC will not.
+If any of these is missing, only the pure-Python late-time battery (CC + BAO) will run. Even with these dependencies, the Planck
+high-l MCMC cannot be started from this checkout until its missing configuration is supplied.
 
 ---
 
 ## 1. Dependency archives
 
-Create a `pkgs/` directory next to the repository and place the author-provided archives there:
+Create a `pkgs/` directory next to the repository and place the required external archives there. They are not included in this repository:
 
 | Archive | Purpose |
 | --- | --- |
@@ -38,7 +40,7 @@ Create a `pkgs/` directory next to the repository and place the author-provided 
 
 ## 2. Build and install (offline friendly)
 
-> `README_INSTALL.md` is authoritative for exact versions and paths. The steps below only show how to consume the archives above.
+> `README_INSTALL.md` is the installation reference. The steps below show how to use the archives above.
 
 ```bash
 # 2.1 Isolated environment
@@ -72,8 +74,10 @@ tar xf pkgs/COM_Likelihood_Data-extra-lensing-ext_R3.00.tar.gz -C data/
 unzip -q pkgs/DataRelease-main.zip -d data/
 ```
 
-Build the patched CAMB fork as documented in `README_INSTALL.md` (requires `gfortran`). The DVCH background model source is
-`camb_dvch_model.f90` / `dvch_camb_background.py`; the cross-check lives in `dvch_camb_crosscheck.py`.
+Build the patched CAMB fork as documented in `README_INSTALL.md` (requires
+`gfortran`). The DVCH Fortran source is `camb_patch/DVCHModel.f90`; the Python
+background implementation is `dvch_camb_background.py`, and the cross-check
+is `dvch_camb_crosscheck.py`.
 
 ---
 
@@ -98,6 +102,13 @@ python dvch_planck_clik_smoke.py       # clik self-check; compare against the va
 ```
 
 Do not start the full MCMC until preflight and the clik smoke test pass.
+For the fixed conserved-fluid branch, `uvhde_joint_preflight.py` also checks the
+CAMB background against the model through `z=10^4` and requires a maximum
+relative difference below `10^-3`. Its background uses conserved baryon/CDM
+plus CAMB photon and neutrino densities (`mnu=0.06 eV`, `N_eff=3.046`, one
+massive species); the same neutrino settings are explicit for both model
+branches. Existing chains and comparison tables predate this correction and
+must not be treated as results from this updated prescription.
 
 ---
 
@@ -110,34 +121,41 @@ double-slit congruence). On Windows the orchestrator is `run_full_battery.ps1`; 
 python -m pytest tests/ -q                 # unit tests
 python dvch_camb_crosscheck.py             # background cross-check vs CAMB
 python dvch_growth_diagnostic.py           # growth / sigma8, S8
-python dvch_joint_realdata_fit.py          # joint CC + BAO fit (chi2/AIC/BIC)
+python dvch_vs_lcdm_real.py             # late-time fit: Pantheon+1580 + DESI DR1 + CC (chi2/AIC/BIC/MCMC)
 python dvch_double_slit.py                 # double-slit congruence check
 python dvch_verify_doc_numbers.py          # verify the numbers quoted in the paper match the CSV outputs
 ```
 
 ---
 
-## 6. Full Planck high-l MCMC (production)
+## 6. Planck MCMC status
 
-Use the production launcher, which already **separates the input covmat from the chain output prefix** so Cobaya cleanup cannot
-delete the covmat it is reading:
+`run_dvch_cobaya_full_highl.py` requires `dvch_cobaya_short.yaml`;
+`launch_wideprior.sh` requires `dvch_cobaya_wideprior.yaml`. Neither
+configuration is present in the checkout. Do not launch the Planck run or
+claim convergence until the appropriate configuration is supplied.
 
-```bash
-./launch_prod.sh
-#   DVCH_COVMAT=dvch_prod_wide.covmat     (input; distinct prefix)
-#   DVCH_CHAIN_OUTPUT=dvch_prod           (output prefix)
-# Tunables: DVCH_CHAIN_SEED, DVCH_MAX_SAMPLES, DVCH_BURN_IN,
-#           DVCH_LEARN_PROPOSAL, DVCH_RMINUS1_STOP
-```
+For already existing chains, the diagnostics command and criteria are
+documented in `README_INSTALL.md`. The saved joint UV-HDE comparison and its
+convergence limitations are in `chains/uvhde_joint_full/FINAL_COMPARISON.md`.
 
-Entry point: `run_dvch_cobaya_full_highl.py` (config `dvch_cobaya_short.yaml` + likelihood wrapper `dvch_cobaya_planck.py`).
-Monitor convergence with:
+### Bounded DR2 local minimization
 
-```bash
-python dvch_planck_chain_diagnostics.py    # target: R-hat < 1.01 AND ESS > 100 for all sampled params
-```
+For the joint Planck + DESI DR2 + Pantheon+ + CC runner,
+`UVHDE_MINIMIZE_MAX_EVALS` sets Cobaya's evaluation limit per start
+(positive integer; default `2000`), with two starts per model. Set the same
+limit for UV-HDE and ΛCDM. This is a computational cap, not a convergence
+criterion: if the optimizer reaches it, the reported fit is only a bounded
+local result and must not be presented as a verified global minimum.
 
-The run is considered converged only when the diagnostic criterion is met. Report results **only** from a converged run.
+### Cross-seeding
+
+`cross_seed_uvhde_joint.py` restarts ΛCDM from the saved UV-HDE best fit and
+UV-HDE from the saved ΛCDM best fit, with the same likelihood and evaluator
+limit. A reduction of more than about one unit in the poorly converged baseline
+is evidence that the original comparison's Δχ² was inflated. Cross-seeding only
+tests convergence around the supplied seeds; it does not certify a global
+minimum.
 
 ---
 
@@ -147,5 +165,6 @@ The run is considered converged only when the diagnostic criterion is met. Repor
 - [ ] `clik` builds and `dvch_planck_clik_smoke.py` matches the README self-check values.
 - [ ] Patched CAMB compiled; `dvch_camb_crosscheck.py` passes.
 - [ ] Preflight passes.
-- [ ] Full high-l MCMC reaches R-hat < 1.01 and ESS > 100.
+- [ ] Supply the missing Cobaya configuration before attempting the Planck MCMC.
+- [ ] If a Planck MCMC is run, verify its chain diagnostics before reporting results.
 - [ ] `dvch_verify_doc_numbers.py` confirms the manuscript numbers match the produced CSVs.

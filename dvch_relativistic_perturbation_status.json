@@ -1,10 +1,10 @@
 {
-  "Patched CLASS/CAMB backend": "Protocol target",
+  "Patched CLASS/CAMB backend": "Executed (v2 background patch)",
   "Photon-baryon hierarchy": "Protocol target",
   "Einstein-Boltzmann metric sources": "Protocol target",
   "CMB $C_\\ell$ spectra": "Protocol target",
   "CMB lensing spectra": "Protocol target",
-  "Planck likelihood stack": "Protocol target",
-  "DVCH source-table interface": "Local interface",
-  "Planck YAML configuration target": "Configuration target"
+  "Planck likelihood stack": "Executed (TTTEEE+low-l+lowE+lensing)",
+  "DVCH source-table interface": "Available",
+  "Planck YAML configuration target": "Available"
 }

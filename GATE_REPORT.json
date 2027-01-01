@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-12-25T23:15:05.791484",
+  "inventory": [
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_cross_seed_from_uvhde.bestfit",
+      "mtime": "2026-12-25T09:31:17.224417",
+      "sha16": "23612af45bb4125f",
+      "size": 4433
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_cross_seed_from_uvhde.bestfit.txt",
+      "mtime": "2026-12-25T09:31:17.218414",
+      "sha16": "3dda4332fe30f96b",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_min.bestfit",
+      "mtime": "2026-12-25T08:02:45.464748",
+      "sha16": "edb2bbf018ad58e9",
+      "size": 4432
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/lcdm_min.bestfit.txt",
+      "mtime": "2026-12-25T08:02:45.438748",
+      "sha16": "8aa8c3222748dcdc",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_cross_seed_from_lcdm.bestfit",
+      "mtime": "2026-12-25T09:43:14.216188",
+      "sha16": "804c89ffa19dc32c",
+      "size": 4433
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_cross_seed_from_lcdm.bestfit.txt",
+      "mtime": "2026-12-25T09:43:14.185190",
+      "sha16": "c345df806b6afdcc",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_min.bestfit",
+      "mtime": "2026-12-25T05:14:37.337996",
+      "sha16": "09581ac52f9ab619",
+      "size": 4433
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/uvhde_min.bestfit.txt",
+      "mtime": "2026-12-25T05:14:37.331020",
+      "sha16": "08ff1d8f1292b640",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_full/final_bestfit_parameters.csv",
+      "mtime": "2026-12-24T03:02:17.411675",
+      "sha16": "3a9ef7990d3be984",
+      "size": 413
+    },
+    {
+      "file": "chains/uvhde_joint_full/lcdm_min.bestfit",
+      "mtime": "2026-12-16T06:39:04.564250",
+      "sha16": "506dc13a3b719fcb",
+      "size": 4432
+    },
+    {
+      "file": "chains/uvhde_joint_full/lcdm_min.bestfit.txt",
+      "mtime": "2026-12-16T06:39:04.531252",
+      "sha16": "8169c15bc4b0f5f2",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_full/uvhde_min.bestfit",
+      "mtime": "2026-12-12T19:15:11.181931",
+      "sha16": "4af4073aeaf34fe7",
+      "size": 4432
+    },
+    {
+      "file": "chains/uvhde_joint_full/uvhde_min.bestfit.txt",
+      "mtime": "2026-12-12T19:15:11.173184",
+      "sha16": "340f16bc0656959f",
+      "size": 1668
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/HIGH_BUDGET_STATUS.json",
+      "mtime": "2026-12-25T15:59:22.842152",
+      "sha16": "dc49966213b47c4b",
+      "size": 366
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/camb_injection_diagnosis.json",
+      "mtime": "2026-12-25T14:04:55.199308",
+      "sha16": "e42b0b07aac1f2c4",
+      "size": 4624
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/camb_noise_check.json",
+      "mtime": "2026-12-25T14:06:24.275077",
+      "sha16": "7f111f9ebdf8a967",
+      "size": 2078
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/config_diff.json",
+      "mtime": "2026-12-25T14:04:47.335778",
+      "sha16": "89ed1e46bac48575",
+      "size": 15815
+    },
+    {
+      "file": "chains/uvhde_joint_dr2/model_in_camb_check.json",
+      "mtime": "2026-12-25T14:05:16.223623",
+      "sha16": "5e6433694bd2878b",
+      "size": 827
+    },
+    {
+      "file": "chains/uvhde_joint_full/final_model_comparison.json",
+      "mtime": "2026-12-24T03:02:17.440672",
+      "sha16": "50b14237c2f281c9",
+      "size": 877
+    },
+    {
+      "file": "chains/uvhde_joint_full/lcdm_final_stats.json",
+      "mtime": "2026-12-16T05:39:47.495787",
+      "sha16": "f48ea34e11d94419",
+      "size": 1492
+    },
+    {
+      "file": "chains/uvhde_joint_full/preflight_lcdm.json",
+      "mtime": "2026-12-11T09:51:35.880112",
+      "sha16": "668debb3f2ccd89e",
+      "size": 616
+    },
+    {
+      "file": "chains/uvhde_joint_full/preflight_uvhde.json",
+      "mtime": "2026-12-11T09:51:21.766666",
+      "sha16": "3f8c125154f2d2ed",
+      "size": 1641
+    },
+    {
+      "file": "chains/uvhde_joint_full/uvhde_final_stats.json",
+      "mtime": "2026-12-12T15:19:07.902979",
+      "sha16": "97c04573f7993557",
+      "size": 1501
+    }
+  ],
+  "gate_background": "PASS",
+  "gate_convergence": "REVISAR_SALIDA"
+}
